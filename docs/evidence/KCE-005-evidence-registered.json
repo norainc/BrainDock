@@ -1,0 +1,19 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "evidence",
+    "add",
+    "--input",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005-evidence.json",
+    "--expected-revision",
+    "142",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.188,
+  "stdout": "{\n  \"event_id\": \"01M8PD8NWY9GKZ4RCYRXPQQGBB\",\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"runtime/g0/venv/Scripts/python.exe docs/evidence/kce005_verify.py; kce005_live.py then --resume-git\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-005-BM-ADAPTER-20261130\",\n    \"id\": \"01M8PD8NWX84H35Z9NY5B8PPR6\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-005-completion.json\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"revision\": 1,\n    \"scope\": [\n      \"离线合成域 Adapter 和公开 BM/Git 前置实测\",\n      \"不代表完整 A02/A03、安全域、发布或多 Harness 验收\"\n    ],\n    \"sha256\": \"c04fab7286a3d469af91b8d177752895b6fcd8bc9dd0bd7aa2fa2d35a31f98fd\",\n    \"source_ref\": null,\n    \"source_sha\": \"14a29d0553a1c7856a4f438d2a29766746aa60f2572484ac34c1f022848d4449\",\n    \"summary\": \"Completion report for KCE-005\",\n    \"verified_at\": 1796048442940,\n    \"work_item_id\": \"01M8P9YQTEPFG99V9J389PNJ2E\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 143,\n  \"source_refresh_performed\": true,\n  \"validation_basis\": \"caller_supplied_bindings\"\n}\n",
+  "stderr": ""
+}

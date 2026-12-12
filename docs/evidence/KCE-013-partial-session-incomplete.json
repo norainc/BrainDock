@@ -1,0 +1,23 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "session",
+    "end",
+    "--session",
+    "01M8RJR12M9K74X0FQNT634HKF",
+    "--work",
+    "KCE-013",
+    "--outcome",
+    "incomplete",
+    "--expected-revision",
+    "378",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.136,
+  "stdout": "{\n  \"closed_claim_ids\": [\n    \"01M8RJR12QTT4825P43CBYH76J\"\n  ],\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": null,\n    \"created_at\": 1796122064570,\n    \"id\": \"01M8RKFDNT1NCWBA0MQ1T9H3DW\",\n    \"importance\": \"normal\",\n    \"project_revision\": 379,\n    \"session_id\": \"01M8RJR12M9K74X0FQNT634HKF\",\n    \"source_id\": null,\n    \"summary\": \"Ended agent work session\",\n    \"type\": \"session.ended\",\n    \"work_item_id\": \"01M8RBJQ5NRSXXRM8C87QZKP6R\"\n  },\n  \"freshness_basis\": \"runtime_database\",\n  \"ok\": true,\n  \"project_revision\": 379,\n  \"session\": {\n    \"agent_id\": \"codex-kce-recovery\",\n    \"branch_id\": null,\n    \"end_project_revision\": 379,\n    \"ended_at\": 1796122064569,\n    \"id\": \"01M8RJR12M9K74X0FQNT634HKF\",\n    \"last_checkpoint_id\": \"01M8RKFD9DVC03AZ5R8MWCDW81\",\n    \"model\": \"current-session-inherited\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"provider\": \"openai\",\n    \"revision\": 4,\n    \"start_project_revision\": 355,\n    \"started_at\": 1796121298004,\n    \"status\": \"incomplete\",\n    \"work_item_id\": \"01M8RBJQ5NRSXXRM8C87QZKP6R\"\n  },\n  \"source_refresh_performed\": false\n}\n",
+  "stderr": ""
+}

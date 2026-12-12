@@ -1,0 +1,14 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+    "install",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source",
+    "--target",
+    "claude,codex"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\target",
+  "exit_code": 0,
+  "elapsed_seconds": 2.66,
+  "stdout": "[*] Validating 1 package...\n[+] D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source\n[*] Updated apm.yml with 1 new package(s)\n[>] Installing 1 new package...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source...\n[i] Targets: claude, codex  (source: --target flag)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source (local)\n  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/\n[i] Added apm_modules/ to .gitignore\n\n[*] Installed 1 APM dependency in 1.2s.\n",
+  "stderr": ""
+}

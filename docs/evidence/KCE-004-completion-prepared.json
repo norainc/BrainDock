@@ -1,0 +1,22 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "work",
+    "prepare-completion",
+    "KCE-004",
+    "--report",
+    "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-004-completion.json",
+    "--evidence-key",
+    "KCE-004-FOUNDATION-20261130",
+    "--source-sha",
+    "27d8fd89e276c3824c84de0b6b6c99f680f626d52e74664384755120b44c5de5",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.147,
+  "stdout": "{\n  \"completion\": {\n    \"acceptance\": [\n      {\n        \"criterion\": \"离线基础包与 CLI 可运行，知识元数据和合成域配置的正负向测试通过\",\n        \"evidence\": [\n          \"KCE-004-FOUNDATION-20261130\"\n        ]\n      },\n      {\n        \"criterion\": \"A01/A10 基础子项有可复现证据、独立评审及限制说明，不宣称完整产品验收\",\n        \"evidence\": [\n          \"KCE-004-FOUNDATION-20261130\"\n        ]\n      }\n    ],\n    \"minimum_level\": \"locally_verified\",\n    \"required_evidence\": [],\n    \"source_sha\": \"27d8fd89e276c3824c84de0b6b6c99f680f626d52e74664384755120b44c5de5\",\n    \"version\": 1\n  },\n  \"completion_claimed\": false,\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"runtime/g0/venv/Scripts/python.exe docs/evidence/kce004_verify.py\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-004-FOUNDATION-20261130\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-004-completion.json\",\n    \"scope\": [\n      \"离线合成域基础校验\",\n      \"不代表完整 A01/A10、OS 隔离或产品验收\"\n    ],\n    \"sha256\": \"dc801733dc7d4673ca2f68531eae98228b1cd6561c4ae6a2b14de9e197a88af7\",\n    \"source_sha\": \"27d8fd89e276c3824c84de0b6b6c99f680f626d52e74664384755120b44c5de5\",\n    \"summary\": \"Completion report for KCE-004\",\n    \"verified_at\": 1796044916625,\n    \"work_item_key\": \"KCE-004\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"level_basis\": \"caller_assertion\",\n  \"next_action\": \"record_evidence_then_complete_with_current_revision_and_owned_session\",\n  \"ok\": true,\n  \"project_revision\": 109,\n  \"read_only\": false,\n  \"report_sha256\": \"dc801733dc7d4673ca2f68531eae98228b1cd6561c4ae6a2b14de9e197a88af7\",\n  \"snapshot\": {\n    \"coherent\": true,\n    \"project_revision\": 109,\n    \"source_currentness_verified\": true,\n    \"source_refresh_revision\": 109,\n    \"source_state_fingerprint\": \"sha256:40815ed4a1fee011a8b974029b1eb2e33e9117adb930d6eb622d874aa57c46ec\",\n    \"storage\": \"private_memory\",\n    \"version\": 1\n  },\n  \"source_issues\": [],\n  \"source_refresh_performed\": true,\n  \"source_warnings\": 0,\n  \"stage\": \"report_validated\",\n  \"verification_executed\": false,\n  \"version\": 1,\n  \"warning\": \"report is not in canonical form: it ends with a CRLF line ending instead of a single LF; the canonical form ends with exactly one trailing newline and its digest would be 26daff75400f63c5627b0f96ee9a5b7de595002ef81b125193f5106da8b8d462\"\n}\n",
+  "stderr": ""
+}

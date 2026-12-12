@@ -1,0 +1,37 @@
+{
+  "verified_at": "2026-12-01T10:46:20.327425+00:00",
+  "checks": {
+    "ci_200_exit0": true,
+    "ci_no_skip": true,
+    "live_12": true,
+    "ci_sources_current": true,
+    "trusted_manifest_matches": true,
+    "source_restored_note_same": true,
+    "original_revoked_stays_revoked": true,
+    "restored_old_id_not_approved": true,
+    "restored_new_test_id_revoked": true,
+    "receipt_exact": true,
+    "existing_synthetic_git_readonly": true
+  },
+  "failed": 0,
+  "source_files": {
+    "packages/kce_core/recovery.py": "8249f549946f487c3094858c67902c63c50bca61665716c073a326c8e0c59b88",
+    "tests/test_recovery.py": "862758bd75bda9ab5eed383d0ce54e1a9dfaf2cc1186d14c6e4ebfb99a1b106f",
+    "docs/evidence/kce013_live.py": "de2c8cf92c089a77872711f8cca6003f7430bf80bfa1ada27c4ee02b4332a3c6",
+    "docs/evidence/kce013_verify.py": "1efc6a21716472427450e037eb7a1219e7b9b7206e256f36c53bfe45b27832b8",
+    "docs/evidence/KCE-013.md": "8c449d11103822d1e669c7825ae3d6e925a57421e8e588e377c2c39241213209",
+    "docs/evidence/KCE-013-review.md": "1a95e2fa6422839fe6f2082021a1349a54087a5104d1af9b1473d0ab34596375",
+    "README.md": "b49cc05df7a2ee8cdb683c69dae2f168e69166e2feb04ecd2c869a55baa585ec",
+    "docs/19-ADR.md": "ac8b2da8c512b86ea53696545f6f5fa2834e26db0bd95c76c8d6379a0346ffc8",
+    "docs/20-OPERATIONS.md": "bf28927ba8605c01c63b5f3f4f29624d26c9e581b3e951d76e9dc05e544b867b",
+    "docs/21-TRACEABILITY.md": "442349500350d324879fd2417d4f50cf1856add2c68d87708a8ce08026556e4d",
+    "docs/superpowers/plans/2026-12-01-kce013-recovery.md": "ab01d8602f3c623d7069f988acc0eb277b3ce5424b2d7c818104f89e0efb4555"
+  },
+  "historical_git_revision": "93229a68eba13f65ab669d844a46e13706061fd1",
+  "task_completed": false,
+  "acceptance_A17": "Not tested in full",
+  "limitations": [
+    "Git conflict new writes not authorized",
+    "plaintext staging, no encryption/independent key/real-device ACL or full RTO/RPO"
+  ]
+}

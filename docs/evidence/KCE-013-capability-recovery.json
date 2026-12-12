@@ -1,0 +1,25 @@
+{
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\valid-cap-20261201T134306",
+  "checks": {
+    "valid_catalog_100": true,
+    "restored_catalog_identical": true,
+    "immutable_source_snapshot": true,
+    "draft_and_permissions_preserved": true,
+    "git_head_same": true,
+    "encrypted": true
+  },
+  "failed": 0,
+  "capability_snapshot": "5eec09be50f5039d2395d0b62bb82da3fbf68ee86156b322e6e52c3bbc108e40",
+  "git_head": "c85bbd8f23392e42a5088baa75d9d18366c75c8a",
+  "sealed": {
+    "encrypted": true,
+    "algorithm": "AES-256-GCM",
+    "state": "sealed",
+    "sha256": "2712902516e465cda7c9e46a94eb68ec6e64463cd13f03f0d1d8f7e433208e94",
+    "file_count": 201,
+    "plaintext_bytes": 118929,
+    "key_included": false
+  },
+  "file_count": 201,
+  "scope": "100 valid draft Skill manifests, no execution/approval or APM reinstall"
+}

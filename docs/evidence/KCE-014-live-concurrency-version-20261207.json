@@ -1,0 +1,401 @@
+{
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce012\\live-20261207T115143",
+  "approved": {
+    "id": "KB-7c48e78662c5471cab330e31d8c8567a",
+    "revision": 1,
+    "checksum": "b159615250484a57fbe189bd651b12d5a12ca67e5b057d01c3e46547be532431",
+    "state": "active",
+    "access_epoch": 2
+  },
+  "model_asset": {
+    "id": "KB-4ba56b9c7e454e4cb8ce8f5f5f553a32",
+    "revision": 1,
+    "checksum": "3abafe4952270977b12b9f22b279d125f013a74f02941821e40c4bb3a147d9d1",
+    "state": "active",
+    "access_epoch": 5
+  },
+  "transport": {
+    "command": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\python.exe",
+    "args": [
+      "-I",
+      "D:\\CodeX\\knowledge-capability-engine\\scripts\\kce-mcp.py",
+      "--config",
+      "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce012\\live-20261207T115143\\deployment.yaml"
+    ]
+  },
+  "checks": [
+    {
+      "name": "six-tools-no-review-or-execute",
+      "passed": true
+    },
+    {
+      "name": "publish-1",
+      "passed": true
+    },
+    {
+      "name": "kb_read-2",
+      "passed": true
+    },
+    {
+      "name": "kb_read-3",
+      "passed": true
+    },
+    {
+      "name": "kb_read-4",
+      "passed": true
+    },
+    {
+      "name": "actual-bm-approved-fields",
+      "passed": true
+    },
+    {
+      "name": "kb_search-5",
+      "passed": true
+    },
+    {
+      "name": "actual-router-hit",
+      "passed": true
+    },
+    {
+      "name": "kb_capture-6",
+      "passed": true
+    },
+    {
+      "name": "actual-stdin-write-draft",
+      "passed": true
+    },
+    {
+      "name": "kb_read-7",
+      "passed": true
+    },
+    {
+      "name": "cap_discover-8",
+      "passed": true
+    },
+    {
+      "name": "cap_compose-9",
+      "passed": true
+    },
+    {
+      "name": "recommendation-only",
+      "passed": true
+    },
+    {
+      "name": "cap_describe-10",
+      "passed": true
+    },
+    {
+      "name": "cap-body-proof",
+      "passed": true
+    },
+    {
+      "name": "kb_read-11",
+      "passed": true
+    },
+    {
+      "name": "kb_search-12",
+      "passed": true
+    },
+    {
+      "name": "revoked-search-empty",
+      "passed": true
+    }
+  ],
+  "records": [
+    {
+      "tool": "publish",
+      "result": {
+        "request_id": "req-c9c22f5d2b0a4a769c0183a01e242223",
+        "ok": false,
+        "error": {
+          "code": "UNSUPPORTED",
+          "message": "请求未完成；不自动重试写入"
+        },
+        "untrusted_data": true
+      },
+      "is_error": true
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-33a4a4a200514ba8bf17dd4f21bfff20",
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "请求未完成；不自动重试写入"
+        },
+        "untrusted_data": true
+      },
+      "is_error": true
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-42ee6cf385e04674a28de94719e0562a",
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "message": "请求未完成；不自动重试写入"
+        },
+        "untrusted_data": true
+      },
+      "is_error": true
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-9fde11d7879d479c8a1e8e2cee8c1254",
+        "ok": true,
+        "data": {
+          "id": "KB-7c48e78662c5471cab330e31d8c8567a",
+          "revision": 1,
+          "checksum": "b159615250484a57fbe189bd651b12d5a12ca67e5b057d01c3e46547be532431",
+          "access_epoch": 2,
+          "sources": [
+            "SRC-SYNTHETIC"
+          ],
+          "requested_section": "quick",
+          "section": "quick",
+          "fallback_reason": null,
+          "content": "harnessprobe KCE012_READ_PROOF",
+          "section_checksum": "4d81306c0d94325b5dda63f02aef0e42f922bd85f0158f5e65d6851ef8e0d166",
+          "status": "reviewed",
+          "confidence": "supported",
+          "tokens_estimate": 30,
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "truncated": false
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "kb_search",
+      "result": {
+        "request_id": "req-4865e5786bee46fe82369f8b5459363e",
+        "ok": true,
+        "data": {
+          "hits": [
+            {
+              "id": "KB-7c48e78662c5471cab330e31d8c8567a",
+              "revision": 1,
+              "checksum": "b159615250484a57fbe189bd651b12d5a12ca67e5b057d01c3e46547be532431",
+              "access_epoch": 2,
+              "sources": [
+                "SRC-SYNTHETIC"
+              ],
+              "requested_section": "quick",
+              "section": "quick",
+              "fallback_reason": null,
+              "content": "harnessprobe KCE012_READ_PROOF",
+              "section_checksum": "4d81306c0d94325b5dda63f02aef0e42f922bd85f0158f5e65d6851ef8e0d166",
+              "status": "reviewed",
+              "confidence": "supported",
+              "tokens_estimate": 30,
+              "budget_method": "utf8_bytes_upper_bound",
+              "budget_scope": "content",
+              "truncated": false,
+              "score": 0.7749999999999999,
+              "relevance": 1.0,
+              "heat": null,
+              "score_method": "lexical_coverage_then_quality_heat_not_confidence"
+            }
+          ],
+          "partial": false,
+          "reason": null,
+          "request_id": "req-9c07c42cbf2b4bd6963b48a70d9f5bb5",
+          "degraded": [
+            "events_missing",
+            "heat_missing"
+          ],
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "tokens_estimate": 30
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "kb_capture",
+      "result": {
+        "request_id": "req-2c78704dfa2244b48782449b4cb7250c",
+        "ok": true,
+        "data": {
+          "id": "KB-HARNESS-NEW",
+          "revision": 1,
+          "state": "persisted",
+          "status": "draft",
+          "normalized": false,
+          "checksum": "58d1b07496e37f1ce26aeccb3b5f48b13e3d83b8c56aa21b5924ab0d1b7139b6"
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-41cc7a74a19447b4aea3a34cc882c74f",
+        "ok": false,
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "请求未完成；不自动重试写入"
+        },
+        "untrusted_data": true
+      },
+      "is_error": true
+    },
+    {
+      "tool": "cap_discover",
+      "result": {
+        "request_id": "req-55ce8f68c11a42edb9b5ed461c35c64c",
+        "ok": true,
+        "data": {
+          "candidates": [
+            {
+              "id": "skill.synthetic",
+              "version": "0.1.0",
+              "description": "Local synthetic test only",
+              "matched_triggers": [
+                "harnessproof"
+              ],
+              "cost": {
+                "estimated_tool_calls": 0,
+                "instruction_tokens": 100
+              }
+            }
+          ],
+          "mode": "recommendation_only",
+          "reason": "ok",
+          "fallback": "人工静态审查，不自动安装或执行",
+          "untrusted_data": true,
+          "limitations": [
+            "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+            "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+            "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+          ],
+          "degraded": true
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "cap_compose",
+      "result": {
+        "request_id": "req-80960fa9ccd8427e990dfcd643704e14",
+        "ok": true,
+        "data": {
+          "plan_id": "plan-a66726a6a36b4e168753574bdb9547d5",
+          "selected": [
+            {
+              "id": "skill.synthetic",
+              "version": "0.1.0"
+            }
+          ],
+          "dependency_order": [
+            "skill.synthetic"
+          ],
+          "mode": "recommendation_only",
+          "reason": "ok",
+          "fallback": null,
+          "costs": {
+            "skills": 1,
+            "tools": 0,
+            "estimated_calls": 2,
+            "instruction_estimate": 100,
+            "overhead_units": 951,
+            "context_units": 1051,
+            "method": "utf8-json-bytes-plus-manifest-estimates-not-token-usage"
+          },
+          "limitations": [
+            "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+            "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+            "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+          ],
+          "untrusted_data": true,
+          "source_sha256": "b94690a1c0e7c4f2c3a3d0850ea9f21c3be0e18d7e20b08912a47e9fc312a229",
+          "degraded": true,
+          "selection_method": "trigger-greedy-cover-with-redundancy-pruning",
+          "requested_mode": "native_lazy"
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "cap_describe",
+      "result": {
+        "request_id": "req-bc85c2efffe14a338071673f661e626d",
+        "ok": true,
+        "data": {
+          "id": "skill.synthetic",
+          "version": "0.1.0",
+          "domain_id": "synthetic-harness",
+          "source_sha256": "b94690a1c0e7c4f2c3a3d0850ea9f21c3be0e18d7e20b08912a47e9fc312a229",
+          "content_sha256": "32b005c5d03d426453872caabd461f0869504ac9b2ffb9aa2dc34e3edcf5c2ff",
+          "content": "---\nname: synthetic\nversion: '0.1.0'\ndescription: Synthetic only\n---\nKCE012_CAPABILITY_PROOF. Recommendation only; never execute.\n",
+          "untrusted_data": true,
+          "budget_method": "utf8-response-bytes-or-manifest-estimate-not-token-usage",
+          "degraded": true,
+          "charged_units": 568
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-e6140dbbf3e14440a76a434fbd17d5a1",
+        "ok": false,
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "请求未完成；不自动重试写入"
+        },
+        "untrusted_data": true
+      },
+      "is_error": true
+    },
+    {
+      "tool": "kb_search",
+      "result": {
+        "request_id": "req-f3238778ded947debe90ffd3a3391a45",
+        "ok": true,
+        "data": {
+          "hits": [],
+          "partial": false,
+          "reason": "no_match",
+          "request_id": "req-a4ad5ddcb95546b0a7d48fa473e21878",
+          "degraded": [
+            "events_missing",
+            "heat_missing"
+          ],
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "tokens_estimate": 0
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      },
+      "is_error": false
+    }
+  ],
+  "failed": 0,
+  "scope": "Real BM 1.0.0 CLI + MCP SDK 2.3.0 controlled stdio synthetic fixture; no model, deployment isolation or A12 certification"
+}

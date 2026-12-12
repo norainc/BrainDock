@@ -1,0 +1,50 @@
+{
+  "verified_at": "2026-12-05T14:43:49.512637+00:00",
+  "source_sha": "18365dd34047807e99c3b88b3d8560d674ef16b75049e28f7123d302a2350996",
+  "records": [
+    {
+      "report": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-invalidation-snapshot-20261205.json",
+      "sha256": "35e32089ecacfc599aa9fb1d3d815af50115a9176301d7b52e3d54920190766a",
+      "checks": 19,
+      "failed": 0,
+      "current_source_verified": true
+    },
+    {
+      "report": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-observatory-live-snapshot-20261205.json",
+      "sha256": "5edb3a1d4f3afd05578604bb781c31c9013682695e5c719943aeab32fa1d6e73",
+      "checks": 8,
+      "failed": 0,
+      "current_source_verified": true
+    },
+    {
+      "report": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-drift-live-snapshot-20261205.json",
+      "sha256": "e61e0bc8458d0be2f4b7b198b1e3173217cf24829525017fa9b455c582b3db10",
+      "checks": 10,
+      "failed": 0,
+      "current_source_verified": true
+    },
+    {
+      "report": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-domains-os-snapshot-20261205-20261202.json",
+      "sha256": "8629e366010109337039504531633acdd1f74f8c097c8351ff7f64751639a450",
+      "checks": 56,
+      "failed": 0,
+      "current_source_verified": true
+    },
+    {
+      "report": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-domains-followup-snapshot-20261205-20261202.json",
+      "sha256": "1dfac186705ce416917b96283aa8ecc8afe5214d83d90429d0f83a2b1f8527e2",
+      "checks": 8,
+      "failed": 0,
+      "current_source_verified": "parent source manifest verified in preceding entry"
+    },
+    {
+      "report": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-model-injection-snapshot-20261205.json",
+      "sha256": "e80ec749faa6240c7b7e218fe30a5985eee7f0ad7eccb8c1489798f1f079e656",
+      "checks": 7,
+      "failed": 0,
+      "current_source_verified": true
+    }
+  ],
+  "failed": 0,
+  "scope": "Main verified current-source actual stdio/OS/model injection limited regressions, with parent binding for domain follow-up. Same physical host synthetic Linux UIDs; one real Codex synthetic injection. Not exhaustive attacks, full secret scan, second hardware or G1/G2 acceptance."
+}

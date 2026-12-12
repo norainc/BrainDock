@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+    "compile",
+    "--target",
+    "claude,codex"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\target",
+  "exit_code": 0,
+  "elapsed_seconds": 1.413,
+  "stdout": "[*] Starting context compilation...\n[i] Targets: claude, codex  (source: --target flag)\n[i] Compiling for AGENTS.md + CLAUDE.md (--target claude,codex)\n[*] Generated 1 CLAUDE.md file (imports AGENTS.md)\n[+] Compilation completed successfully!\n",
+  "stderr": ""
+}

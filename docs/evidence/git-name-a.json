@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "config",
+    "user.name",
+    "KCE Synthetic G0"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\git-20261129T082256\\a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.063,
+  "stdout": "",
+  "stderr": ""
+}

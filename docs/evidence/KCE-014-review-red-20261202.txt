@@ -1,0 +1,38 @@
+test_stdio_spawn_does_not_inherit_host_identity_values (test_basic_memory.PersistentConnectionTests.test_stdio_spawn_does_not_inherit_host_identity_values) ... Executing <Task pending name='Task-2' coro=<PersistentConnectionTests.test_stdio_spawn_does_not_inherit_host_identity_values() running at D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py:281> cb=[_run_until_complete_cb() at D:\Program\Lib\asyncio\base_events.py:181] created at D:\Program\Lib\asyncio\runners.py:101> took 1.208 seconds
+FAIL
+test_real_failed_child_stderr_does_not_escape (test_basic_memory.PersistentConnectionTests.test_real_failed_child_stderr_does_not_escape) ... FAIL
+
+======================================================================
+FAIL: test_stdio_spawn_does_not_inherit_host_identity_values (test_basic_memory.PersistentConnectionTests.test_stdio_spawn_does_not_inherit_host_identity_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 284, in test_stdio_spawn_does_not_inherit_host_identity_values
+    self.assertFalse(any(str(value).startswith("SYNTHETIC_HOST_") for value in spawn.call_args.kwargs["env"].values()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_real_failed_child_stderr_does_not_escape (test_basic_memory.PersistentConnectionTests.test_real_failed_child_stderr_does_not_escape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 307, in test_real_failed_child_stderr_does_not_escape
+    self.assertNotIn("SYNTHETIC_BM_PRIVATE_STDERR_SENTINEL", result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SYNTHETIC_BM_PRIVATE_STDERR_SENTINEL' unexpectedly found in 'SANITIZED_FAILURE\nSYNTHETIC_BM_PRIVATE_STDERR_SENTINEL\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.852s
+
+FAILED (failures=2)

@@ -1,0 +1,80 @@
+G0_INDEX_START 2026-12-01T08:36:58.437896+00:00
+
+Project: main
+  Rebuilding full-text search index (project index)...
+  project index: 2 observed, 2 indexed, 0 failed, 0 deleted, 1 batches
+  0 stale search rows purged
+  done Full-text search index rebuilt
+  Building vector embeddings (incremental sync)...
+    Embedding entities... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+  done Embeddings complete (index=sqlite-vec, 
+model=FastEmbedEmbeddingProvider:bge-small-en-v1.5:384): 0 entities embedded, 2 
+skipped, 0 errors, 0 with pending chunks
+
+Reindex complete!
+G0_INDEX_READY 2026-12-01T08:37:14.821565+00:00
+[12/01/26 08:37:37] INFO     Starting MCP server 'Basic Memory' transport.py:241
+                             with transport 'stdio'                             
+  + Exception Group Traceback (most recent call last):
+  |   File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce009_live.py", line 77, in <module>
+  |     asyncio.run(main())
+  |     ~~~~~~~~~~~^^^^^^^^
+  |   File "D:\Program\Lib\asyncio\runners.py", line 196, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce009_live.py", line 47, in main
+  |     async with Client(StdioServerParameters(command="docker", args=args, env=ENV), mode="legacy", read_timeout_seconds=90) as client:
+  |                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "D:\CodeX\knowledge-capability-engine\runtime\g0\venv\Lib\site-packages\mcp\client\client.py", line 480, in __aexit__
+  |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  |   File "D:\Program\Lib\contextlib.py", line 768, in __aexit__
+  |     raise exc
+  |   File "D:\Program\Lib\contextlib.py", line 751, in __aexit__
+  |     cb_suppress = await cb(*exc_details)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+  |   File "D:\Program\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "D:\CodeX\knowledge-capability-engine\runtime\g0\venv\Lib\site-packages\mcp\client\stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "D:\CodeX\knowledge-capability-engine\runtime\g0\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "D:\CodeX\knowledge-capability-engine\runtime\g0\venv\Lib\site-packages\mcp\client\stdio.py", line 205, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "D:\Program\Lib\contextlib.py", line 751, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\CodeX\knowledge-capability-engine\runtime\g0\venv\Lib\site-packages\mcp\client\session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\CodeX\knowledge-capability-engine\runtime\g0\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce009_live.py", line 51, in main
+      |     result = await router.search("routerprobe")
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "D:\CodeX\knowledge-capability-engine\packages\kce_core\router.py", line 53, in search
+      |     candidates = await self.adapter.backend.search(query)
+      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "D:\CodeX\knowledge-capability-engine\packages\kce_core\adapters\basic_memory.py", line 45, in search
+      |     return search_paths(await self._call("bm_search", dict(query=query, mode="text", items=["note"],
+      |         compact=True, page=1, page_size=30)))
+      |   File "D:\CodeX\knowledge-capability-engine\packages\kce_core\adapters\search.py", line 13, in search_paths
+      |     raise KCEError("UNAVAILABLE", "BM ������Ӧ������")
+      | kce_core.errors.KCEError: BM ������Ӧ������
+      +------------------------------------

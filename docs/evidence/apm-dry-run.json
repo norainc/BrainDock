@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+    "install",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source",
+    "--target",
+    "claude,codex",
+    "--dry-run"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\target",
+  "exit_code": 0,
+  "elapsed_seconds": 1.954,
+  "stdout": "[*] Validating 1 package...\n[+] D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source\n[i] Dry run: Would add 1 package to apm.yml\n[>] Previewing 1 package...\n[i] Dry run mode - showing what would change:\n[i] APM dependencies (1):\n[i]   - D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source -> install\n[i] [dry-run] Stale-file cleanup (renames within a package or in the project's .apm/ content) is not previewed -- it requires running integration. Run without --dry-run to apply.\n\n[i] Dry run completed: would install 1 APM dependency in 0.7s.\n",
+  "stderr": ""
+}

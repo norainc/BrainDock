@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "tool",
+    "context",
+    "--help"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 2.586,
+  "stdout": "                                                                               \n Usage: bm tool context [OPTIONS] {identifier}                                 \n                                                                               \n Follow a note's relations (bm_context).                                       \n                                                                               \n Examples:                                                                     \n                                                                               \n bm tool context specs/search                                                  \n bm tool context memory://specs/* --depth 2 --since 30d                        \n                                                                               \n┌─ Arguments ─────────────────────────────────────────────────────────────────┐\n│ *    identifier      <str>  Note or memory:// URL to start from [required]  │\n└─────────────────────────────────────────────────────────────────────────────┘\n┌─ Options ───────────────────────────────────────────────────────────────────┐\n│ --depth              <int>   Relation hops to follow (1-5)                  │\n│ --since              <str>   How far back: '7d', 'last week'                │\n│ --max-related        <int>   Most related results                           │\n│ --compact            <bool>  Omit bodies                                    │\n│ --page               <int>   Page number [default: 1]                       │\n│ --page-size          <int>   Results per page (1-100) [default: 10]         │\n│ --project            <str>   Project name, 'workspace/project', or project  │\n│                              id. Defaults to the default project.           │\n│ --json               <bool>  Print the tool's JSON result                   │\n│ --local              <bool>  Force local API routing (ignore cloud mode)    │\n│ --cloud              <bool>  Force cloud API routing                        │\n│ --help               <bool>  Show this message and exit.                    │\n└─────────────────────────────────────────────────────────────────────────────┘\n\n",
+  "stderr": ""
+}

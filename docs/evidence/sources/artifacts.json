@@ -1,0 +1,188 @@
+[
+  {
+    "url": "https://files.pythonhosted.org/packages/ee/e8/64511d7619dd8ef3208ba4fa2b7df6ea3591f96ed33fce0021d81ebcdc07/basic_memory-1.0.0-py3-none-any.whl",
+    "file": "runtime\\g0\\basic_memory-1.0.0-py3-none-any.whl",
+    "sha256": "a2d2c1589616c9599aec9edd6597d508028c5af88632312fc0990dcaccf02867",
+    "bytes": 1883480
+  },
+  {
+    "url": "https://files.pythonhosted.org/packages/fa/68/2c86228fd2a30be0b8f8031bd84524edf463299632e6e450ba645bf75467/apm_cli-0.39.1-py3-none-any.whl",
+    "file": "runtime\\g0\\apm_cli-0.39.1-py3-none-any.whl",
+    "sha256": "af1636869ee0217129549f16d8ac9e645c77af5a6d4fbfc9dbd08e47bdefd0da",
+    "bytes": 3252236
+  },
+  {
+    "url": "https://files.pythonhosted.org/packages/20/d7/4a2878f128df729db3ca04e71bfce26405cc2e0c9ebe19c592feeb4c61b9/mcp-2.3.0-py3-none-any.whl",
+    "file": "runtime\\g0\\mcp-2.3.0-py3-none-any.whl",
+    "sha256": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+    "bytes": 368664
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/pyproject.toml",
+    "file": "docs\\evidence\\sources\\bm-pinned-pyproject.toml",
+    "sha256": "5f2492836aa3ae181e35131893cd3eb3c07a46092013687de0471bb1750554e9",
+    "bytes": 11135
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/LICENSE",
+    "file": "docs\\evidence\\sources\\bm-pinned-LICENSE",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "bytes": 34523
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/src/basic_memory/config.py",
+    "file": "docs\\evidence\\sources\\bm-pinned-src_basic_memory_config.py",
+    "sha256": "d8c883c41d40b07475251c8cc8a2f437b5a91b3df0d16305c5adf7a24ce7469e",
+    "bytes": 17506
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/src/basic_memory/config_models.py",
+    "file": "docs\\evidence\\sources\\bm-pinned-src_basic_memory_config_models.py",
+    "sha256": "dbe5e04388a9b0e0b6e3bfb60b89155067fd8dccda7321e2886afe222c0f46b5",
+    "bytes": 44871
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/src/basic_memory/cli/main.py",
+    "file": "docs\\evidence\\sources\\bm-pinned-src_basic_memory_cli_main.py",
+    "sha256": "94a6d0ef223153df0445adba7159d6b5d4c080a8f66354ee0203a953f229a53c",
+    "bytes": 1259
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/src/basic_memory/mcp/tools/read.py",
+    "file": "docs\\evidence\\sources\\bm-pinned-src_basic_memory_mcp_tools_read.py",
+    "sha256": "29450e416531a13ec7d92d82670941f63c5ea57c65c95da10dde594bcd17989a",
+    "bytes": 12372
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/src/basic_memory/mcp/tools/write.py",
+    "file": "docs\\evidence\\sources\\bm-pinned-src_basic_memory_mcp_tools_write.py",
+    "sha256": "03939faa3ea080bc712531c9a094388151b90f25e01db3f7bcdf4147130942fe",
+    "bytes": 18695
+  },
+  {
+    "url": "https://raw.githubusercontent.com/basicmachines-co/basic-memory/v1.0.0/src/basic_memory/mcp/tools/search.py",
+    "file": "docs\\evidence\\sources\\bm-pinned-src_basic_memory_mcp_tools_search.py",
+    "sha256": "cd1b67d6ec468bab4558a3ba8ae33bb0da56955bd16f31dc0a7508706cc042ab",
+    "bytes": 27651
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/apm/v0.39.1/pyproject.toml",
+    "file": "docs\\evidence\\sources\\apm-pinned-pyproject.toml",
+    "sha256": "4590eb2e32f42855da1b0a3a783bc5b691a8876462cb167cbfb71197c56c13ad",
+    "bytes": 10350
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/apm/v0.39.1/LICENSE",
+    "file": "docs\\evidence\\sources\\apm-pinned-LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "bytes": 11358
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/apm/v0.39.1/LICENSING.md",
+    "file": "docs\\evidence\\sources\\apm-pinned-LICENSING.md",
+    "sha256": "8a4053c8e0d1b47160ff3e45c9b1ca42e8eb3e257ea1c549bba79d35569490f3",
+    "bytes": 3091
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/apm/v0.39.1/src/apm_cli/entrypoint.py",
+    "file": "docs\\evidence\\sources\\apm-pinned-src_apm_cli_entrypoint.py",
+    "sha256": "2c51d6ce1255d6c57a1089745bb858c8aa039f9b29a9c9922c0d7e89b660d77c",
+    "bytes": 1328
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/apm/v0.39.1/docs/src/content/docs/reference/cli/compile.md",
+    "file": "docs\\evidence\\sources\\apm-pinned-docs_src_content_docs_reference_cli_compile.md",
+    "sha256": "61f4d42018b0c114697431708ffb0a2305265a59c8e9acfcf9e7ae44899869b5",
+    "bytes": 23427
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/apm/v0.39.1/docs/src/content/docs/reference/cli/install.md",
+    "file": "docs\\evidence\\sources\\apm-pinned-docs_src_content_docs_reference_cli_install.md",
+    "sha256": "52214203a7a147817875ac6d4a97f5bef9102c7ec130728b16469bdab6978949",
+    "bytes": 74699
+  },
+  {
+    "url": "https://raw.githubusercontent.com/originoneai/awr/v0.7.0/Cargo.toml",
+    "file": "docs\\evidence\\sources\\awr-pinned-Cargo.toml",
+    "sha256": "6d8bca57d1b594052b53ff269be45ebf2e697b79e4b774bfe9bc51c92e8e9456",
+    "bytes": 1720
+  },
+  {
+    "url": "https://raw.githubusercontent.com/originoneai/awr/v0.7.0/LICENSE",
+    "file": "docs\\evidence\\sources\\awr-pinned-LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bytes": 11357
+  },
+  {
+    "url": "https://raw.githubusercontent.com/originoneai/awr/v0.7.0/README.md",
+    "file": "docs\\evidence\\sources\\awr-pinned-README.md",
+    "sha256": "ab438a8c9163360402089906ec6a4ef7d47ad72e6d37dbc9f101c0620b3fdc89",
+    "bytes": 17996
+  },
+  {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/pyproject.toml",
+    "file": "docs\\evidence\\sources\\mcp-pinned-pyproject.toml",
+    "sha256": "db642c4ab5c3166ab688d679a637786c270703b2c37e8983b1c0b7f1ccdd045a",
+    "bytes": 12746
+  },
+  {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/LICENSE",
+    "file": "docs\\evidence\\sources\\mcp-pinned-LICENSE",
+    "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+    "bytes": 1071
+  },
+  {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/README.md",
+    "file": "docs\\evidence\\sources\\mcp-pinned-README.md",
+    "sha256": "080c4d6957abb7747fbca71dd2be9512bbbe70a7557339f4be4f29b39e266857",
+    "bytes": 4561
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/package.json",
+    "file": "docs\\evidence\\sources\\dsh-pinned-package.json",
+    "sha256": "e6c8b4752c493e220c104d08468385e344ee424e2a66b6770145875fcb9cde0c",
+    "bytes": 22183
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/LICENSE",
+    "file": "docs\\evidence\\sources\\dsh-pinned-LICENSE",
+    "sha256": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+    "bytes": 1065
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/docs/subsystems/mcp.md",
+    "file": "docs\\evidence\\sources\\dsh-pinned-docs_subsystems_mcp.md",
+    "sha256": "affd36b74d1a313bd31c72cfc93fa50a30d4b246e3046f5672e3de5c11d5f875",
+    "bytes": 20163
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/docs/subsystems/tools.md",
+    "file": "docs\\evidence\\sources\\dsh-pinned-docs_subsystems_tools.md",
+    "sha256": "3dde7618a719dcf72ad816f4874a4dfd363cc07fe3f93dd72d8d9b840fce6ed5",
+    "bytes": 62821
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/docs/subsystems/skills.md",
+    "file": "docs\\evidence\\sources\\dsh-pinned-docs_subsystems_skills.md",
+    "sha256": "d2055d19f76530e41232601e29916f856ca8a1f5fda2959f714ec23214400677",
+    "bytes": 26448
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/docs/user/guide/mcp-memory.md",
+    "file": "docs\\evidence\\sources\\dsh-pinned-docs_user_guide_mcp-memory.md",
+    "sha256": "cc7a1215afb0b13d28fe21dda8913ad15ae7ddb37e71e1f690e05d729696d7f4",
+    "bytes": 6695
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/docs/cli-help.md",
+    "file": "docs\\evidence\\sources\\dsh-pinned-docs_cli-help.md",
+    "sha256": "3b56aa5e478da58a9439639d18144dcb7c201edd37683c4bd729b1a124b45907",
+    "bytes": 7607
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.3-alpha.3/packages/mcp/mcp-client/README.md",
+    "file": "docs\\evidence\\sources\\dsh-pinned-packages_mcp_mcp-client_README.md",
+    "sha256": "48f60f8b4bba806ee9885b2070794d97be246676421750184345683b51ba2b83",
+    "bytes": 35326
+  }
+]

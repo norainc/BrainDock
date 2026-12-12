@@ -1,0 +1,28 @@
+id: skill.knowledge-search
+name: knowledge-search
+version: '0.1.0'
+kind: skill
+domain: knowledge
+status: draft
+description: 整理检索请求与结果核查清单；无对外检索入口
+triggers: [knowledge search, 知识检索]
+inputs: [question, scope]
+outputs: [search_request, search_summary]
+knowledge_refs: []
+required_dependencies: []
+optional_dependencies: []
+permissions:
+  filesystem: none
+  network: false
+  database: none
+cost:
+  instruction_tokens: 350
+  estimated_tool_calls: 0
+compatibility:
+  claude-code: untested
+  codex: untested
+  deepseek: untested
+source_ref: local-authored-synthetic:kce010
+license: MIT
+content_sha256: feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20
+resources: {}

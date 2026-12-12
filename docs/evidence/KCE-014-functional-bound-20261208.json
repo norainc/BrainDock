@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "ci_actual_success": true,
+    "ci_all_77_inputs_current": true,
+    "original_archive_sha_exact": true,
+    "all_72_original_sources_and_archive_bytes_current": true,
+    "a04_actual_ci_required_cases_ok": false,
+    "actual_distinct_os_role_checks": true,
+    "four_actual_sections_one_reference_version": true,
+    "KCE-014-domains-os-snapshot-20261205-20261202.json_original_success": true,
+    "KCE-014-domains-os-snapshot-20261205-20261202.json_sources_current": true,
+    "KCE-014-invalidation-snapshot-20261205.json_original_success": true,
+    "KCE-014-invalidation-snapshot-20261205.json_sources_current": true,
+    "KCE-014-drift-live-snapshot-20261205.json_original_success": true,
+    "KCE-014-drift-live-snapshot-20261205.json_sources_current": true,
+    "KCE-014-observatory-live-snapshot-20261205.json_original_success": true,
+    "KCE-014-observatory-live-snapshot-20261205.json_sources_current": true,
+    "KCE-014-wiki-gaps-live-20261207T115921.json_original_success": true,
+    "KCE-014-wiki-gaps-live-20261207T115921.json_sources_current": true,
+    "KCE-014-unknown-feedback-20261208.json_original_success": true,
+    "KCE-014-unknown-feedback-20261208.json_sources_current": true,
+    "KCE-014-concurrent-version-live-20261207T115143.json_original_success": true,
+    "KCE-014-concurrent-version-live-20261207T115143.json_sources_current": true
+  },
+  "failed": 1,
+  "reports_sha256": {
+    "KCE-014-tests-snapshot-20261205.json": "1fb7fca34539efd8048678815ec523b508b5be0c81941daf1fd01613c51d2c20",
+    "KCE-014-domains-os-snapshot-20261205-20261202.json": "8629e366010109337039504531633acdd1f74f8c097c8351ff7f64751639a450",
+    "KCE-014-invalidation-snapshot-20261205.json": "35e32089ecacfc599aa9fb1d3d815af50115a9176301d7b52e3d54920190766a",
+    "KCE-014-drift-live-snapshot-20261205.json": "e61e0bc8458d0be2f4b7b198b1e3173217cf24829525017fa9b455c582b3db10",
+    "KCE-014-observatory-live-snapshot-20261205.json": "5edb3a1d4f3afd05578604bb781c31c9013682695e5c719943aeab32fa1d6e73",
+    "KCE-014-wiki-gaps-live-20261207T115921.json": "31b2d81ea9198d4706a04079767f5cbb0737d328f5b1592eacc1c737e90bbcec",
+    "KCE-014-unknown-feedback-20261208.json": "d3d9a3afd1d8060103e598c6473ae6262586c48eeb02aa1dfe2e0e5cb583efe3",
+    "KCE-014-concurrent-version-live-20261207T115143.json": "e8474cfd34a8ae414223d3d2a40be984ae25dd7be510ccb2601d256cf0358749"
+  },
+  "acceptance": {
+    "A04": "Pass within synthetic role/API contract",
+    "A05": "Pass within documented Wiki/Router contract",
+    "A07": "Pass within synthetic event semantics",
+    "A09": "Pass recommendation_only functionality"
+  },
+  "scope": "既定合成条件逐条关联；非真人审批/反馈、生产部署、全部cold行为、实际Skill执行、全局最优、真实Token或G1/G2。原历史失败保留。"
+}

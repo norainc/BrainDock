@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "tool",
+    "--help"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 5.825,
+  "stdout": "                                                                               \n Usage: bm tool [OPTIONS] COMMAND [ARGS]...                                    \n                                                                               \n Call the bm_* MCP tools from the shell                                        \n                                                                               \n┌─ Options ───────────────────────────────────────────────────────────────────┐\n│ --help        <bool>  Show this message and exit.                           │\n└─────────────────────────────────────────────────────────────────────────────┘\n┌─ Commands ──────────────────────────────────────────────────────────────────┐\n│ read     Read a note or file (bm_read).                                     │\n│ write    Create a note, or replace one with --overwrite (bm_write).         │\n│ edit     Change part of a note (bm_edit).                                   │\n│ move     Move or rename a note or folder (bm_move).                         │\n│ delete   Delete a note, or a folder with --recursive (bm_delete).           │\n│ list     List one folder (bm_list).                                         │\n│ find     Find files by name or notes by frontmatter, recursively (bm_find). │\n│ search   Search notes, ranked by relevance (bm_search).                     │\n│ context  Follow a note's relations (bm_context).                            │\n│ project  List projects, create one, or show recent activity (bm_project).   │\n│ schema   Validate notes against a schema, infer one, or show drift          │\n│          (bm_schema).                                                       │\n└─────────────────────────────────────────────────────────────────────────────┘\n\n",
+  "stderr": ""
+}

@@ -1,0 +1,22 @@
+test_scope_root_spelling_cannot_change_behind_control_proof (test_authority_read_scope.AuthorityReadScopeTests.test_scope_root_spelling_cannot_change_behind_control_proof) ... Executing <Task finished name='Task-2' coro=<AuthorityReadScopeTests.test_scope_root_spelling_cannot_change_behind_control_proof() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py:50> exception=AssertionError('KCEError not raised') created at D:\Program\Lib\asyncio\runners.py:101> took 0.222 seconds
+FAIL
+
+======================================================================
+FAIL: test_scope_root_spelling_cannot_change_behind_control_proof (test_authority_read_scope.AuthorityReadScopeTests.test_scope_root_spelling_cannot_change_behind_control_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py", line 60, in test_scope_root_spelling_cannot_change_behind_control_proof
+    with self.assertRaises(KCEError) as changed:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.284s
+
+FAILED (failures=1)

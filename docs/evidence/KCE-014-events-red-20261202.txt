@@ -1,0 +1,39 @@
+test_trusted_launcher_records_search_in_existing_domain_store (test_harness.HarnessTests.test_trusted_launcher_records_search_in_existing_domain_store) ... Executing <Task finished name='Task-1' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.227 seconds
+FAIL
+test_trusted_launcher_refuses_wrong_domain_event_store (test_harness.HarnessTests.test_trusted_launcher_refuses_wrong_domain_event_store) ... Executing <Task finished name='Task-6' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.219 seconds
+FAIL
+
+======================================================================
+FAIL: test_trusted_launcher_records_search_in_existing_domain_store (test_harness.HarnessTests.test_trusted_launcher_records_search_in_existing_domain_store)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_harness.py", line 233, in test_trusted_launcher_records_search_in_existing_domain_store
+    self.assertIsNotNone(gateway.router.heat)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_trusted_launcher_refuses_wrong_domain_event_store (test_harness.HarnessTests.test_trusted_launcher_refuses_wrong_domain_event_store)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_harness.py", line 244, in test_trusted_launcher_refuses_wrong_domain_event_store
+    with self.assertRaises(KCEError) as error:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.634s
+
+FAILED (failures=2)

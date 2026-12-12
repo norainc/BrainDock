@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "clone",
+    "--no-hardlinks",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop\\remote.git",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005\\live-20261130T141445\\git-copy-141844"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.283,
+  "stdout": "",
+  "stderr": "Cloning into 'D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005\\live-20261130T141445\\git-copy-141844'...\ndone.\n"
+}

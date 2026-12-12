@@ -1,0 +1,19 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "evidence",
+    "add",
+    "--input",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce007-evidence.json",
+    "--expected-revision",
+    "206",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.165,
+  "stdout": "{\n  \"event_id\": \"01M8QSEX3FVYMK2JNYBRKRZE77\",\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"runtime/g0/venv/Scripts/python.exe docs/evidence/kce007_verify.py; runtime/g0/venv/Scripts/python.exe docs/evidence/kce007_live.py; runtime/g0/venv/Scripts/python.exe docs/evidence/kce007_os_probe.py\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-007-PUBLICATION-20261201\",\n    \"id\": \"01M8QSEX3D07HP191N27TGCSQ7\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-007-completion.json\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"revision\": 1,\n    \"scope\": [\n      \"受控发布、来源与即时失效的合成域组件和真实 BM/OS 夹具\",\n      \"不是完整 A04/A11、G1/G2、认证 Harness、Windows 多用户或生产接入认证\"\n    ],\n    \"sha256\": \"d828d13cf848b7bc871bd02a9ab099e140b4604da3c75c67637b3e10d91932c6\",\n    \"source_ref\": null,\n    \"source_sha\": \"8ad37390c29d86a6b1d1f1fbd07e634d4b5954bfcec28a47c44145c58be54062\",\n    \"summary\": \"Completion report for KCE-007\",\n    \"verified_at\": 1796094784298,\n    \"work_item_id\": \"01M8PF02SR179048HN67JD1MV5\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 207,\n  \"source_refresh_performed\": true,\n  \"validation_basis\": \"caller_supplied_bindings\"\n}\n",
+  "stderr": ""
+}

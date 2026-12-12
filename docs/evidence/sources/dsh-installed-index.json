@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.2-rc.3/package.json",
+    "file": "docs\\evidence\\sources\\dsh-installed-package.json",
+    "sha256": "23d0b7ff113a11437900ab0a3c55fcd86f6d62027f4ff3e1aeb5ae08bee8db9c"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.2-rc.3/docs/subsystems/mcp.md",
+    "file": "docs\\evidence\\sources\\dsh-installed-docs_subsystems_mcp.md",
+    "sha256": "2f10bebd162028b9ba5129e1ac147be5cd46c01923a2365b02543dbbca31db5e"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v0.2.2-rc.3/docs/subsystems/skills.md",
+    "file": "docs\\evidence\\sources\\dsh-installed-docs_subsystems_skills.md",
+    "sha256": "aca8d782ed0dee222851fc1a7e913a7c5f420f70a2f5d3ac9fbd238afd1082ee"
+  }
+]

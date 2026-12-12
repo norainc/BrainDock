@@ -1,0 +1,22 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "work",
+    "prepare-completion",
+    "KCE-007",
+    "--report",
+    "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-007-completion.json",
+    "--evidence-key",
+    "KCE-007-PUBLICATION-20261201",
+    "--source-sha",
+    "8ad37390c29d86a6b1d1f1fbd07e634d4b5954bfcec28a47c44145c58be54062",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.171,
+  "stdout": "{\n  \"completion\": {\n    \"acceptance\": [\n      {\n        \"criterion\": \"AI 仅创建候选；可信审核记录、来源血缘、publication revision 与 CAS 实现并通过负向测试，不接受模型自选 reviewer\",\n        \"evidence\": [\n          \"KCE-007-PUBLICATION-20261201\"\n        ]\n      },\n      {\n        \"criterion\": \"正式输出复核批准版本与 access_epoch，发布、外部变更、撤销和删除使旧输出失效；并发及失败关闭测试通过\",\n        \"evidence\": [\n          \"KCE-007-PUBLICATION-20261201\"\n        ]\n      },\n      {\n        \"criterion\": \"实现、接口、ADR 与 A04/A11 验收证据一致，未满足完整执行边界时不接真实资料或声称生产通过\",\n        \"evidence\": [\n          \"KCE-007-PUBLICATION-20261201\"\n        ]\n      }\n    ],\n    \"minimum_level\": \"locally_verified\",\n    \"required_evidence\": [],\n    \"source_sha\": \"8ad37390c29d86a6b1d1f1fbd07e634d4b5954bfcec28a47c44145c58be54062\",\n    \"version\": 1\n  },\n  \"completion_claimed\": false,\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"runtime/g0/venv/Scripts/python.exe docs/evidence/kce007_verify.py; runtime/g0/venv/Scripts/python.exe docs/evidence/kce007_live.py; runtime/g0/venv/Scripts/python.exe docs/evidence/kce007_os_probe.py\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-007-PUBLICATION-20261201\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-007-completion.json\",\n    \"scope\": [\n      \"受控发布、来源与即时失效的合成域组件和真实 BM/OS 夹具\",\n      \"不是完整 A04/A11、G1/G2、认证 Harness、Windows 多用户或生产接入认证\"\n    ],\n    \"sha256\": \"d828d13cf848b7bc871bd02a9ab099e140b4604da3c75c67637b3e10d91932c6\",\n    \"source_sha\": \"8ad37390c29d86a6b1d1f1fbd07e634d4b5954bfcec28a47c44145c58be54062\",\n    \"summary\": \"Completion report for KCE-007\",\n    \"verified_at\": 1796094784298,\n    \"work_item_key\": \"KCE-007\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"level_basis\": \"caller_assertion\",\n  \"next_action\": \"record_evidence_then_complete_with_current_revision_and_owned_session\",\n  \"ok\": true,\n  \"project_revision\": 206,\n  \"read_only\": false,\n  \"report_sha256\": \"d828d13cf848b7bc871bd02a9ab099e140b4604da3c75c67637b3e10d91932c6\",\n  \"snapshot\": {\n    \"coherent\": true,\n    \"project_revision\": 206,\n    \"source_currentness_verified\": true,\n    \"source_refresh_revision\": 206,\n    \"source_state_fingerprint\": \"sha256:d094bd59af95e7880bb4c98494907873ea6095f0fb9b077eb87791184fb6c695\",\n    \"storage\": \"private_memory\",\n    \"version\": 1\n  },\n  \"source_issues\": [],\n  \"source_refresh_performed\": true,\n  \"source_warnings\": 0,\n  \"stage\": \"report_validated\",\n  \"verification_executed\": false,\n  \"version\": 1,\n  \"warning\": null\n}\n",
+  "stderr": ""
+}

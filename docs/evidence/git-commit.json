@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "commit",
+    "-m",
+    "Synthetic revision one"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\git-20261129T082256\\a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.149,
+  "stdout": "[master (root-commit) 7618e28] Synthetic revision one\n 1 file changed, 5 insertions(+)\n create mode 100644 note.md\n",
+  "stderr": ""
+}

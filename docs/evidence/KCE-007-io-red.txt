@@ -1,0 +1,122 @@
+test_activation_and_read_use_same_depth_budget (test_publication.PublicationTests.test_activation_and_read_use_same_depth_budget) ... Executing <Task finished name='Task-2' coro=<PublicationTests.test_activation_and_read_use_same_depth_budget() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:297> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.965 seconds
+ok
+test_candidate_and_original_draft_checksum_cas (test_publication.PublicationTests.test_candidate_and_original_draft_checksum_cas) ... Executing <Task finished name='Task-7' coro=<PublicationTests.test_candidate_and_original_draft_checksum_cas() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:84> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.178 seconds
+ok
+test_candidate_directory_failure_is_structured (test_publication.PublicationTests.test_candidate_directory_failure_is_structured) ... ERROR
+test_cli_has_no_actor_or_role_override (test_publication.PublicationTests.test_cli_has_no_actor_or_role_override) ... ok
+test_declared_dependency_revision_must_match_resolved_version (test_publication.PublicationTests.test_declared_dependency_revision_must_match_resolved_version) ... Executing <Task finished name='Task-20' coro=<PublicationTests.test_declared_dependency_revision_must_match_resolved_version() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:250> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.562 seconds
+ok
+test_delete_directory_failure_keeps_tombstone_and_original (test_publication.PublicationTests.test_delete_directory_failure_keeps_tombstone_and_original) ... Executing <Task finished name='Task-25' coro=<PublicationTests.test_delete_directory_failure_keeps_tombstone_and_original() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:329> exception=FileExistsError(17, '���ļ��Ѵ���ʱ���޷��������ļ���') created at D:\Program\Lib\asyncio\runners.py:101> took 0.268 seconds
+ERROR
+test_external_edit_delete_and_tombstone (test_publication.PublicationTests.test_external_edit_delete_and_tombstone) ... Executing <Task finished name='Task-30' coro=<PublicationTests.test_external_edit_delete_and_tombstone() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:156> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.340 seconds
+ok
+test_external_target_race_preserves_both_versions (test_publication.PublicationTests.test_external_target_race_preserves_both_versions) ... Executing <Task finished name='Task-35' coro=<PublicationTests.test_external_target_race_preserves_both_versions() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:205> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.371 seconds
+ok
+test_failed_index_never_activates_or_restores_old_grant (test_publication.PublicationTests.test_failed_index_never_activates_or_restores_old_grant) ... Executing <Task finished name='Task-40' coro=<PublicationTests.test_failed_index_never_activates_or_restores_old_grant() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:114> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.409 seconds
+ok
+test_index_rewrite_quarantined (test_publication.PublicationTests.test_index_rewrite_quarantined) ... Executing <Task finished name='Task-45' coro=<PublicationTests.test_index_rewrite_quarantined() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:123> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.185 seconds
+ok
+test_pending_state_visible_before_file_change (test_publication.PublicationTests.test_pending_state_visible_before_file_change) ... Executing <Task finished name='Task-50' coro=<PublicationTests.test_pending_state_visible_before_file_change() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:169> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.228 seconds
+ok
+test_principal_from_os_not_environment_username (test_publication.PublicationTests.test_principal_from_os_not_environment_username) ... ok
+test_publish_sources_lineage_and_grant (test_publication.PublicationTests.test_publish_sources_lineage_and_grant) ... Executing <Task finished name='Task-59' coro=<PublicationTests.test_publish_sources_lineage_and_grant() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:68> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.275 seconds
+ok
+test_resolved_source_revocation_invalidates_dependent_immediately (test_publication.PublicationTests.test_resolved_source_revocation_invalidates_dependent_immediately) ... Executing <Task finished name='Task-64' coro=<PublicationTests.test_resolved_source_revocation_invalidates_dependent_immediately() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:229> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.505 seconds
+ok
+test_reviewer_bm_ignores_agent_writable_current_directory (test_publication.PublicationTests.test_reviewer_bm_ignores_agent_writable_current_directory) ... ok
+test_reviewer_entrypoint_requires_isolated_python (test_publication.PublicationTests.test_reviewer_entrypoint_requires_isolated_python) ... ok
+test_revocation_during_observation_still_blocks_output (test_publication.PublicationTests.test_revocation_during_observation_still_blocks_output) ... Executing <Task finished name='Task-77' coro=<PublicationTests.test_revocation_during_observation_still_blocks_output() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:220> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.278 seconds
+ok
+test_revoke_during_index_cannot_be_overridden (test_publication.PublicationTests.test_revoke_during_index_cannot_be_overridden) ... Executing <Task finished name='Task-82' coro=<PublicationTests.test_revoke_during_index_cannot_be_overridden() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:131> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.279 seconds
+ok
+test_revoke_in_flight_read_and_future_read (test_publication.PublicationTests.test_revoke_in_flight_read_and_future_read) ... Executing <Task pending name='Task-87' coro=<PublicationTests.test_revoke_in_flight_read_and_future_read() running at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:150> wait_for=<Future pending cb=[Task.task_wakeup()] created at D:\Program\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at D:\Program\Lib\asyncio\base_events.py:181] created at D:\Program\Lib\asyncio\runners.py:101> took 0.193 seconds
+ok
+test_separate_process_cannot_enter_held_writer_lock (test_publication.PublicationTests.test_separate_process_cannot_enter_held_writer_lock) ... ok
+test_shared_source_graph_is_checked_once_per_snapshot (test_publication.PublicationTests.test_shared_source_graph_is_checked_once_per_snapshot) ... Executing <Task finished name='Task-97' coro=<PublicationTests.test_shared_source_graph_is_checked_once_per_snapshot() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:341> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.245 seconds
+ok
+test_state_domain_unknown_version_duplicate_keys_and_stale_lock (test_publication.PublicationTests.test_state_domain_unknown_version_duplicate_keys_and_stale_lock) ... ok
+test_two_prepared_updates_only_one_can_publish (test_publication.PublicationTests.test_two_prepared_updates_only_one_can_publish) ... Executing <Task pending name='Task-106' coro=<PublicationTests.test_two_prepared_updates_only_one_can_publish() running at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:110> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at D:\Program\Lib\asyncio\tasks.py:767> cb=[_run_until_complete_cb() at D:\Program\Lib\asyncio\base_events.py:181] created at D:\Program\Lib\asyncio\runners.py:101> took 0.360 seconds
+Executing <Task finished name='Task-107' coro=<PublicationTests.publish() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:40> result={'access_epoch': 4, 'checksum': '788088b8e2f1...ab31489a46759', 'id': 'KB-4239f192e...5afd4d5557cf9', 'revision': 2, ...} created at D:\Program\Lib\asyncio\tasks.py:750> took 0.119 seconds
+ok
+test_unapproved_and_wrong_os_reviewer_refused (test_publication.PublicationTests.test_unapproved_and_wrong_os_reviewer_refused) ... ok
+test_unresolved_source_later_registered_requires_new_review (test_publication.PublicationTests.test_unresolved_source_later_registered_requires_new_review) ... Executing <Task finished name='Task-118' coro=<PublicationTests.test_unresolved_source_later_registered_requires_new_review() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:238> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.488 seconds
+ok
+test_update_cas_and_old_file_preserved (test_publication.PublicationTests.test_update_cas_and_old_file_preserved) ... Executing <Task finished name='Task-123' coro=<PublicationTests.test_update_cas_and_old_file_preserved() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:95> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.460 seconds
+ok
+
+======================================================================
+ERROR: test_candidate_directory_failure_is_structured (test_publication.PublicationTests.test_candidate_directory_failure_is_structured)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] ϵͳ�Ҳ���ָ����·����: 'D:\\CodeX\\knowledge-capability-engine\\runtime\\tmpgewh0yk3\\.knowledge\\candidates\\99e81946179e429eaab0185d07f95e66\\vault\\wiki'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Program\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] ϵͳ�Ҳ���ָ����·����: 'D:\\CodeX\\knowledge-capability-engine\\runtime\\tmpgewh0yk3\\.knowledge\\candidates\\99e81946179e429eaab0185d07f95e66\\vault'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Program\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] ϵͳ�Ҳ���ָ����·����: 'D:\\CodeX\\knowledge-capability-engine\\runtime\\tmpgewh0yk3\\.knowledge\\candidates\\99e81946179e429eaab0185d07f95e66'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 326, in test_candidate_directory_failure_is_structured
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 35, in prepare
+    return self.authority.prepare("inbox/proposal.md", "wiki/published.md", normalizer=lambda vault: None, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CodeX\knowledge-capability-engine\packages\kce_core\publication\authority.py", line 139, in prepare
+    candidate.parent.mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Program\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program\Lib\pathlib\_local.py", line 726, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'D:\\CodeX\\knowledge-capability-engine\\runtime\\tmpgewh0yk3\\.knowledge\\candidates'
+
+======================================================================
+ERROR: test_delete_directory_failure_keeps_tombstone_and_original (test_publication.PublicationTests.test_delete_directory_failure_keeps_tombstone_and_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 335, in test_delete_directory_failure_keeps_tombstone_and_original
+    self.authority.revoke(published["id"], expected_revision=1, delete=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CodeX\knowledge-capability-engine\packages\kce_core\publication\authority.py", line 357, in revoke
+    history.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'D:\\CodeX\\knowledge-capability-engine\\runtime\\tmpapev62nz\\.knowledge\\history'
+
+----------------------------------------------------------------------
+Ran 26 tests in 10.776s
+
+FAILED (errors=2)

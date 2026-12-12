@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-12-03T05:28:36.618726+00:00",
+  "decision": "retire prototype before full1k use; abnormal tree cleanup not certified",
+  "source_kind": "experimental source archive, not product Git commit",
+  "source_sha": "f9da90ab2811ac4296299171dba3a42fc4ed7114b014e5642cfaff2e7d1333e3",
+  "archive": "KCE-014-index-worker-retired-source-20261203.zip",
+  "files": {
+    "docs/evidence/kce014_index_worker.py": "2b026751474116a823fc5163daef15020504579d26797e1a370dc8896838b954",
+    "docs/evidence/kce014_index_client.py": "08219eb305cad1b15d33f701c77389069bb4fba5567de6b5c6eca1e716021948",
+    "docs/evidence/kce014_index_probe.py": "ce7d486fa2c4c9282885f04e1ac06a80b939852f6403884159bf7eb6661ca941",
+    "docs/evidence/KCE-014-index-worker-probe-20261203.json": "c163c0b261d2504a5d8c5933e4f663dd1fa486d612dffbe0ff8fad9d43edd1e3",
+    "docs/evidence/KCE-014-index-worker-probe-second-20261203.json": "68b4236a2df37182075bf61c94fc6a4dacda6776cee9d03dc3cf38dcc9613806",
+    "runtime/kce014-index-worker-probe-20261203.txt": "01a28a3272271b652975c6c57434733e51634ec7659c1e881d2e53a530c98152",
+    "runtime/kce014-index-worker-probe-second-20261203.txt": "f73517c97d7723e22cc31e7a207a8b66d2f46ff9c0f6025a6ac42b4adaf66eab",
+    "runtime/kce014-index-worker-probe-third-20261203.txt": "1b8d40170d482e0223b2744709260283a1a74edba3faa41980e567670881f1e1"
+  },
+  "observed_positive_checks": 14,
+  "remaining_required": "launcher may exit before real worker; abnormal process tree ownership and cancellation are unverified",
+  "replacement": "microtest documented public bm_project(create same name/path) real index using existing audited SDK Job lifecycle",
+  "full1k_started": false
+}

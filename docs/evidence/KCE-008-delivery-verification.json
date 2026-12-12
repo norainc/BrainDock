@@ -1,0 +1,96 @@
+{
+  "scope": "Local archive, evidence and source-state consistency; not full A05/product certification",
+  "checks": [
+    {
+      "name": "KCE-004-archive-hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-004-archive-members",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-005-archive-hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-005-archive-members",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-006-archive-hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-006-archive-members",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-007-archive-hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-007-archive-members",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-008-archive-hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "KCE-008-archive-members",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "current-inputs-match",
+      "passed": true,
+      "details": 75
+    },
+    {
+      "name": "CI-95",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "actual-BM-12",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "AWR-completed-bound",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "session-ended-released",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "next-work-planned",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no-root-git",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "local-documentation-links",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "failed": 0
+}

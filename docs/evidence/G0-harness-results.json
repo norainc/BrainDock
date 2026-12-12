@@ -1,0 +1,130 @@
+{
+  "verified_at": "2026-11-30T13:07:53.898366+00:00",
+  "checks": [
+    {
+      "check": "native-failure-traced-to-banner",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "direct-bm-native-banner-setting",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "deterministic-cli-dispatch",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "real-model-bm-read-only",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "same-vault-id-revision-sources-hash",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "synthetic-note-remained-unchanged",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "real-model-correct-final-fields",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "full-approval-denial-retained",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "full-actual-tool-sequence",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "full-actual-result",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "proxy-approval-denial-retained",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "proxy-actual-tool-sequence",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "proxy-actual-result",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "dsh-probe-full",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "dsh-probe-proxy",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "dsh-probe-bm",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "dsh-probe-missing-command",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "installed-dsh-source-hashes",
+      "status": "Pass",
+      "detail": null
+    }
+  ],
+  "failed": 0,
+  "composer_smoke": [
+    {
+      "mode": "full",
+      "tool_calls": 1,
+      "elapsed_seconds": 11.847,
+      "usage": {
+        "input_tokens": 44110,
+        "cached_input_tokens": 33280,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 51,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "mode": "proxy",
+      "tool_calls": 3,
+      "elapsed_seconds": 13.617,
+      "usage": {
+        "input_tokens": 89446,
+        "cached_input_tokens": 77824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 136,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "bm_usage": {
+    "input_tokens": 69131,
+    "cached_input_tokens": 56192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 136,
+    "reasoning_output_tokens": 0
+  },
+  "scope": "Recorded synthetic smoke correctness only. Not A03/A12/A13 product acceptance. Total task input sums include repeated turns, cache and client context; no isolated schema token attribution or savings claim."
+}

@@ -1,0 +1,188 @@
+{
+  "case": "proxy-readonly",
+  "command": [
+    "codex",
+    "--no-daemon",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "apps",
+    "--json",
+    "--cd",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\codex-live",
+    "-c",
+    "mcp_servers.kce={ \"command\" = \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\runtime\\\\g0\\\\venv\\\\Scripts\\\\python.exe\", \"args\" = [\"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\g0_dummy_mcp.py\", \"--proxy\", \"--read-only\"], \"required\" = true, \"startup_timeout_sec\" = 20 }",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "analytics.enabled=false",
+    "-c",
+    "otel.exporter=\"none\"",
+    "This is an authorized synthetic MCP integration test, not repository development. Compute 1+1 using only the kce MCP namespace. Do not use shell or any other tools. Call discover with query=dummy_00, describe with name=dummy_00, then execute with name=dummy_00 and value=1. Return only the resulting integer. Do not call the tool a second time after success."
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 13.617,
+  "events": [
+    {
+      "type": "thread.started",
+      "thread_id": "01a22761-b6a1-7b50-be81-5a9faa99eabb"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "agent_message",
+        "text": "I’ll run the requested MCP sequence."
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_1",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "discover",
+        "arguments": {
+          "query": "dummy_00"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_1",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "discover",
+        "arguments": {
+          "query": "dummy_00"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "dummy_00"
+            }
+          ],
+          "structured_content": {
+            "result": [
+              "dummy_00"
+            ]
+          }
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_2",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "describe",
+        "arguments": {
+          "name": "dummy_00"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_2",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "describe",
+        "arguments": {
+          "name": "dummy_00"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"name\": \"dummy_00\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"value\": {\n        \"type\": \"integer\"\n      }\n    },\n    \"required\": [\n      \"value\"\n    ],\n    \"additionalProperties\": false\n  }\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_3",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "execute",
+        "arguments": {
+          "name": "dummy_00",
+          "value": 1
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_3",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "execute",
+        "arguments": {
+          "name": "dummy_00",
+          "value": 1
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "2"
+            }
+          ],
+          "structured_content": {
+            "result": 2
+          }
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_4",
+        "type": "agent_message",
+        "text": "2"
+      }
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 89446,
+        "cached_input_tokens": 77824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 136,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "stderr": "Reading additional input from stdin...\n",
+  "scope": "Synthetic smoke test. Usage is total CLI task usage, not isolated schema tokens or A12 benchmark."
+}

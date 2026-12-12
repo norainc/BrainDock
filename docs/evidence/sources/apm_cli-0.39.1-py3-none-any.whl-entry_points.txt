@@ -1,0 +1,2 @@
+[console_scripts]
+apm = apm_cli.entrypoint:main

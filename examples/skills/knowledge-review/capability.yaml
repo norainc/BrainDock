@@ -1,0 +1,28 @@
+id: skill.knowledge-review
+name: knowledge-review
+version: '0.1.0'
+kind: skill
+domain: knowledge-governance
+status: draft
+description: 整理知识草稿人工审核清单
+triggers: [knowledge review, 知识审核]
+inputs: [draft, source, scope, validity]
+outputs: [review_checklist, evidence_gaps]
+knowledge_refs: []
+required_dependencies: []
+optional_dependencies: []
+permissions:
+  filesystem: none
+  network: false
+  database: none
+cost:
+  instruction_tokens: 360
+  estimated_tool_calls: 0
+compatibility:
+  claude-code: untested
+  codex: untested
+  deepseek: untested
+source_ref: local-authored-synthetic:kce010
+license: MIT
+content_sha256: 7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327
+resources: {}

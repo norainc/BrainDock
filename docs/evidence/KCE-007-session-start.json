@@ -1,0 +1,26 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "session",
+    "start",
+    "--work",
+    "KCE-007",
+    "--agent",
+    "codex-kce-publication",
+    "--provider",
+    "openai",
+    "--model",
+    "current-session-inherited",
+    "--claim",
+    "--expected-revision",
+    "184",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.153,
+  "stdout": "{\n  \"claim\": {\n    \"acquired_at\": 1796091682394,\n    \"agent_id\": \"codex-kce-publication\",\n    \"branch_id\": null,\n    \"expires_at\": null,\n    \"id\": \"01M8QPG7JWEFY534DGJJYGFATM\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"released_at\": null,\n    \"revision\": 1,\n    \"session_id\": \"01M8QPG7JQ8F4H66EG6A4ZCGKP\",\n    \"status\": \"active\",\n    \"work_item_id\": \"01M8PF02SR179048HN67JD1MV5\"\n  },\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": null,\n    \"created_at\": 1796091682396,\n    \"id\": \"01M8QPG7JW05DXPC9FTF83CRE2\",\n    \"importance\": \"normal\",\n    \"project_revision\": 185,\n    \"session_id\": \"01M8QPG7JQ8F4H66EG6A4ZCGKP\",\n    \"source_id\": null,\n    \"summary\": \"Started agent work session\",\n    \"type\": \"session.started\",\n    \"work_item_id\": \"01M8PF02SR179048HN67JD1MV5\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 185,\n  \"session\": {\n    \"agent_id\": \"codex-kce-publication\",\n    \"branch_id\": null,\n    \"end_project_revision\": null,\n    \"ended_at\": null,\n    \"id\": \"01M8QPG7JQ8F4H66EG6A4ZCGKP\",\n    \"last_checkpoint_id\": null,\n    \"model\": \"current-session-inherited\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"provider\": \"openai\",\n    \"revision\": 1,\n    \"start_project_revision\": 184,\n    \"started_at\": 1796091682392,\n    \"status\": \"active\",\n    \"work_item_id\": \"01M8PF02SR179048HN67JD1MV5\"\n  },\n  \"source_refresh_performed\": true\n}\n",
+  "stderr": ""
+}

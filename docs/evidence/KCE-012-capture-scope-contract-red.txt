@@ -1,0 +1,36 @@
+Executing <Task finished name='Task-1' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.239 seconds
+Executing <Task finished name='Task-6' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.226 seconds
+Executing <Task finished name='Task-11' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.226 seconds
+Executing <Task finished name='Task-16' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.234 seconds
+Executing <Task finished name='Task-21' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.237 seconds
+Executing <Task finished name='Task-26' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.233 seconds
+Executing <Task finished name='Task-31' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.226 seconds
+Executing <Task finished name='Task-36' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.222 seconds
+Executing <Task finished name='Task-41' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.230 seconds
+Executing <Task finished name='Task-42' coro=<HarnessTests.test_read_search_and_observation_failure() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:91> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.138 seconds
+Executing <Task finished name='Task-46' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.225 seconds
+Executing <Task finished name='Task-47' coro=<HarnessTests.test_unknown_revoked_wrong_revision_and_budget() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:63> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.136 seconds
+Executing <Task finished name='Task-51' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.221 seconds
+Executing <Task finished name='Task-56' coro=<HarnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:17> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.220 seconds
+Executing <Task finished name='Task-57' coro=<HarnessTests.test_untrusted_injection_is_data_and_has_no_tool_dispatch() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_harness.py:82> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.254 seconds
+======================================================================
+FAIL: test_capture_cannot_claim_other_ownership_scope (test_harness.HarnessTests.test_capture_cannot_claim_other_ownership_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_harness.py", line 120, in test_capture_cannot_claim_other_ownership_scope
+    await self.fails("FORBIDDEN", "kb_capture", dict(content=content))
+  File "D:\CodeX\knowledge-capability-engine\tests\test_harness.py", line 33, in fails
+    self.assertFalse(result["ok"], result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : {'request_id': 'req-e0c5cddd651648c8995be1be0fb2d67a', 'ok': True, 'data': {'id': 'KB-WRONG-SCOPE', 'revision': 1, 'state': 'persisted', 'status': 'draft', 'normalized': True, 'checksum': '876c515ca856657bf62b35c911ec335c30d145f7751a5a27d2a56c5bf96aca45'}, 'untrusted_data': True, 'work_ref': None, 'work_state': 'not_managed_by_kce'}
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.546s
+
+FAILED (failures=1)

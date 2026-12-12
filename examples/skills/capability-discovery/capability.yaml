@@ -1,0 +1,28 @@
+id: skill.capability-discovery
+name: capability-discovery
+version: '0.1.0'
+kind: skill
+domain: capability-governance
+status: draft
+description: 整理能力目录静态筛选条件；Composer 尚未实现
+triggers: [capability discovery, 能力发现]
+inputs: [goal, permissions, constraints]
+outputs: [candidate_filter, discovery_summary]
+knowledge_refs: []
+required_dependencies: []
+optional_dependencies: []
+permissions:
+  filesystem: none
+  network: false
+  database: none
+cost:
+  instruction_tokens: 330
+  estimated_tool_calls: 0
+compatibility:
+  claude-code: untested
+  codex: untested
+  deepseek: untested
+source_ref: local-authored-synthetic:kce010
+license: MIT
+content_sha256: 2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd
+resources: {}

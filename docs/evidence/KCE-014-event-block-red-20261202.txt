@@ -1,0 +1,15 @@
+test_block_cache_reuses_prefix_without_validating_original_rows_again (test_schema_validation_cache.SchemaValidationReuseTests.test_block_cache_reuses_prefix_without_validating_original_rows_again) ... ERROR
+
+======================================================================
+ERROR: test_block_cache_reuses_prefix_without_validating_original_rows_again (test_schema_validation_cache.SchemaValidationReuseTests.test_block_cache_reuses_prefix_without_validating_original_rows_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_schema_validation_cache.py", line 180, in test_block_cache_reuses_prefix_without_validating_original_rows_again
+    check.check_rows(rows)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'check_rows'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

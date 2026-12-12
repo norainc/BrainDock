@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-06T10:40:40.308282+00:00",
+  "report_sha256": "14a86fc49ee957060554af7543ad7302b7c0ec86709af6552e559a68b1111ae6",
+  "source_sha256": {
+    "docs/evidence/kce014_mode_wire.py": "4d42ae987eae9b31a46b944925fc4021e11ef566e6204f9a5b94c87c5af77557",
+    "docs/evidence/kce014_tools_trace.py": "5e58d6c3fccc5ff9c9cb16b1c300d93c0fa318dc4828fb4b5ef49717bd2ffeb4",
+    "docs/evidence/kce014_many_tools.py": "aa6331044e6b4129e247beef08f7fa92022573a5d191bd41d6b9186ee3797f09",
+    "docs/evidence/kce014_full_authority_import.py": "a694f070d45282262a56068ca8d8efae1c6b3b6356cb04d5c580da83d78dd70a"
+  },
+  "checks": {
+    "source_unchanged": true,
+    "both_cases_observed": true,
+    "no_model_token_claim": true
+  },
+  "failed": 0,
+  "scope": "Configured restricted local metadata/source observation only; no claim of OS egress certification/model/Token/A12 acceptance"
+}

@@ -1,0 +1,27 @@
+test_exact_names_equal_original_and_aliases_use_original_semantics (test_read_path_pass.ReadPathPassTests.test_exact_names_equal_original_and_aliases_use_original_semantics) ... Executing <Task finished name='Task-2' coro=<ReadPathPassTests.test_exact_names_equal_original_and_aliases_use_original_semantics() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py:43> exception=AssertionError('unexpectedly None : 完整只读路径边界需要独立、可失效的有界批次') created at D:\Program\Lib\asyncio\runners.py:101> took 0.198 seconds
+FAIL
+
+======================================================================
+FAIL: test_exact_names_equal_original_and_aliases_use_original_semantics (test_read_path_pass.ReadPathPassTests.test_exact_names_equal_original_and_aliases_use_original_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py", line 47, in test_exact_names_equal_original_and_aliases_use_original_semantics
+    with self.owned_pass() as batch:
+         ~~~~~~~~~~~~~~~^^
+  File "D:\Program\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py", line 29, in owned_pass
+    self.assertIsNotNone(factory, "完整只读路径边界需要独立、可失效的有界批次")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : 完整只读路径边界需要独立、可失效的有界批次
+
+----------------------------------------------------------------------
+Ran 1 test in 0.265s
+
+FAILED (failures=1)

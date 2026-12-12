@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\g0_restricted_verify.py"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.282,
+  "stdout": "{\n  \"verified_at\": \"2026-11-30T13:07:54.175668+00:00\",\n  \"checks\": [\n    {\n      \"check\": \"raw-bm-unsafe-acceptance-retained\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"raw-bm-db-read-pollution-retained\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"admission-negative-and-poison-tests\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"recorded-live-checks\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"live-tool-sequence-and-outcomes\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"actual-draft-read-result\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"actual-last-approved-read-result\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"all-model-calls-gated\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"observed-no-host-execution-tools\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"actual-skill-loading\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"actual-draft-canonical-schema\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"actual-draft-business-fields\",\n      \"pass\": true\n    },\n    {\n      \"check\": \"actual-approved-file-unchanged\",\n      \"pass\": true\n    }\n  ],\n  \"failed\": 0,\n  \"bindings\": {\n    \"fixture\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\runtime\\\\g0\\\\linux-bm\\\\chain-20261129T131909\",\n    \"published_sha256\": \"583901a6b35baace454239ec66fabb45b477076a4f9b6ab7deb43d852e578568\",\n    \"draft_sha256\": \"dd4fab398de79797b5ac772c12f28c85ea14ddb7c743ba5c82faafa0d7b35ceb\",\n    \"live_record_sha256\": \"46fbb702231566bec5bc3a169dfacb3f8fa894e0fbc3173db18b949eeb29b9d6\",\n    \"scope\": \"Current observed synthetic artifact bindings; not a Git commit.\"\n  },\n  \"scope\": \"Saved G0 feasibility evidence only; no new inference, full A10/A11/A12 or production authorization certification.\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,28 @@
+id: skill.knowledge-capture
+name: knowledge-capture
+version: '0.1.0'
+kind: skill
+domain: knowledge
+status: draft
+description: 生成待审知识草稿建议；无对外写入入口
+triggers: [knowledge capture, 知识草稿]
+inputs: [facts, source, scope, validity]
+outputs: [draft_proposal, missing_fields]
+knowledge_refs: []
+required_dependencies: []
+optional_dependencies: []
+permissions:
+  filesystem: none
+  network: false
+  database: none
+cost:
+  instruction_tokens: 380
+  estimated_tool_calls: 0
+compatibility:
+  claude-code: untested
+  codex: untested
+  deepseek: untested
+source_ref: local-authored-synthetic:kce010
+license: MIT
+content_sha256: 0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a
+resources: {}

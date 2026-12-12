@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 43, in <module>
+    main()
+    ~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 29, in main
+    parse_result(stream([dict(type='item.completed', item=item)]), 'q001')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job.py", line 38, in parse_result
+    unexpected = [item for item in observed_items if item.get('type') not in {'agent_message', 'reasoning'}]
+                                                     ^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'

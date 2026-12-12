@@ -1,0 +1,22 @@
+{
+  "count": 100,
+  "source_sha256": "aa6331044e6b4129e247beef08f7fa92022573a5d191bd41d6b9186ee3797f09",
+  "actual_result": {
+    "meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\": true, \"marker\": \"synthetic_042\"}",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structured_content": {
+      "ok": true,
+      "marker": "synthetic_042"
+    },
+    "is_error": false,
+    "result_type": "complete"
+  },
+  "scope": "真实SDK/stdio的100工具与纯只读调用；不是模型原生发现或Token测量"
+}

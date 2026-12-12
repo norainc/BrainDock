@@ -1,0 +1,26 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "session",
+    "start",
+    "--work",
+    "KCE-008",
+    "--agent",
+    "codex-kce-wiki",
+    "--provider",
+    "openai",
+    "--model",
+    "current-session-inherited",
+    "--claim",
+    "--expected-revision",
+    "217",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.162,
+  "stdout": "{\n  \"claim\": {\n    \"acquired_at\": 1796095132818,\n    \"agent_id\": \"codex-kce-wiki\",\n    \"branch_id\": null,\n    \"expires_at\": null,\n    \"id\": \"01M8QSSH4MM8VYG82E8JVN73XS\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"released_at\": null,\n    \"revision\": 1,\n    \"session_id\": \"01M8QSSH4G1FMGSAZT0YG4Q9GP\",\n    \"status\": \"active\",\n    \"work_item_id\": \"01M8QSFWY7G1C5B66RBWP242K0\"\n  },\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": null,\n    \"created_at\": 1796095132820,\n    \"id\": \"01M8QSSH4MQEBKB1DE2DB87YTH\",\n    \"importance\": \"normal\",\n    \"project_revision\": 218,\n    \"session_id\": \"01M8QSSH4G1FMGSAZT0YG4Q9GP\",\n    \"source_id\": null,\n    \"summary\": \"Started agent work session\",\n    \"type\": \"session.started\",\n    \"work_item_id\": \"01M8QSFWY7G1C5B66RBWP242K0\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 218,\n  \"session\": {\n    \"agent_id\": \"codex-kce-wiki\",\n    \"branch_id\": null,\n    \"end_project_revision\": null,\n    \"ended_at\": null,\n    \"id\": \"01M8QSSH4G1FMGSAZT0YG4Q9GP\",\n    \"last_checkpoint_id\": null,\n    \"model\": \"current-session-inherited\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"provider\": \"openai\",\n    \"revision\": 1,\n    \"start_project_revision\": 217,\n    \"started_at\": 1796095132816,\n    \"status\": \"active\",\n    \"work_item_id\": \"01M8QSFWY7G1C5B66RBWP242K0\"\n  },\n  \"source_refresh_performed\": true\n}\n",
+  "stderr": ""
+}

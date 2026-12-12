@@ -1,0 +1,20 @@
+# KCE 自定义配置样板（不是 BM/APM/AWR 配置；KCE-004 只读校验）
+domain_id: personal-demo
+knowledge_root: ./knowledge
+capability_root: ./agent-kit
+runtime_root: ./runtime
+review:
+  agent_write_mode: draft_only
+  publish_requires_human: true
+network:
+  default_deny: true
+observatory:
+  retain_events_days: 30
+  retain_daily_days: 180
+  heat_half_life_days: 14
+composer:
+  mode: recommendation_only
+  max_skills: 3
+  max_tools: 3
+  max_context_tokens: 4000
+  max_tool_calls: 8

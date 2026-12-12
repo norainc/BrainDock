@@ -1,0 +1,44 @@
+{
+  "runs": [
+    {
+      "mode": "full",
+      "exit_code": 0,
+      "request_count": 1,
+      "mcp_tool_count": 12,
+      "tool_names": [
+        "dummy_00",
+        "dummy_01",
+        "dummy_02",
+        "dummy_03",
+        "dummy_04",
+        "dummy_05",
+        "dummy_06",
+        "dummy_07",
+        "dummy_08",
+        "dummy_09",
+        "dummy_10",
+        "dummy_11"
+      ],
+      "namespace_canonical_json_bytes": 2989,
+      "authorization_present": false,
+      "fallback_metadata_warning": true,
+      "model_catalog_decode_warning": true
+    },
+    {
+      "mode": "proxy",
+      "exit_code": 0,
+      "request_count": 1,
+      "mcp_tool_count": 3,
+      "tool_names": [
+        "describe",
+        "discover",
+        "execute"
+      ],
+      "namespace_canonical_json_bytes": 760,
+      "authorization_present": false,
+      "fallback_metadata_warning": true,
+      "model_catalog_decode_warning": true
+    }
+  ],
+  "scope": "Actual CLI request schemas only. Local stub, fallback model metadata, no real inference or token savings."
+}

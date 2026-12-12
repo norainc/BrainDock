@@ -1,0 +1,27 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "session",
+    "checkpoint",
+    "--session",
+    "01M8PC7AAT0NZGQ7C70M45FHBS",
+    "--work",
+    "KCE-005",
+    "--context-hash",
+    "3a5e2d08d0a35b7858bf9c06ecec72a43f1a1388facb38fc7bc31fd8ca279115",
+    "--digest",
+    "Consumed task, dependencies, safety rules and approved implementation plan; synthetic data only.",
+    "--next-action",
+    "Implement negative tests, pinned BM transport and authority consistency checks.",
+    "--expected-revision",
+    "121",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.145,
+  "stdout": "{\n  \"actor\": {\n    \"agent_id\": null,\n    \"identity_verified\": false,\n    \"origin\": \"undeclared\"\n  },\n  \"checkpoint\": {\n    \"changed_entities\": [],\n    \"context_hash\": \"3a5e2d08d0a35b7858bf9c06ecec72a43f1a1388facb38fc7bc31fd8ca279115\",\n    \"created_at\": 1796047361237,\n    \"digest\": \"Consumed task, dependencies, safety rules and approved implementation plan; synthetic data only.\",\n    \"id\": \"01M8PC7N6N7PYTQKB99QZR5Z9A\",\n    \"next_action\": \"Implement negative tests, pinned BM transport and authority consistency checks.\",\n    \"open_loops\": [],\n    \"project_revision\": 121,\n    \"revision\": 1,\n    \"session_id\": \"01M8PC7AAT0NZGQ7C70M45FHBS\"\n  },\n  \"checkpoint_save\": {\n    \"actor\": {\n      \"agent_id\": null,\n      \"identity_verified\": false,\n      \"origin\": \"undeclared\"\n    },\n    \"after_revision\": 120,\n    \"attempt_id\": \"01M8PC7N6KYTK7XJ3RFDQMEZ2X\",\n    \"context_hash_verified\": false,\n    \"delta_bytes\": 1154,\n    \"delta_recorded\": true,\n    \"event_id\": \"01M8PC7N6NA52TJM5TWKD8WE2E\",\n    \"observed_changed_entity_count\": 0,\n    \"reported_changed_entity_count\": 0,\n    \"session_event_count\": 1,\n    \"source_observation_count\": 0,\n    \"source_work_updated\": false,\n    \"through_revision\": 121,\n    \"warning\": \"Progress record only: context hash and caller identity are not independently verified. Saving a checkpoint does not update source-backed work or prove tests passed or work completed.\"\n  },\n  \"context_hash_basis\": \"caller_supplied_last_used_context\",\n  \"context_hash_verified\": false,\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": \"01M8PC7N6N7PYTQKB99QZR5Z9A\",\n    \"created_at\": 1796047361237,\n    \"id\": \"01M8PC7N6NA52TJM5TWKD8WE2E\",\n    \"importance\": \"normal\",\n    \"project_revision\": 123,\n    \"session_id\": \"01M8PC7AAT0NZGQ7C70M45FHBS\",\n    \"source_id\": null,\n    \"summary\": \"Saved session checkpoint and observed delta\",\n    \"type\": \"checkpoint.created\",\n    \"work_item_id\": \"01M8P9YQTEPFG99V9J389PNJ2E\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 123,\n  \"save_status\": \"completed\",\n  \"source_refresh_performed\": true,\n  \"warning\": \"Progress record only: context hash and caller identity are not independently verified. Saving a checkpoint does not update source-backed work or prove tests passed or work completed.\"\n}\n",
+  "stderr": ""
+}

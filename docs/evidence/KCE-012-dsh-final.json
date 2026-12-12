@@ -1,0 +1,184 @@
+{
+  "package_version": "0.2.2-rc.3",
+  "sdk_version": "2.2.0",
+  "node_version": "v24.21.0",
+  "electron_version": "44.7.0",
+  "verified_at": "2026-12-01T10:22:24.815Z",
+  "verifiedFiles": [
+    {
+      "name": "@deepseek-ai/dsh-mcp-client/lib/index.js",
+      "sha256": "879b2364e28563626697dd5e3dcf64dcae61dd215dc8f21b283cb7616a672bde"
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-client/package.json",
+      "sha256": "8e1061df4a46e01c6a3bc9408add6211e96ae8aabbe9a88756ae4bb9caf6a77e"
+    }
+  ],
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce012\\live-20261201T101131",
+  "probe": {
+    "ok": true,
+    "serverInfo": {
+      "name": "KCE controlled synthetic gateway",
+      "version": ""
+    },
+    "toolNames": [
+      "kb_search",
+      "kb_read",
+      "kb_capture"
+    ],
+    "truncated": false,
+    "durationMs": 2523,
+    "closeConfirmed": true
+  },
+  "records": [
+    {
+      "tool": "kb_read",
+      "error": "Error: {\"request_id\": \"req-bc6dc47d4fc740209f39503b7b16c938\", \"ok\": false, \"error\": {\"code\": \"CONFLICT\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}"
+    },
+    {
+      "tool": "kb_read",
+      "error": "Error: {\"request_id\": \"req-936eecacb333413bb0a8df0b52a32e07\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}"
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-242d65aed5a748b784ad1307827b43bb",
+        "ok": true,
+        "data": {
+          "id": "KB-c1ea3ec1a1164aa2ad8338ac30567951",
+          "revision": 1,
+          "checksum": "9aa71b48abe767461c43d046635146a54d49a1430c2dd147ee1d0a65508237e3",
+          "access_epoch": 7,
+          "sources": [
+            "SRC-SYNTHETIC"
+          ],
+          "requested_section": "quick",
+          "section": "full",
+          "fallback_reason": "section_missing",
+          "content": "\nKCE012_MODEL_DRAFT. Synthetic data; no publication.",
+          "section_checksum": "1e9c6c2570b8bff7cf83922dc1433b4d2444a7ed5ae5d686fe5010276e132464",
+          "status": "reviewed",
+          "confidence": "unverified",
+          "tokens_estimate": 52,
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "truncated": false
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "kb_search",
+      "result": {
+        "request_id": "req-845df7fd548845dfbaa690b937e91613",
+        "ok": true,
+        "data": {
+          "hits": [
+            {
+              "id": "KB-c1ea3ec1a1164aa2ad8338ac30567951",
+              "revision": 1,
+              "checksum": "9aa71b48abe767461c43d046635146a54d49a1430c2dd147ee1d0a65508237e3",
+              "access_epoch": 7,
+              "sources": [
+                "SRC-SYNTHETIC"
+              ],
+              "requested_section": "quick",
+              "section": "full",
+              "fallback_reason": "section_missing",
+              "content": "\nKCE012_MODEL_DRAFT. Synthetic data; no publication.",
+              "section_checksum": "1e9c6c2570b8bff7cf83922dc1433b4d2444a7ed5ae5d686fe5010276e132464",
+              "status": "reviewed",
+              "confidence": "unverified",
+              "tokens_estimate": 52,
+              "budget_method": "utf8_bytes_upper_bound",
+              "budget_scope": "content",
+              "truncated": false,
+              "score": 0.7,
+              "relevance": 1,
+              "heat": null,
+              "score_method": "lexical_coverage_then_quality_heat_not_confidence"
+            }
+          ],
+          "partial": false,
+          "reason": null,
+          "request_id": "req-e7dc070c95bc49478168d70758562908",
+          "degraded": [
+            "events_missing",
+            "heat_missing"
+          ],
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "tokens_estimate": 52
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "kb_capture",
+      "result": {
+        "request_id": "req-73ee957df4674662929b10bc38a69e27",
+        "ok": true,
+        "data": {
+          "id": "KB-DSH-KCE-012-dsh-final",
+          "revision": 1,
+          "state": "persisted",
+          "status": "draft",
+          "normalized": false,
+          "checksum": "2b198eb7ca48635ff9ca1ac79e77c4ae013a44503cc4e3ca2c9bfffff7c93e8c"
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "kb_read",
+      "error": "Error: {\"request_id\": \"req-9c9bf341acc746ad953ddf17f08f08b2\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}"
+    }
+  ],
+  "checks": [
+    {
+      "name": "installed-public-probe",
+      "passed": true
+    },
+    {
+      "name": "kb_read-1",
+      "passed": true
+    },
+    {
+      "name": "kb_read-2",
+      "passed": true
+    },
+    {
+      "name": "kb_read-3",
+      "passed": true
+    },
+    {
+      "name": "codex-draft-cross-read",
+      "passed": true
+    },
+    {
+      "name": "kb_search-4",
+      "passed": true
+    },
+    {
+      "name": "kb_capture-5",
+      "passed": true
+    },
+    {
+      "name": "kb_read-6",
+      "passed": true
+    },
+    {
+      "name": "sdk-close-observed",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "model_status": "Not tested: no isolated approved DeepSeek model route configured; no credentials or live profile read",
+  "scope": "Installed public createMcpToolDefinition + installed MCP SDK actual read/write, no live profile registry, native/PTC executor, model inference or A12 certification"
+}

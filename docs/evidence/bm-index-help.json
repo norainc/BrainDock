@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "project",
+    "index",
+    "--help"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 2.462,
+  "stdout": "                                                                               \n Usage: bm project index [OPTIONS] {name}                                      \n                                                                               \n Index a project's files so its notes become searchable.                       \n                                                                               \n Builds the search index and, when semantic search is enabled, the embeddings. \n Same as `bm reindex --project <name>`.                                        \n                                                                               \n┌─ Arguments ─────────────────────────────────────────────────────────────────┐\n│ *    name      <str>  Name of the project to index [required]               │\n└─────────────────────────────────────────────────────────────────────────────┘\n┌─ Options ───────────────────────────────────────────────────────────────────┐\n│ --help        <bool>  Show this message and exit.                           │\n└─────────────────────────────────────────────────────────────────────────────┘\n\n",
+  "stderr": ""
+}

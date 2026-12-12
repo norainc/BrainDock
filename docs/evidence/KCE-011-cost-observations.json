@@ -1,0 +1,55 @@
+{
+  "kind": "historical-real-client-usage-recheck-not-new-model-run",
+  "observations": [
+    {
+      "source": "G0-codex-live-full-readonly.json",
+      "sha256": "76c8cc0052b048feb9e595fd24965e8f77c683a1c68b7fff982f7257b5de4ce0",
+      "tools": [
+        "dummy_00"
+      ],
+      "usage": {
+        "input_tokens": 44110,
+        "cached_input_tokens": 33280,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 51,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_seconds": 11.847
+    },
+    {
+      "source": "G0-codex-live-proxy-readonly.json",
+      "sha256": "b785de597fe6b0b21b787e89a1697ef32f4134e7fd10c56a8027566cb3e40738",
+      "tools": [
+        "discover",
+        "describe",
+        "execute"
+      ],
+      "usage": {
+        "input_tokens": 89446,
+        "cached_input_tokens": 77824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 136,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_seconds": 13.617
+    }
+  ],
+  "current_composer_mode": "recommendation_only",
+  "native_lazy_certified": false,
+  "proxy_lazy_certified": false,
+  "A12_status": "Not tested",
+  "reason": "单任务smoke、最终模型ID未核，累计usage非独立知识+schema Token，代理输入更高；不能作30+固定同模型对照",
+  "measurement_path": [
+    "冻结至少30条分层任务、答案/风险与评分标准，不改A09/A12门槛",
+    "固定模型ID、Harness/版本、初始上下文、供应商许可、同知识/能力版本及缓存条件",
+    "先对实际native_lazy验证每轮模型可见schema；不支持才独立审核typed代理、隔离与审批",
+    "逐任务保存真实知识+工具上下文Token/原始usage，计discover/compose/describe/执行/失败/重试全部轮次、调用数、端到端耗时与overhead",
+    "至少三轮配对对照、质量规则和人工核查；Token中位数下降≥30%、质量下降≤5pp，估计或cached扣减不代替真实可见量",
+    "未有认证lazy时保留建议模式功能预览，G2效率门禁不放行"
+  ],
+  "limitations": [
+    "本轮无新增模型调用或Harness配置",
+    "既有工具发现12/3及协议字节不等于Token收益",
+    "Claude模型按ADR-019后置另一设备，DSH模型未验"
+  ]
+}

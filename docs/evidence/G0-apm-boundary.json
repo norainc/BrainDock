@@ -1,0 +1,58 @@
+{
+  "verified_at": "2026-11-29T12:30:33.170437+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-boundary-20261129T123022",
+  "checks": [
+    {
+      "check": "untrusted-lifecycle-skipped",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "install-preserves-manual-agents",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "install-preserves-manual-claude",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "reviewed-lifecycle-positive-control",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "changed-lifecycle-rearms-trust",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "compile-dry-preserves-manual-files",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "compile-retains-manual-agents-text",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "compile-preserves-hand-authored-claude",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "compile-does-not-touch-source-owner",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "unowned-skill-collision-preserved",
+      "status": "Pass",
+      "detail": 1
+    }
+  ],
+  "scope": "Authored local package, reviewed harmless lifecycle canary, scratch output roots only; not remote package malware certification or Harness execution.",
+  "failed": 0
+}

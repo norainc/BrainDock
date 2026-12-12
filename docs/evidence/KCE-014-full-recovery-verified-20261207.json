@@ -1,0 +1,18 @@
+{
+  "report_sha256": "415cd1db83fc82b7817d1ffd3ae0d72ef46e4c8b4879edb7a47622277cf41444",
+  "checks": {
+    "all_report_checks_true": true,
+    "all_source_code_hashes_current": true,
+    "all_2203_three_locations_exact": true,
+    "ciphertext_sha_exact": true,
+    "all_git_lifecycles_complete": true,
+    "RPO_timestamp_recomputed": true
+  },
+  "failed": 0,
+  "RTO_seconds": 235.22360559999993,
+  "RPO_seconds": 144.155242,
+  "lost_event_ids": [
+    "evt-current-recovery-002"
+  ],
+  "scope": "Principal independent raw hash/timestamp verification; no private key read, no rerun of index/decryption/Git, not complete A17/G2"
+}

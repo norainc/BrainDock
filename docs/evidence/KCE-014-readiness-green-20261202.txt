@@ -1,0 +1,37 @@
+test_fixed_project_recent_probe_and_structured_refusals (test_readiness.ReadinessTests.test_fixed_project_recent_probe_and_structured_refusals) ... ok
+test_observatory_preflight_discards_heat_and_keeps_failure_rules (test_readiness.ReadinessTests.test_observatory_preflight_discards_heat_and_keeps_failure_rules) ... ok
+test_accepted_without_materialization_is_not_success (test_basic_memory.AdapterTests.test_accepted_without_materialization_is_not_success) ... ok
+test_actual_poison_even_with_forged_checksum_denied (test_basic_memory.AdapterTests.test_actual_poison_even_with_forged_checksum_denied) ... ok
+test_authority_change_and_deleted_file_denied_before_backend (test_basic_memory.AdapterTests.test_authority_change_and_deleted_file_denied_before_backend) ... ok
+test_authority_change_during_backend_read_denied (test_basic_memory.AdapterTests.test_authority_change_during_backend_read_denied) ... ok
+test_create_only_and_persisted_readback (test_basic_memory.AdapterTests.test_create_only_and_persisted_readback) ... ok
+test_epoch_change_during_read_denied (test_basic_memory.AdapterTests.test_epoch_change_during_read_denied) ... ok
+test_incomplete_directory_scan_fails_closed (test_basic_memory.AdapterTests.test_incomplete_directory_scan_fails_closed) ... ok
+test_invalid_unicode_rejected_before_backend (test_basic_memory.AdapterTests.test_invalid_unicode_rejected_before_backend) ... ok
+test_linked_draft_directory_denied_before_backend (test_basic_memory.AdapterTests.test_linked_draft_directory_denied_before_backend) ... ok
+test_no_grant_or_wrong_domain_never_calls_backend (test_basic_memory.AdapterTests.test_no_grant_or_wrong_domain_never_calls_backend) ... ok
+test_normalized_inbox_path_cannot_be_published_grant (test_basic_memory.AdapterTests.test_normalized_inbox_path_cannot_be_published_grant) ... ok
+test_persisted_embedding_must_remain_disabled (test_basic_memory.AdapterTests.test_persisted_embedding_must_remain_disabled) ... ok
+test_persisted_metadata_and_body_must_match_submission (test_basic_memory.AdapterTests.test_persisted_metadata_and_body_must_match_submission) ... ok
+test_reconcile_preserves_and_reports_index_rewrite (test_basic_memory.AdapterTests.test_reconcile_preserves_and_reports_index_rewrite) ... ok
+test_reconcile_unchanged_files (test_basic_memory.AdapterTests.test_reconcile_unchanged_files) ... ok
+test_revocation_during_backend_read_denied (test_basic_memory.AdapterTests.test_revocation_during_backend_read_denied) ... ok
+test_valid_read_and_next_call_rechecks_review (test_basic_memory.AdapterTests.test_valid_read_and_next_call_rechecks_review) ... ok
+test_write_admission_precedes_any_backend_call (test_basic_memory.AdapterTests.test_write_admission_precedes_any_backend_call) ... ok
+test_non_repository_refused (test_basic_memory.GitTests.test_non_repository_refused) ... ok
+test_connection_reuses_one_fixed_isolated_process_and_closes (test_basic_memory.PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes) ... Executing <Task finished name='Task-102' coro=<PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py:343> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 1.316 seconds
+ok
+test_connection_start_failure_is_sanitized_and_never_retried (test_basic_memory.PersistentConnectionTests.test_connection_start_failure_is_sanitized_and_never_retried) ... ok
+test_real_failed_child_stderr_does_not_escape (test_basic_memory.PersistentConnectionTests.test_real_failed_child_stderr_does_not_escape) ... ok
+test_real_stdio_child_closes_on_normal_exit_and_cancellation (test_basic_memory.PersistentConnectionTests.test_real_stdio_child_closes_on_normal_exit_and_cancellation) ... ok
+test_stdio_spawn_does_not_inherit_host_identity_values (test_basic_memory.PersistentConnectionTests.test_stdio_spawn_does_not_inherit_host_identity_values) ... ok
+test_recovery_index_budget_is_bounded_and_not_boolean (test_basic_memory.RecoveryIndexBudgetTests.test_recovery_index_budget_is_bounded_and_not_boolean) ... ok
+test_trusted_recovery_index_budget_does_not_extend_reads (test_basic_memory.RecoveryIndexBudgetTests.test_trusted_recovery_index_budget_does_not_extend_reads) ... ok
+test_fixed_project_and_json_tool_mapping (test_basic_memory.TransportTests.test_fixed_project_and_json_tool_mapping) ... ok
+test_refused_malformed_or_exception_sanitized (test_basic_memory.TransportTests.test_refused_malformed_or_exception_sanitized) ... ok
+test_transport_exception_and_timeout_are_unavailable (test_basic_memory.TransportTests.test_transport_exception_and_timeout_are_unavailable) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 7.588s
+
+OK

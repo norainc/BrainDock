@@ -1,0 +1,68 @@
+[
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/probe.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-mcp-client_lib_types_probe.js",
+    "sha256": "48968d26e582fe6ac21dd61f9e3da599123e999aab1ddffb26764a930d898b33",
+    "bytes": 4702
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-mcp-client/lib/index.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-mcp-client_lib_index.js",
+    "sha256": "879b2364e28563626697dd5e3dcf64dcae61dd215dc8f21b283cb7616a672bde",
+    "bytes": 59920
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/connection.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-mcp-client_lib_types_connection.js",
+    "sha256": "d0f3810a1ca6d15b684cd8bf166443ee42c28b2ed56dc120900733e499dcb35e",
+    "bytes": 18749
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/transport.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-mcp-client_lib_types_transport.js",
+    "sha256": "395f2421354c0f2363aae048bc950ad3650c7edfde38affdea6324af12370a8b",
+    "bytes": 1498
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-mcp-client/package.json",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-mcp-client_package.json",
+    "sha256": "8e1061df4a46e01c6a3bc9408add6211e96ae8aabbe9a88756ae4bb9caf6a77e",
+    "bytes": 2808
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh/lib/bin.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh_lib_bin.js",
+    "sha256": "36f86742e0c3cc1c3b2dbaa6582ee00b0c37bc4f5a190f7531b5303bf3efb6d9",
+    "bytes": 1182
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/types.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-mcp-client_lib_types_types.js",
+    "sha256": "9d4c68d8d62bf2c09b2a927b6b3dea6db78e8f4199040b025f5944d2655fd576",
+    "bytes": 189
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-tools_lib_index.js",
+    "sha256": "bf71a6ce1e95c5dfba06be7f69827bab19c5d2d9cf272875d92013ba2a8dadb0",
+    "bytes": 27559
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-tools/package.json",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-tools_package.json",
+    "sha256": "bce7c75347a3876292eceb38dfddb1c6069a50722576bb08b0ca708641997171",
+    "bytes": 2197
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/cordis/package.json",
+    "file": "docs\\evidence\\sources\\dsh-runtime-cordis_package.json",
+    "sha256": "70be1056619663339433309474b1e6a2307088097af3cb082afe4b5ca2021b26",
+    "bytes": 1241
+  },
+  {
+    "path": "dsh/node_modules/@deepseek-ai/dsh-scope/lib/index.js",
+    "file": "docs\\evidence\\sources\\dsh-runtime-dsh-scope_lib_index.js",
+    "sha256": "2829df71d76e08941457d4dd173eac60783e55354921137c8b75e8b5c0d2ecca",
+    "bytes": 12151
+  }
+]

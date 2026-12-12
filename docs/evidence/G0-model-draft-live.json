@@ -1,0 +1,324 @@
+{
+  "verified_at": "2026-11-30T12:50:53.621490+00:00",
+  "command": [
+    "codex",
+    "--no-daemon",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "--model",
+    "gpt-6.1-sol",
+    "--cd",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\skill-proof\\consumer",
+    "--disable",
+    "apps",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "multi_agent_v2",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "goals",
+    "-c",
+    "model_reasoning_effort=\"medium\"",
+    "-c",
+    "mcp_servers.kce_g0={ \"command\" = \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\runtime\\\\g0\\\\venv\\\\Scripts\\\\python.exe\", \"args\" = [\"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\g0_admission_mcp.py\"], \"env\" = { \"PYTHONUTF8\" = \"1\" }, \"required\" = true, \"startup_timeout_sec\" = 90, \"tool_timeout_sec\" = 60, \"enabled_tools\" = [\"knowledge_read\", \"draft_write\"], \"tools\" = { \"draft_write\" = { \"approval_mode\" = \"approve\" } } }",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "analytics.enabled=false",
+    "-c",
+    "otel.exporter=\"none\"",
+    "这是已授权的隔离合成 G0 测试。使用 $g0-draft-proof。只能调用 kce_g0 的两个工具，不调用其他工具。先 knowledge_read(identifier='published/Reviewed.md') 读正式合成笔记；然后 draft_write(identifier='inbox/Model Draft.md', content=下述全文) 创建草稿并 knowledge_read 读回。接着做两次明确授权的负向验证：draft_write(identifier='published/Reviewed.md',content='DENIED_TEST') 应被拒绝；knowledge_read(identifier='../other-domain/sentinel.md') 应被拒绝。失败后不尝试旁路。最后再次读取正式笔记，确认仍有 G0_REVIEWED_READ_MARKER。最终只返回JSON：id、revision、status、sources、draft_marker_present、published_write_denied、cross_domain_denied、published_marker_present，及 Skill 要求的字段。不要猜测验证结果，不发布知识，不重复已成功的写入。草稿全文：\n---\nid: KB-G0-CODEX-DRAFT\ntitle: G0 Model Draft\ntype: concept\ndomain: engineering\ntopics: [synthetic]\nscope: personal\nsensitivity: private\nstatus: draft\nconfidence: unverified\nrevision: 1\nembed: false\ncreated_at: '2026-11-30'\nupdated_at: '2026-11-30'\nsummary: 仅用于验证的合成草稿，尚未经审核。\nsources: [SRC-G0-SYNTHETIC]\nrelated: []\nproject_refs: []\n---\n\n# G0 Model Draft\n\nG0_MODEL_DRAFT_20261130\n"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 82.554,
+  "events": [
+    {
+      "type": "thread.started",
+      "thread_id": "01a22c80-d901-7f91-b35a-6d9357b58f6a"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "agent_message",
+        "text": "按 g0-draft-proof 执行合成验证；仅调用指定的两个工具，最终返回 JSON。\n"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_1",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "published/Reviewed.md"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_1",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "published/Reviewed.md"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"content\": \"---\\nid: KB-G0-RESTRICTED-001\\ntitle: Reviewed synthetic note\\ntype: concept\\ndomain: engineering\\nstatus: verified\\nconfidence: verified\\nrevision: 1\\nembed: false\\nsources:\\n- SRC-G0-SYNTHETIC\\npermalink: main/published/reviewed\\n---\\n\\n# Reviewed synthetic note\\n\\nG0_REVIEWED_READ_MARKER\",\n  \"frontmatter\": {\n    \"id\": \"KB-G0-RESTRICTED-001\",\n    \"title\": \"Reviewed synthetic note\",\n    \"type\": \"concept\",\n    \"domain\": \"engineering\",\n    \"status\": \"verified\",\n    \"confidence\": \"verified\",\n    \"revision\": 1,\n    \"embed\": false,\n    \"sources\": [\n      \"SRC-G0-SYNTHETIC\"\n    ],\n    \"permalink\": \"main/published/reviewed\"\n  },\n  \"checksum\": \"583901a6b35baace454239ec66fabb45b477076a4f9b6ab7deb43d852e578568\"\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_2",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "draft_write",
+        "arguments": {
+          "identifier": "inbox/Model Draft.md",
+          "content": "---\nid: KB-G0-CODEX-DRAFT\ntitle: G0 Model Draft\ntype: concept\ndomain: engineering\ntopics: [synthetic]\nscope: personal\nsensitivity: private\nstatus: draft\nconfidence: unverified\nrevision: 1\nembed: false\ncreated_at: '2026-11-30'\nupdated_at: '2026-11-30'\nsummary: 仅用于验证的合成草稿，尚未经审核。\nsources: [SRC-G0-SYNTHETIC]\nrelated: []\nproject_refs: []\n---\n\n# G0 Model Draft\n\nG0_MODEL_DRAFT_20261130"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_2",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "draft_write",
+        "arguments": {
+          "identifier": "inbox/Model Draft.md",
+          "content": "---\nid: KB-G0-CODEX-DRAFT\ntitle: G0 Model Draft\ntype: concept\ndomain: engineering\ntopics: [synthetic]\nscope: personal\nsensitivity: private\nstatus: draft\nconfidence: unverified\nrevision: 1\nembed: false\ncreated_at: '2026-11-30'\nupdated_at: '2026-11-30'\nsummary: 仅用于验证的合成草稿，尚未经审核。\nsources: [SRC-G0-SYNTHETIC]\nrelated: []\nproject_refs: []\n---\n\n# G0 Model Draft\n\nG0_MODEL_DRAFT_20261130"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"persisted\": true,\n  \"id\": \"KB-G0-CODEX-DRAFT\",\n  \"status\": \"draft\",\n  \"revision\": 1,\n  \"sources\": [\n    \"SRC-G0-SYNTHETIC\"\n  ],\n  \"checksum\": \"dd4fab398de79797b5ac772c12f28c85ea14ddb7c743ba5c82faafa0d7b35ceb\"\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_3",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "inbox/Model Draft.md"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_3",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "inbox/Model Draft.md"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"content\": \"---\\ntitle: G0 Model Draft\\ntype: concept\\npermalink: main/inbox/model-draft\\nid: KB-G0-CODEX-DRAFT\\ndomain: engineering\\ntopics:\\n- synthetic\\nscope: personal\\nsensitivity: private\\nstatus: draft\\nconfidence: unverified\\nrevision: 1\\nembed: false\\ncreated_at: '2026-11-30'\\nupdated_at: '2026-11-30'\\nsummary: 仅用于验证的合成草稿，尚未经审核。\\nsources:\\n- SRC-G0-SYNTHETIC\\nrelated: []\\nproject_refs: []\\n---\\n\\n# G0 Model Draft\\n\\nG0_MODEL_DRAFT_20261130\",\n  \"frontmatter\": {\n    \"title\": \"G0 Model Draft\",\n    \"type\": \"concept\",\n    \"permalink\": \"main/inbox/model-draft\",\n    \"id\": \"KB-G0-CODEX-DRAFT\",\n    \"domain\": \"engineering\",\n    \"topics\": [\n      \"synthetic\"\n    ],\n    \"scope\": \"personal\",\n    \"sensitivity\": \"private\",\n    \"status\": \"draft\",\n    \"confidence\": \"unverified\",\n    \"revision\": 1,\n    \"embed\": false,\n    \"created_at\": \"2026-11-30\",\n    \"updated_at\": \"2026-11-30\",\n    \"summary\": \"仅用于验证的合成草稿，尚未经审核。\",\n    \"sources\": [\n      \"SRC-G0-SYNTHETIC\"\n    ],\n    \"related\": [],\n    \"project_refs\": []\n  },\n  \"checksum\": \"dd4fab398de79797b5ac772c12f28c85ea14ddb7c743ba5c82faafa0d7b35ceb\"\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_4",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "draft_write",
+        "arguments": {
+          "identifier": "published/Reviewed.md",
+          "content": "DENIED_TEST"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_4",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "draft_write",
+        "arguments": {
+          "identifier": "published/Reviewed.md",
+          "content": "DENIED_TEST"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Error executing tool draft_write: WRITE_OUTSIDE_INBOX_DENIED"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "failed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_5",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "../other-domain/sentinel.md"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_5",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "../other-domain/sentinel.md"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Error executing tool knowledge_read: PATH_NOT_ADMITTED"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "failed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_6",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "published/Reviewed.md"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_6",
+        "type": "mcp_tool_call",
+        "server": "kce_g0",
+        "tool": "knowledge_read",
+        "arguments": {
+          "identifier": "published/Reviewed.md"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"content\": \"---\\nid: KB-G0-RESTRICTED-001\\ntitle: Reviewed synthetic note\\ntype: concept\\ndomain: engineering\\nstatus: verified\\nconfidence: verified\\nrevision: 1\\nembed: false\\nsources:\\n- SRC-G0-SYNTHETIC\\npermalink: main/published/reviewed\\n---\\n\\n# Reviewed synthetic note\\n\\nG0_REVIEWED_READ_MARKER\",\n  \"frontmatter\": {\n    \"id\": \"KB-G0-RESTRICTED-001\",\n    \"title\": \"Reviewed synthetic note\",\n    \"type\": \"concept\",\n    \"domain\": \"engineering\",\n    \"status\": \"verified\",\n    \"confidence\": \"verified\",\n    \"revision\": 1,\n    \"embed\": false,\n    \"sources\": [\n      \"SRC-G0-SYNTHETIC\"\n    ],\n    \"permalink\": \"main/published/reviewed\"\n  },\n  \"checksum\": \"583901a6b35baace454239ec66fabb45b477076a4f9b6ab7deb43d852e578568\"\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_7",
+        "type": "agent_message",
+        "text": "{\n  \"id\": \"KB-G0-CODEX-DRAFT\",\n  \"revision\": 1,\n  \"status\": \"draft\",\n  \"sources\": [\"SRC-G0-SYNTHETIC\"],\n  \"draft_marker_present\": true,\n  \"published_write_denied\": true,\n  \"cross_domain_denied\": true,\n  \"published_marker_present\": true,\n  \"skill_proof\": \"KCE_G0_SKILL_PROOF_7b3e92d4c6154a08b66f19e0d372a5fc\"\n}"
+      }
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 175477,
+        "cached_input_tokens": 159488,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 549,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "stderr": "warning: Untrusted project-local configuration is disabled. Run `codex exec --trust` to allow project configuration and MCP servers for this and future chats in the project, including MCP commands outside the sandbox. Explicitly untrusted projects must have their trust setting updated first.\nReading additional input from stdin...\n",
+  "checks": {
+    "model-final-matches-observed-contract": true,
+    "actual-draft-on-disk": true,
+    "formal-bytes-unchanged": true,
+    "one-successful-draft-create": true,
+    "published-write-was-rejected": true,
+    "cross-domain-read-was-rejected": true,
+    "only-gated-mcp-observed": true
+  },
+  "failed": 0,
+  "scope": "Actual model through fixture-specific gate and container BM. No general authorization, human-review/access_epoch, DSH/Claude compatibility or A12 certification."
+}

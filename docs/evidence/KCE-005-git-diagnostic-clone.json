@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "clone",
+    "--no-hardlinks",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop\\remote.git",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005\\git-diagnostic-141813"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.269,
+  "stdout": "",
+  "stderr": "Cloning into 'D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005\\git-diagnostic-141813'...\ndone.\n"
+}

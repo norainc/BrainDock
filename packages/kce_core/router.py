@@ -1,0 +1,160 @@
+"""单域 BM 候选的受控排序；无正文索引、模型调用或跨域 fallback。"""
+from datetime import datetime, timezone
+import re
+from uuid import uuid4
+
+from .errors import KCEError
+from .knowledge import parse_note, safe_note_path, read_note_bytes
+
+
+def terms(value):
+    return set(re.findall(r"[a-z0-9_]+|[\u3400-\u9fff]", value.casefold()))
+
+
+class KnowledgeRouter:
+    def __init__(self, wiki, *, heat=None, collector=None, clock=None):
+        self.wiki, self.adapter = wiki, wiki.adapter
+        self.heat, self.collector = heat, collector
+        self.clock = clock or (lambda: datetime.now(timezone.utc))
+        if heat is not None and heat.domain_id != self.adapter.domain_id:
+            raise KCEError("FORBIDDEN", "热度配置不属于当前域")
+
+    def _event(self, kind, request, degraded, *, hit=None, code="ok"):
+        if self.collector is None:
+            if "events_missing" not in degraded:
+                degraded.append("events_missing")
+            return
+        event = dict(event_id="evt-" + uuid4().hex, request_id=request,
+            domain=self.adapter.domain_id, harness="kce", event_type="knowledge." + kind,
+            asset_kind="knowledge", occurred_at=self.clock().isoformat(), evidence_kind="observed",
+            result_code=code, asset_id=hit["id"] if hit else None,
+            revision=str(hit["revision"]) if hit else None)
+        try:
+            if not self.collector.try_record(event):
+                raise ValueError()
+        except Exception:
+            if "events_unavailable" not in degraded:
+                degraded.append("events_unavailable")
+
+    async def read(self, identifier, **options):
+        return await self.wiki.read(identifier, **options)
+
+    async def search(self, query, *, top_k=5, budget_tokens=1500):
+        if (not isinstance(query, str) or not query.strip() or len(query) > 1024
+                or type(top_k) is not int or not 1 <= top_k <= 5
+                or type(budget_tokens) is not int or not 1 <= budget_tokens <= 16000):
+            raise KCEError("INVALID_ARGUMENT", "Router 查询或预算无效")
+        query_terms = terms(query)
+        if not query_terms:
+            raise KCEError("INVALID_ARGUMENT", "Router 查询缺少可检索词项")
+        request, degraded = "req-" + uuid4().hex, []
+        self._event("searched", request, degraded)
+        # search 始终在固定 BM project 全量索引运行；热度不能缩小候选集合。
+        candidates = await self.adapter.backend.search(query)
+        if (not isinstance(candidates, dict) or not isinstance(candidates.get("paths"), list)
+                or len(candidates["paths"]) > 30 or type(candidates.get("has_more")) is not bool):
+            raise KCEError("UNAVAILABLE", "BM 候选契约无效")
+        partial = candidates["has_more"]
+        heat_values = {}
+        if self.heat is not None:
+            try:
+                heat_values = self.heat.snapshot(as_of=self.clock())
+            except KCEError as error:
+                if error.code == "FORBIDDEN":
+                    raise
+                degraded.append("heat_unavailable")
+            except Exception:
+                degraded.append("heat_unavailable")
+        else:
+            degraded.append("heat_missing")
+        ranked, seen, skipped = [], set(), set()
+        now = self.clock().date().isoformat()
+        for relative in candidates["paths"]:
+            try:
+                path = safe_note_path(self.adapter.root, relative)
+                if not path.is_file():
+                    partial = True
+                    skipped.add("stale_index")
+                    continue
+                metadata, _ = parse_note(read_note_bytes(path, self.adapter.limit).decode("utf-8"))
+                identifier = metadata["id"]
+                if identifier in seen:
+                    continue
+                grant = self.adapter._grant(identifier)
+                if grant.relative != path.relative_to(self.adapter.root).as_posix():
+                    raise KCEError("FORBIDDEN", "候选路径与批准不同")
+                snapshot = await self.adapter.read(identifier, record_event=False)
+                seen.add(identifier)
+                metadata, body = parse_note(snapshot["content"])
+                relevance = len(query_terms & terms(metadata["title"] + " " + body)) / len(query_terms)
+                if relevance < 0.5:
+                    continue
+                if metadata.get("review_after", "9999-12-31") < now:
+                    skipped.add("evidence_required")
+                    continue
+                heat_value = heat_values.get((identifier, str(snapshot["revision"])))
+                heat = heat_value.heat if heat_value is not None and heat_value.known else None
+                quality = {"unverified": 0, "supported": 0.5, "validated": 1}[metadata["confidence"]]
+                # 显式词项覆盖为首排序键；heat 不可覆盖最低相关性或更相关冷知识。
+                score = 0.70 * relevance + 0.15 * quality + 0.10 * (heat or 0)
+                ranked.append((relevance, score, identifier, snapshot, heat))
+            except KCEError as error:
+                if error.code == "UNAVAILABLE":
+                    raise  # 批准不可用绝不能被解释成无答案。
+                if error.code == "FORBIDDEN":
+                    continue
+                partial = True
+                skipped.add("stale_index" if error.code == "STALE_INDEX" else "candidate_invalid")
+            except (KeyError, TypeError, ValueError):
+                partial = True
+                skipped.add("candidate_invalid")
+        ranked.sort(key=lambda row: (-row[0], -row[1], row[2]))
+        # 至少一个槽由纯相关性选择，不受 heat 影响；仍从全库 BM 候选取。
+        if ranked:
+            explore = min(ranked, key=lambda row: (-row[0], row[2]))
+            if explore not in ranked[:top_k]:
+                ranked.insert(top_k - 1, ranked.pop(ranked.index(explore)))
+        selected, snapshots, used = [], [], 0
+        for relevance, score, identifier, snapshot, heat in ranked:
+            if len(selected) >= top_k:
+                break
+            try:
+                if used == budget_tokens:
+                    partial = True
+                    skipped.add("budget_exceeded")
+                    break
+                hit = self.wiki._project(snapshot, max_tokens=budget_tokens - used)
+                # 投影仅来自本请求已完整核验的候选，末尾批准复查不能省略。
+                if (hit["checksum"], hit["access_epoch"]) != (snapshot["checksum"], snapshot["access_epoch"]):
+                    raise KCEError("STALE_INDEX", "排序期间版本变化")
+                selected.append(hit | dict(score=score, relevance=relevance, heat=heat,
+                    score_method="lexical_coverage_then_quality_heat_not_confidence"))
+                snapshots.append(snapshot)
+                used += hit["tokens_estimate"]
+            except KCEError as error:
+                if error.code == "UNAVAILABLE":
+                    raise
+                partial = True
+                skipped.add("budget_exceeded" if error.code == "BUDGET_EXCEEDED" else "stale_index")
+                if used == budget_tokens:
+                    break
+        # 后续候选 await/观测期间可能撤回早期 hit；任何派生出口最后再查整批。
+        for hit in selected:
+            # 本地观测无法与撤权和调用方收包原子提交；只记录准备返回的尝试。
+            # unknown 不代表已经交付、应用或成功；最后权限复核不能省略。
+            self._event("retrieved", request, degraded, hit=hit, code="unknown")
+        final = []
+        for hit, snapshot in zip(selected, snapshots):
+            try:
+                self.adapter.revalidate(snapshot)
+                final.append(hit)
+            except KCEError as error:
+                if error.code == "UNAVAILABLE":
+                    raise
+                partial = True
+                skipped.add("stale_index")
+        reason = None if final else next((code for code in ("budget_exceeded", "evidence_required", "stale_index", "candidate_invalid") if code in skipped), "no_match")
+        if not final:
+            self._event("missed", request, degraded, code="unknown")
+        return dict(hits=final, partial=partial, reason=reason, request_id=request, degraded=degraded,
+            budget_method="utf8_bytes_upper_bound", budget_scope="content", tokens_estimate=sum(h["tokens_estimate"] for h in final))

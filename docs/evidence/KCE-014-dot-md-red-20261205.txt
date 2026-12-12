@@ -1,0 +1,21 @@
+Executing <Task finished name='Task-2' coro=<ReadPathPassTests.test_exact_pass_key_uses_checked_names_without_reparsing_relative_path() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py:55> exception=AssertionError('KCEError not raised') created at D:\Program\Lib\asyncio\runners.py:101> took 0.199 seconds
+F
+======================================================================
+FAIL: test_exact_pass_key_uses_checked_names_without_reparsing_relative_path (test_read_path_pass.ReadPathPassTests.test_exact_pass_key_uses_checked_names_without_reparsing_relative_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py", line 58, in test_exact_pass_key_uses_checked_names_without_reparsing_relative_path
+    with self.owned_pass() as batch, self.assertRaises(KCEError):
+                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.253s
+
+FAILED (failures=1)

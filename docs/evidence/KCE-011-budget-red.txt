@@ -1,0 +1,19 @@
+test_budget_uses_feasible_cheaper_cover_when_greedy_winner_is_too_large (test_composer.ComposerContractTests.test_budget_uses_feasible_cheaper_cover_when_greedy_winner_is_too_large) ... FAIL
+
+======================================================================
+FAIL: test_budget_uses_feasible_cheaper_cover_when_greedy_winner_is_too_large (test_composer.ComposerContractTests.test_budget_uses_feasible_cheaper_cover_when_greedy_winner_is_too_large)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_composer.py", line 269, in test_budget_uses_feasible_cheaper_cover_when_greedy_winner_is_too_large
+    self.assertEqual(set(plan["dependency_order"]), {"skill.alpha", "skill.beta"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'skill.combo'
+Items in the second set but not the first:
+'skill.alpha'
+'skill.beta'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+FAILED (failures=1)

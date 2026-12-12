@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "relative-refused-'../outside'": true,
+    "relative-refused-'C:/outside'": true,
+    "relative-refused-'/absolute'": true,
+    "relative-refused-'runtime/../outside'": true,
+    "relative-refused-'runtime\\\\outside'": true,
+    "relative-refused-'./runtime/file'": true,
+    "relative-refused-''": true,
+    "root-junction-refused": true,
+    "parent-alias-refused": true
+  },
+  "failed": 0,
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\import-link-negative-20261203T122903",
+  "symbolic_link_creation": "Not tested: WinError1314; no elevation or setting change; actual junction used instead",
+  "scope": "no Docker/import/benchmark run; lexical and actual own-directory junction checks; fixture preserved"
+}

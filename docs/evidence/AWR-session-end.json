@@ -1,0 +1,57 @@
+{
+  "command": [
+    "awr",
+    "session",
+    "end",
+    "--session",
+    "01M8K63JMQQMBVD570P4GQNP2X",
+    "--work",
+    "KCE-001",
+    "--outcome",
+    "incomplete",
+    "--expected-revision",
+    "25",
+    "--json"
+  ],
+  "exit_code": 0,
+  "result": {
+    "closed_claim_ids": [
+      "01M8K63JMTJS3WW2KZSKVJP6F4"
+    ],
+    "event": {
+      "artifact_id": null,
+      "branch_id": null,
+      "checkpoint_id": null,
+      "created_at": 1795941516275,
+      "id": "01M8K79GZK5T7VKP18Q3GG19J5",
+      "importance": "normal",
+      "project_revision": 26,
+      "session_id": "01M8K63JMQQMBVD570P4GQNP2X",
+      "source_id": null,
+      "summary": "Ended agent work session",
+      "type": "session.ended",
+      "work_item_id": "01M8K62RRPV05E3RR3MT9ZWMAQ"
+    },
+    "freshness_basis": "runtime_database",
+    "ok": true,
+    "project_revision": 26,
+    "session": {
+      "agent_id": "codex-kce-g0",
+      "branch_id": null,
+      "end_project_revision": 26,
+      "ended_at": 1795941516274,
+      "id": "01M8K63JMQQMBVD570P4GQNP2X",
+      "last_checkpoint_id": "01M8K74B2Y36Z7H2ERCRCBFCGB",
+      "model": "gpt-6",
+      "project_id": "01M8K60FH2NNEJ2GSC26PKEZ40",
+      "provider": "openai",
+      "revision": 3,
+      "start_project_revision": 11,
+      "started_at": 1795940272792,
+      "status": "incomplete",
+      "work_item_id": "01M8K62RRPV05E3RR3MT9ZWMAQ"
+    },
+    "source_refresh_performed": false
+  },
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "project",
+    "add",
+    "g0",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\vault",
+    "--local"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 1,
+  "elapsed_seconds": 14.856,
+  "stdout": "Error adding project: Cannot create project at \n'D:/CodeX/knowledge-capability-engine/runtime/g0/vault': path is nested within \nexisting project 'main' at \n'D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\vault'. Projects cannot share \ndirectory trees.\n",
+  "stderr": ""
+}

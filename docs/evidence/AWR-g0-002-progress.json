@@ -1,0 +1,26 @@
+{
+  "command": [
+    "awr",
+    "work",
+    "progress",
+    "KCE-002",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "--session",
+    "01M8P96SGHZG21A2A3KJQWPWDR",
+    "--reason",
+    "复核已有实际Obsidian/BM/Git与APM合成证据及固定输入，不以计划代替运行。",
+    "--next-action",
+    "登记完成报告及精确验收映射，保留真实远端和完整产品验收限制。",
+    "--summary",
+    "合成Vault10项、APM分发冻结/漂移回滚/所有权/lifecycle及真实Skill发现已有证据，当前仅G0前置。",
+    "--expected-revision",
+    "59",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.202,
+  "stdout": "{\n  \"apply_attempt\": {\n    \"event_id\": \"01M8P97HB47EHCRCSY8SFTC6N6\",\n    \"plan\": {\n      \"after_fingerprint\": \"sha256:4169a48b666c8f3c3c088ea6acd716cb599ede6e0743df196ab9c27f3f44d6d2\",\n      \"after_size\": 2655,\n      \"before_fingerprint\": \"sha256:f07f4072ec71948307e77f28026a72392de7bfee2b0f00ff502086928624fa7d\",\n      \"before_size\": 2622,\n      \"id\": \"01M8P97HAZNVTNCMXSFGXMNJ0F\",\n      \"target_after_hash\": \"57afb6482e7be26b04c13d5ba14a40487959b6592928fcf9f15b4ad0bfec3708\"\n    },\n    \"project_revision\": 63,\n    \"proposal_id\": \"01M8P97HA63T71KRK7M9KN93MR\",\n    \"resolved_event_id\": \"01M8P97HBZYVP997ADKV57XX7R\",\n    \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\"\n  },\n  \"code\": \"proposal_recorded\",\n  \"error\": null,\n  \"event\": {\n    \"branch_id\": null,\n    \"created_at\": 1796044211583,\n    \"event_type\": \"work.progressed\",\n    \"id\": \"01M8P97HBZYVP997ADKV57XX7R\",\n    \"importance\": \"normal\",\n    \"payload\": {\n      \"action_reason\": \"复核已有实际Obsidian/BM/Git与APM合成证据及固定输入，不以计划代替运行。\",\n      \"actor\": \"codex-kce-g0-close-002\",\n      \"after_fingerprint\": \"sha256:4169a48b666c8f3c3c088ea6acd716cb599ede6e0743df196ab9c27f3f44d6d2\",\n      \"attempt_event_id\": \"01M8P97HB47EHCRCSY8SFTC6N6\",\n      \"before_fingerprint\": \"sha256:f07f4072ec71948307e77f28026a72392de7bfee2b0f00ff502086928624fa7d\",\n      \"creating_session_id\": \"01M8P96SGHZG21A2A3KJQWPWDR\",\n      \"proposal_id\": \"01M8P97HA63T71KRK7M9KN93MR\",\n      \"reason\": \"复核已有实际Obsidian/BM/Git与APM合成证据及固定输入，不以计划代替运行。\",\n      \"released_claim_ids\": [],\n      \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n      \"source_revision\": 5,\n      \"target_after_hash\": \"57afb6482e7be26b04c13d5ba14a40487959b6592928fcf9f15b4ad0bfec3708\",\n      \"target_revision\": 2,\n      \"work_action\": {\n        \"action\": \"progress\",\n        \"from\": \"planned\",\n        \"to\": \"in_progress\"\n      },\n      \"write_plan_id\": \"01M8P97HAZNVTNCMXSFGXMNJ0F\"\n    },\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"project_revision\": 66,\n    \"session_id\": null,\n    \"summary\": \"Verified source work action Progress\",\n    \"work_item_id\": \"01M8K62RRP4TAD0EJ1Q9VDGXSJ\"\n  },\n  \"ok\": true,\n  \"project_revision\": 66,\n  \"proposal\": {\n    \"base_fingerprint\": \"sha256:f07f4072ec71948307e77f28026a72392de7bfee2b0f00ff502086928624fa7d\",\n    \"created_by_session\": \"01M8P96SGHZG21A2A3KJQWPWDR\",\n    \"expected_revision\": 59,\n    \"id\": \"01M8P97HA63T71KRK7M9KN93MR\",\n    \"mutation_type\": \"work.progress\",\n    \"patch\": {\n      \"changes\": {\n        \"next_action\": \"登记完成报告及精确验收映射，保留真实远端和完整产品验收限制。\",\n        \"status\": \"in_progress\",\n        \"summary\": \"合成Vault10项、APM分发冻结/漂移回滚/所有权/lifecycle及真实Skill发现已有证据，当前仅G0前置。\"\n      },\n      \"intent\": \"复核已有实际Obsidian/BM/Git与APM合成证据及固定输入，不以计划代替运行。\",\n      \"source_config\": {\n        \"adapter_options\": {},\n        \"adapter_version\": 5,\n        \"context_profile\": \"minimal\",\n        \"mapping_key\": \"ledger|.awr/intake/work-ledger.yaml\"\n      },\n      \"target\": {\n        \"kind\": \"work_item\",\n        \"meta\": {\n          \"external_key\": \"KCE-002\",\n          \"id\": \"01M8K62RRP4TAD0EJ1Q9VDGXSJ\",\n          \"revision\": 1,\n          \"source_ref\": {\n            \"end_line\": null,\n            \"locator\": \"file:///D:/CodeX/knowledge-capability-engine/.awr/intake/work-ledger.yaml\",\n            \"pointer\": \"/work_items/1\",\n            \"section_fingerprint\": \"sha256:afe342638c036ffa97a98c60bd7083eab8b6b8d89dc03832a717065bb1211048\",\n            \"source_fingerprint\": \"sha256:f07f4072ec71948307e77f28026a72392de7bfee2b0f00ff502086928624fa7d\",\n            \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n            \"source_revision\": 4,\n            \"start_line\": null\n          }\n        }\n      },\n      \"version\": 1,\n      \"work_action\": {\n        \"action\": \"progress\",\n        \"from\": \"planned\",\n        \"to\": \"in_progress\"\n      }\n    },\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"revision\": 5,\n    \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n    \"status\": \"applied\",\n    \"work_item_id\": \"01M8K62RRP4TAD0EJ1Q9VDGXSJ\"\n  },\n  \"recovery_directory\": \".awr/mutations/01M8P97HAZNVTNCMXSFGXMNJ0F\",\n  \"source_check\": null,\n  \"source_refresh_performed\": true,\n  \"source_write_performed\": true,\n  \"write_outcome\": \"applied\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,173 @@
+{
+  "zip_sha256": "22581aa8c520a8fdcce02d30d535245553fab0233a6ca39781c6610ee32a06be",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "12584d5db35ac63f7cd6a480682ae787fc6014f4a62a056f9e613155ccae59a9"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "f79410317790031d2be1fc1af16abae51f23bf13e9ee377662e55f1bdbdbdc5f"
+    },
+    {
+      "path": "CODEX-START.md",
+      "sha256": "68e3178f013cb5b4f83448b0fbc01511b7b15af8c33048584ec2beeaae8a868a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a9eb371b5a5eee1c252ab43d0e4b02056911856c89f3653bc1d83426ca031f91"
+    },
+    {
+      "path": "docs/00-PRODUCT-VISION.md",
+      "sha256": "23763648d0ade2ead116569194755aee25471da592edc791154ca78b4bb2f43b"
+    },
+    {
+      "path": "docs/01-PRD.md",
+      "sha256": "31019288f8dfbaec416396f931104021ec150a3b3e5448189f17a6030f0e6e59"
+    },
+    {
+      "path": "docs/02-SYSTEM-ARCHITECTURE.md",
+      "sha256": "750d013ffe5654bd76a3b14185d1e905cd99c130638e411ae81379b816bad0de"
+    },
+    {
+      "path": "docs/03-KNOWLEDGE-SPEC.md",
+      "sha256": "4509534287c52e9c04854e8408c05434e48b778862ccebe52a4fc7307d1e3855"
+    },
+    {
+      "path": "docs/04-CAPABILITY-SPEC.md",
+      "sha256": "8764c7d81ceb4163ca841ab09b3cf57ac8adf2d74e3756a567dff5b469940d8d"
+    },
+    {
+      "path": "docs/05-LLM-WIKI-DESIGN.md",
+      "sha256": "f9c00fb42057d55f9093b147a5bf02bc0efc2b9969122e3a61947f8f79f1a910"
+    },
+    {
+      "path": "docs/06-KNOWLEDGE-ROUTER.md",
+      "sha256": "50e36dc3b4206df159610ec9fb3ea288cb82264fb67c5ccf296318bfd92960fd"
+    },
+    {
+      "path": "docs/07-OBSERVATORY-DESIGN.md",
+      "sha256": "e81b6ee3e51eae5af5fc8bbda1466c48f35bd3d2faa817ca55dd06294b534f66"
+    },
+    {
+      "path": "docs/08-CAPABILITY-COMPOSER.md",
+      "sha256": "cccf55a156b575fdfc86a80b3760c6b035bb98abec0160e06dfef0b248052d52"
+    },
+    {
+      "path": "docs/09-KNOWLEDGE-LINEAGE.md",
+      "sha256": "feedfb5c85f0a8d182be8b1b3157ffb5b387258d77fed39b14f363abdffcb6dd"
+    },
+    {
+      "path": "docs/10-SKILL-EVOLUTION.md",
+      "sha256": "45624b4eb12cf3d5c702d218d7aac44104b34269c118364c705882ae14f98d93"
+    },
+    {
+      "path": "docs/11-HARNESS-INTEGRATION.md",
+      "sha256": "9ec74128e534a5ac127a7c0d698c02e2bd11b690ed98b057be80fc2ba2caa957"
+    },
+    {
+      "path": "docs/12-AWR-INTEGRATION.md",
+      "sha256": "3a0e8867c73e540061774f23747cb4e62964dee44f9af50ef154b8c9b9077be5"
+    },
+    {
+      "path": "docs/13-SECURITY-GOVERNANCE.md",
+      "sha256": "50c2d6a667e68a5aa648f0ad913257745a71371cd2f721981a4ea30a9e93823c"
+    },
+    {
+      "path": "docs/14-DATA-MODEL.md",
+      "sha256": "56be9ec1b81eccd02a7f44bae856cf45502dafac6fcfd7abc72d2d609dc85e4e"
+    },
+    {
+      "path": "docs/15-API-MCP-SPEC.md",
+      "sha256": "59b1fc4a5fcae30424b03ed9d6525e72c4d2a1a01684f94b7a58f35f08a554de"
+    },
+    {
+      "path": "docs/16-DEVELOPMENT-ROADMAP.md",
+      "sha256": "ca80f7a383ffad7878c7c5855e525d0522e4533be1984fba063ff849af4cdaa2"
+    },
+    {
+      "path": "docs/17-ACCEPTANCE-CRITERIA.md",
+      "sha256": "904c43ef50b0e988d6655b298c4f05ecd3576d051c7220a0452899591aaeee90"
+    },
+    {
+      "path": "docs/18-FEASIBILITY.md",
+      "sha256": "9bcc6698f5188004a3fc57561ec2e64be4a5332e8090a6b6d1b602c032b10616"
+    },
+    {
+      "path": "docs/19-ADR.md",
+      "sha256": "95accba1d2b25e492e0441dade01e8e0f0e50e4d697caedc79bafafab1af135f"
+    },
+    {
+      "path": "docs/20-OPERATIONS.md",
+      "sha256": "a03d6e2879621eac713c3835be9345f25d533c049fbe91474e204345948ec81a"
+    },
+    {
+      "path": "docs/21-TRACEABILITY.md",
+      "sha256": "12ad4dbd82f9a952034074717a461c1a194dca2f7561a0d62fdaa00a5668ecbb"
+    },
+    {
+      "path": "docs/PACKAGE-CHECK.md",
+      "sha256": "37a94726974a78caa5354dd364297836362e9313be27dc849c441f77ee54cf89"
+    },
+    {
+      "path": "docs/evidence/README.md",
+      "sha256": "9f0e43bd7c287d1b674f7c36f2f4ff5a54668578c30a5bcf93162c04b5e2d221"
+    },
+    {
+      "path": "examples/deployment.yaml",
+      "sha256": "e0c9dbebf8a14753805e48fc68cc806a54a3ef44d2ae5f8ba6f7523503c03771"
+    },
+    {
+      "path": "examples/eval-case.yaml",
+      "sha256": "4d9d4ad0324a634713b3614a0b1637697e9998ef74e25f44d093c4a1fd72bc66"
+    },
+    {
+      "path": "examples/events.jsonl",
+      "sha256": "49664dca8f2c60099842368e8f93d5f8c309fa78c598852e7d51f503772620bb"
+    },
+    {
+      "path": "examples/knowledge-note.md",
+      "sha256": "51db6ba651dea643642ffa551655f2ad0168680b8c24685ac3f8ed40f6fcfd6a"
+    },
+    {
+      "path": "examples/skills/sql-review/SKILL.md",
+      "sha256": "c4564b1b87cf305adc1d9c4ce48f12504fb8857900928be48b815c90dc41cd1c"
+    },
+    {
+      "path": "examples/skills/sql-review/capability.yaml",
+      "sha256": "b32473825057a86b0005fcdbf64a2c5b74ce880649f083be6079b1421e9eb51a"
+    },
+    {
+      "path": "examples/source-note.md",
+      "sha256": "e7cba199d4b4b563ba304d77c77c2353f3f0ad356d95ba8d8a50cafb1cf9a686"
+    },
+    {
+      "path": "jobs/README.md",
+      "sha256": "69b92a086c0330e2dc5df9b21c57bda292b7a0881e91dea357a84aeb67119604"
+    },
+    {
+      "path": "packages/README.md",
+      "sha256": "c9429e65aec3804d46e281aacbcca1f51eb5bd082be206db31e3cf95df583bd5"
+    },
+    {
+      "path": "specs/README.md",
+      "sha256": "aede41f3a9693344c2e09bedd889b75f4bde727fb5e8db95ed310c5c97986a39"
+    },
+    {
+      "path": "specs/capability.schema.json",
+      "sha256": "b82b6a80488009ba89bbfa138fcfe743b91bca3da16cc723883c4db0353b8a5e"
+    },
+    {
+      "path": "specs/event.schema.json",
+      "sha256": "cd0795cdc180367e16e3df08b46806c907d8f965e55a2a066b158e9d9c8645be"
+    },
+    {
+      "path": "specs/knowledge.schema.json",
+      "sha256": "3791f239d12a35288c9b31a1b7a6457428b72996fd10219fb6326c1418969297"
+    },
+    {
+      "path": "tests/README.md",
+      "sha256": "57df67db6ad9e9c5d019ac6c72ef68b4317cbb6b1c5d8e584b6e870d6b06f87e"
+    }
+  ]
+}

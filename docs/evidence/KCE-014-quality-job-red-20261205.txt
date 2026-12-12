@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 36, in <module>
+    main()
+    ~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 26, in main
+    assert not result['native_complete'], 'even an unfinished unauthorized tool must reject'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: even an unfinished unauthorized tool must reject

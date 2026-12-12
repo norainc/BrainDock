@@ -1,0 +1,40 @@
+{
+  "verified_at": "2026-12-03T13:00:09.981897+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\authority-full-eval-20261203T123054",
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "original",
+        "metadata-long-name"
+      ],
+      "original_ms": 660.2452999977686,
+      "metadata-long-name_ms": 567.9055999971752
+    },
+    {
+      "round": 2,
+      "order": [
+        "metadata-long-name",
+        "original"
+      ],
+      "metadata-long-name_ms": 569.397499999468,
+      "original_ms": 688.7937999999849
+    },
+    {
+      "round": 3,
+      "order": [
+        "original",
+        "metadata-long-name"
+      ],
+      "original_ms": 679.9924000006285,
+      "metadata-long-name_ms": 593.0871999989904
+    }
+  ],
+  "checks": {
+    "all-1000-paths-equal-original-in-three-orders": true,
+    "actual-short-alias-expands-to-same-canonical-target": true
+  },
+  "short_alias_observed": true,
+  "source_sha256": "ca79b6dd308cb2cbeb371474f770140e6b483b2837b2159a0bee7b41989159fd",
+  "scope": "well-formed frozen 1000 existing paths only; same-pass metadata/long-name equivalence prototype; no production change, adversarial safety certification or A06 p95 claim"
+}

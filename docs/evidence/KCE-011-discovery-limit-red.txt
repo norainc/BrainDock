@@ -1,0 +1,15 @@
+test_discovery_byte_limit_includes_degraded_field (test_composer.ComposerContractTests.test_discovery_byte_limit_includes_degraded_field) ... FAIL
+
+======================================================================
+FAIL: test_discovery_byte_limit_includes_degraded_field (test_composer.ComposerContractTests.test_discovery_byte_limit_includes_degraded_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_composer.py", line 336, in test_discovery_byte_limit_includes_degraded_field
+    self.assertLessEqual(len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()), 16000)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16001 not less than or equal to 16000
+
+----------------------------------------------------------------------
+Ran 1 test in 0.275s
+
+FAILED (failures=1)

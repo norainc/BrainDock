@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-12-06T04:50:20.245532+00:00",
+  "parent_report_sha256": "618f1bbcff440e0fe2f1d70a20db48f7decd85ceed8d0ff9aa2e9cc4832c79d2",
+  "prior_recheck_sha256": "b83db11307c18009bbd9215727f7ca04b962fd74e9622e12babfa294f2a0f173",
+  "checks": {
+    "prior_exposes_unindexed_source_stale_v1": true,
+    "other_instance_and_fresh_profile_v2_equal": true,
+    "source_reindex_then_actual_all_three_equal": true,
+    "driver_matches_original_receipt": true,
+    "both_markdown_unchanged_equal": true,
+    "original_all_12_true": true
+  },
+  "failed": 0,
+  "official_source_index_performed": true,
+  "source_native_read": {
+    "content": "---\r\nid: KB-LOCAL-SYNC\r\ntitle: Local synthetic sync\r\ntype: concept\r\npermalink: wiki/sync\r\nstatus: draft\r\nrevision: 2\r\nembed: false\r\n---\r\n\r\nlocal_sync_marker_revision_two\r\n",
+    "checksum": "71fc1094b681677b5f80dbab26c287f7174055719294f621c438cb9118b73ad6"
+  },
+  "other_native_reads_source": "docs\\evidence\\KCE-014-local-sync-verified-20261206.json",
+  "scope": "Actual source index refresh after an out-of-band draft edit; prior stale result preserved. Reindex required, no automatic consistency claim. No UI/DB damage/two devices/whole A02 acceptance."
+}

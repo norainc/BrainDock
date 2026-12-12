@@ -1,0 +1,91 @@
+{
+  "verified_at": "2026-11-29T12:53:50.742Z",
+  "package_version": "0.2.2-rc.3",
+  "node_version": "v24.21.0",
+  "electron_version": "44.7.0",
+  "runs": [
+    {
+      "name": "full",
+      "result": {
+        "ok": true,
+        "serverInfo": {
+          "name": "KCE G0 synthetic tools",
+          "version": ""
+        },
+        "toolNames": [
+          "dummy_00",
+          "dummy_01",
+          "dummy_02",
+          "dummy_03",
+          "dummy_04",
+          "dummy_05",
+          "dummy_06",
+          "dummy_07",
+          "dummy_08",
+          "dummy_09",
+          "dummy_10",
+          "dummy_11"
+        ],
+        "truncated": false,
+        "durationMs": 3628,
+        "closeConfirmed": true
+      }
+    },
+    {
+      "name": "proxy",
+      "result": {
+        "ok": true,
+        "serverInfo": {
+          "name": "KCE G0 synthetic tools",
+          "version": ""
+        },
+        "toolNames": [
+          "discover",
+          "describe",
+          "execute"
+        ],
+        "truncated": false,
+        "durationMs": 3440,
+        "closeConfirmed": true
+      }
+    },
+    {
+      "name": "bm",
+      "result": {
+        "ok": true,
+        "serverInfo": {
+          "name": "Basic Memory",
+          "version": "4.1.3"
+        },
+        "toolNames": [
+          "bm_context",
+          "bm_delete",
+          "bm_edit",
+          "bm_find",
+          "bm_list",
+          "bm_man",
+          "bm_move",
+          "bm_schema",
+          "bm_project",
+          "bm_search",
+          "bm_read",
+          "bm_write"
+        ],
+        "truncated": false,
+        "durationMs": 12806,
+        "closeConfirmed": true
+      }
+    },
+    {
+      "name": "missing-command",
+      "result": {
+        "ok": false,
+        "stage": "connect",
+        "message": "SdkError: Connection closed",
+        "durationMs": 111,
+        "closeConfirmed": true
+      }
+    }
+  ],
+  "scope": "Installed DSH public probe only. No profile registration, model inference, knowledge read, native/PTC effectiveness or token savings certification."
+}

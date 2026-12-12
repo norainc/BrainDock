@@ -1,0 +1,41 @@
+{
+  "verified_at": "2026-12-05T14:29:51.878308+00:00",
+  "checks": {
+    "99_raw_rows_exact_report": true,
+    "original_task_sha": true,
+    "round_1_33_rows_p95": true,
+    "round_2_33_rows_p95": true,
+    "round_3_33_rows_p95": true,
+    "all_rounds_performance": true,
+    "1000_formal_grants": true,
+    "unchanged_all_inputs": true,
+    "current_source_matches": true,
+    "100_seed_only_start": true,
+    "negative_quick_empty": true,
+    "scope_not_full_acceptance": true
+  },
+  "failed": 0,
+  "source_sha": "18365dd34047807e99c3b88b3d8560d674ef16b75049e28f7123d302a2350996",
+  "report": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\authority-full-eval-20261205T142339\\benchmark-full-snapshot-20261205.json",
+  "report_sha256": "011cf3379d1348861eb9de7579bdf1b564ae68dd0c3e4c8404c4bcb933403748",
+  "raw_rows": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\authority-full-eval-20261205T142339\\benchmark-rows-full-snapshot-20261205.jsonl",
+  "raw_rows_sha256": "41a977ebdf902577319ca89d72a1f8426f3d7d792699ceeb3b0a2a25a1b5b393",
+  "summaries": [
+    {
+      "round": 1,
+      "full_p95_ms": 704.8151999988477,
+      "hot_p95_ms": 429.20060000324156
+    },
+    {
+      "round": 2,
+      "full_p95_ms": 697.6294999985839,
+      "hot_p95_ms": 431.3566000055289
+    },
+    {
+      "round": 3,
+      "full_p95_ms": 709.5786999998381,
+      "hot_p95_ms": 433.09949999820674
+    }
+  ],
+  "scope": "Main independently recomputed all99 rows and all3 p95 summaries; A06 performance/ranking subchecks only. Model quality, real tokens/A12, G1/G2 not passed."
+}

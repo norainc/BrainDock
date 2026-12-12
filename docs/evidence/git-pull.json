@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "pull",
+    "--ff-only"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\git-20261129T082256\\b",
+  "exit_code": 0,
+  "elapsed_seconds": 0.453,
+  "stdout": "",
+  "stderr": "From D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\git-20261129T082256\\remote\n * [new branch]      master     -> origin/master\n"
+}

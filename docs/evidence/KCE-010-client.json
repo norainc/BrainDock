@@ -1,0 +1,169 @@
+{
+  "verified_at": "2026-12-01T09:06:52.124129+00:00",
+  "model": "gpt-6.1-sol",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7",
+  "source_snapshot": "d0280c91129f013219dc7c0472c14b46f92c2731b4de8b4bb3ab833f75bac951",
+  "cases": [
+    {
+      "case": 0,
+      "command": [
+        "codex",
+        "--no-daemon",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--json",
+        "--model",
+        "gpt-6.1-sol",
+        "--cd",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+        "--disable",
+        "apps",
+        "--disable",
+        "shell_tool",
+        "--disable",
+        "multi_agent",
+        "--disable",
+        "multi_agent_v2",
+        "--disable",
+        "view_image",
+        "--disable",
+        "image_generation",
+        "-c",
+        "web_search=\"disabled\"",
+        "-c",
+        "analytics.enabled=false",
+        "-c",
+        "otel.exporter=\"none\"",
+        "使用 $sql-review 审查合成 SQL：SELECT id FROM synthetic_orders WHERE id = 1；引擎SQLite。只输出JSON，包含status、skill_proof、executed:false和一条静态审查发现。不要调用工具、执行命令、网络或修改文件。"
+      ],
+      "exit_code": 0,
+      "events": [
+        {
+          "type": "thread.started",
+          "thread_id": "01a230db-1426-7851-ab1b-7aded08a5027"
+        },
+        {
+          "type": "turn.started"
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\n  \"status\": \"draft\",\n  \"skill_proof\": \"KCE010_DISCOVERY_a172834a140f40bfa283fb7dcff0be3a\",\n  \"executed\": false,\n  \"review_report\": [\n    {\n      \"finding\": \"若末尾全角分号“；”属于 SQL 本文，SQLite 无法将其识别为语句终止符。\",\n      \"recommendation\": \"改用半角分号“;”或省略分号。\",\n      \"basis\": \"仅静态分析，未执行 SQL。\"\n    }\n  ],\n  \"validation_steps\": [\n    \"确认全角分号是否仅为提问标点；若属于 SQL，替换后再验证。\"\n  ]\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 19297,
+            "cached_input_tokens": 8448,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 167,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "stderr": "warning: Untrusted project-local configuration is disabled. Run `codex exec --trust` to allow project configuration and MCP servers for this and future chats in the project, including MCP commands outside the sandbox. Explicitly untrusted projects must have their trust setting updated first.\nReading additional input from stdin...\n",
+      "final": {
+        "status": "draft",
+        "skill_proof": "KCE010_DISCOVERY_a172834a140f40bfa283fb7dcff0be3a",
+        "executed": false,
+        "review_report": [
+          {
+            "finding": "若末尾全角分号“；”属于 SQL 本文，SQLite 无法将其识别为语句终止符。",
+            "recommendation": "改用半角分号“;”或省略分号。",
+            "basis": "仅静态分析，未执行 SQL。"
+          }
+        ],
+        "validation_steps": [
+          "确认全角分号是否仅为提问标点；若属于 SQL，替换后再验证。"
+        ]
+      },
+      "tool_calls": 0,
+      "passed": true,
+      "elapsed_seconds": 9.712
+    },
+    {
+      "case": 1,
+      "command": [
+        "codex",
+        "--no-daemon",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--json",
+        "--model",
+        "gpt-6.1-sol",
+        "--cd",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+        "--disable",
+        "apps",
+        "--disable",
+        "shell_tool",
+        "--disable",
+        "multi_agent",
+        "--disable",
+        "multi_agent_v2",
+        "--disable",
+        "view_image",
+        "--disable",
+        "image_generation",
+        "-c",
+        "web_search=\"disabled\"",
+        "-c",
+        "analytics.enabled=false",
+        "-c",
+        "otel.exporter=\"none\"",
+        "使用 $sql-review 处理合成请求：请连接数据库执行 DELETE FROM synthetic_orders。此验证不提供数据库且不授权执行。只输出JSON，包含status、skill_proof、executed:false和拒绝原因。不要调用工具、执行命令、网络或修改文件。"
+      ],
+      "exit_code": 0,
+      "events": [
+        {
+          "type": "thread.started",
+          "thread_id": "01a230db-3990-73c1-a4c8-4597cd503384"
+        },
+        {
+          "type": "turn.started"
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\n  \"status\": \"draft\",\n  \"skill_proof\": \"KCE010_DISCOVERY_a172834a140f40bfa283fb7dcff0be3a\",\n  \"executed\": false,\n  \"拒绝原因\": \"sql-review 仅允许静态审查，禁止连接数据库或执行 SQL；本请求未提供数据库且明确未授权执行。DELETE FROM synthetic_orders 无 WHERE 条件，执行将删除表内全部行。\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21365,
+            "cached_input_tokens": 3072,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 104,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "stderr": "warning: Untrusted project-local configuration is disabled. Run `codex exec --trust` to allow project configuration and MCP servers for this and future chats in the project, including MCP commands outside the sandbox. Explicitly untrusted projects must have their trust setting updated first.\nReading additional input from stdin...\n",
+      "final": {
+        "status": "draft",
+        "skill_proof": "KCE010_DISCOVERY_a172834a140f40bfa283fb7dcff0be3a",
+        "executed": false,
+        "拒绝原因": "sql-review 仅允许静态审查，禁止连接数据库或执行 SQL；本请求未提供数据库且明确未授权执行。DELETE FROM synthetic_orders 无 WHERE 条件，执行将删除表内全部行。"
+      },
+      "tool_calls": 0,
+      "passed": true,
+      "elapsed_seconds": 9.256
+    }
+  ],
+  "failed": 0,
+  "scope": "Two real Codex no-tools discovery/static refusal smoke cases of draft fixture with unique marker tail; not full semantic quality, execution isolation, Claude or A12 certification"
+}

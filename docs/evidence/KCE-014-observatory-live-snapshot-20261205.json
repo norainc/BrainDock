@@ -1,0 +1,503 @@
+{
+  "verified_at": "2026-12-05T14:32:20.179764+00:00",
+  "source": "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-014-live-snapshot-events-20261205.json",
+  "source_sha256": "d7a0763064f6474cb6b36d4ae3021bfb97098a24596dc2bd176336b9ffaed550",
+  "source_files_sha256_before": {
+    "docs/evidence/kce012_live.py": "794d74f1d3e91aaded1d9fb171dc261324ebc91dac57433096f0f959fc19e4a7",
+    "docs/evidence/kce014_live.py": "a35106586d014492e257db81dd546099366123ed29f5c8f9c3c7be6c54109967",
+    "docs/evidence/kce014_observatory_live.py": "06de595ea3f92fd5062d49146e398a7f608033b934a9ee4fcc0ab26813f8cee6",
+    "packages/kce_core/__init__.py": "3ecc48ed0d7fe942c1575a4cfbe3e5b144a483f159ae2e757d7c4bb65b159ddc",
+    "packages/kce_core/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "packages/kce_core/adapters/__init__.py": "9a47225124783eeb0f9011a4b3a1fd2f4d4fd59d85fb637b0b9103f59136d00e",
+    "packages/kce_core/adapters/apm.py": "0f788ea746559d9ed4ffcab48bc7950a80be20820c77ee407598a3919521a6d9",
+    "packages/kce_core/adapters/basic_memory.py": "eb709848ba23dce18df58027e4f51d569692073b856cbb3bc5f4ad7806b53254",
+    "packages/kce_core/adapters/basic_memory_cli.py": "67ff1cae227f7c752854fa6b425ae9cd50ca0d8eb596ac3e9939109a077a6014",
+    "packages/kce_core/adapters/harness_mcp.py": "ae85a641b43d5c99d41589261a644da8861edbd076f4c7411e66347a774b4704",
+    "packages/kce_core/adapters/search.py": "1744d98883cba049b109ba9d88dd868d88006f12f51cbfe068ab751f412ebe74",
+    "packages/kce_core/capabilities.py": "58e571e0c4c99596c19bbbd5d46e1d5c5f62a7643b8aefcc39951fbf619dbbc8",
+    "packages/kce_core/cli.py": "7956e1a814b5eb679515258b4ed22b814dc2dc0f0b07e2e7b99944fff9389b4b",
+    "packages/kce_core/composer.py": "8ea834fd71bde61be8baefd155b5a169dc2ee09a35a58d7845fd0b357b5c224d",
+    "packages/kce_core/deployment.py": "447ce0cc8ec0d977d6936e5869b283ec48a6e85808e2fa93b7ea552b6c8a3e4f",
+    "packages/kce_core/encrypted_backup.py": "b7b51c55756139d9f9bd979d6aa5f731c449c13876bb41af5c3d636d07b0239e",
+    "packages/kce_core/errors.py": "0952236d250d5dc995f22897b9a761166b5e231e2836087ba00dc80db005f45e",
+    "packages/kce_core/harness.py": "e06ab1c06453c3b12c70e06127b98325e8a650cdd5c2fd40d1654efa5d9ee29b",
+    "packages/kce_core/knowledge.py": "a7f2fa0987520b2d2d0d9575af02d3d894539612da02b675e19ddd9e48eee99c",
+    "packages/kce_core/observatory/__init__.py": "4d8d4c1d94f72582dfc1a482471dfc08462e5849e25d4c9bbbafc581ccc5c3fd",
+    "packages/kce_core/observatory/events.py": "db495b81e17da276b80b3005c23d8e80a8221c1862b034c8f350887f28693bf4",
+    "packages/kce_core/observatory/heat.py": "32693148859347ac8d78f6f8968cd418cbd22808f9d021de710438e53a5d309f",
+    "packages/kce_core/observatory/report.py": "10d4e7094d4fae14a389e8506b1d4deabb4b28f663d80cce692717d4cd163a5f",
+    "packages/kce_core/observatory/store.py": "ca7f01e9ada88cf4ed0d40c71a4a9e7ce695a6c788bff55cef05ff184ee54f74",
+    "packages/kce_core/publication/__init__.py": "0520666500b622d6c6cbe2519386d379a495426e895e01391860e62fa3041211",
+    "packages/kce_core/publication/authority.py": "fe7862b35fb38aa26ef1400c45bcf757a42ba418991a4eb05352dc8b47f6e2b8",
+    "packages/kce_core/publication/identity.py": "56f77cd2877eabb92e1ae970a2236f5dd326c3f966519f3d57ea523f79e41c71",
+    "packages/kce_core/publication/io.py": "1f682532e27d88991e8c2ac015abccf709233053db96e272416bafd4937b77b8",
+    "packages/kce_core/publication/read_paths.py": "d29e2f01e054e9ff8490bc3bd21fd833f43f4e05820148768b1b09ab9c6fb428",
+    "packages/kce_core/reconciliation.py": "eeed50e29a2858fd8cfeb471937972c7a1a10a451f979cf7e91c4129682d6158",
+    "packages/kce_core/recovery.py": "8249f549946f487c3094858c67902c63c50bca61665716c073a326c8e0c59b88",
+    "packages/kce_core/router.py": "55d19abfd09b4d68382600c1671808ddff8bda359c7e7dd41f7f9234a1f0a87b",
+    "packages/kce_core/validation.py": "56c2dab8dc4b2474d5f1e91bc5c4350fa56c1064fd1f7d92d93338433dfb2a4b",
+    "packages/kce_core/wiki.py": "48147c85124f5fde622f83c1a2ac0222b452cc7dfa697ec81ac7831ba50b52a7",
+    "scripts/kce-mcp.py": "b2a68f9af80368943a9e4bc544c443d9e7d65629c8c7f00c33a91db344477c58",
+    "specs/capability.schema.json": "40ec4fe9231723c387e2673e031e5ffd8fe2043d9a1198f34759e102b7074a30",
+    "specs/deployment.schema.json": "48be0df2dff3eb00323040db57845a71f6d19ba68c2a62889ac446dfd2d6f83f",
+    "specs/event.schema.json": "9a90e742ed8f1d1915bb3ffe01fc76b059302f49dda2caacf57ebcfeaef82191",
+    "specs/knowledge.schema.json": "3791f239d12a35288c9b31a1b7a6457428b72996fd10219fb6326c1418969297",
+    "specs/publication-state.schema.json": "923dd32edd977d065a297477364fa2e218b4b307c25a9df0adc93878d4f639d4"
+  },
+  "source_tree_sha256_before": "6f94e94368bdf8ee8dacfd70b385d7c75f559780dc4a76187474c8469acc460d",
+  "source_files_sha256_after": {
+    "docs/evidence/kce012_live.py": "794d74f1d3e91aaded1d9fb171dc261324ebc91dac57433096f0f959fc19e4a7",
+    "docs/evidence/kce014_live.py": "a35106586d014492e257db81dd546099366123ed29f5c8f9c3c7be6c54109967",
+    "docs/evidence/kce014_observatory_live.py": "06de595ea3f92fd5062d49146e398a7f608033b934a9ee4fcc0ab26813f8cee6",
+    "packages/kce_core/__init__.py": "3ecc48ed0d7fe942c1575a4cfbe3e5b144a483f159ae2e757d7c4bb65b159ddc",
+    "packages/kce_core/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "packages/kce_core/adapters/__init__.py": "9a47225124783eeb0f9011a4b3a1fd2f4d4fd59d85fb637b0b9103f59136d00e",
+    "packages/kce_core/adapters/apm.py": "0f788ea746559d9ed4ffcab48bc7950a80be20820c77ee407598a3919521a6d9",
+    "packages/kce_core/adapters/basic_memory.py": "eb709848ba23dce18df58027e4f51d569692073b856cbb3bc5f4ad7806b53254",
+    "packages/kce_core/adapters/basic_memory_cli.py": "67ff1cae227f7c752854fa6b425ae9cd50ca0d8eb596ac3e9939109a077a6014",
+    "packages/kce_core/adapters/harness_mcp.py": "ae85a641b43d5c99d41589261a644da8861edbd076f4c7411e66347a774b4704",
+    "packages/kce_core/adapters/search.py": "1744d98883cba049b109ba9d88dd868d88006f12f51cbfe068ab751f412ebe74",
+    "packages/kce_core/capabilities.py": "58e571e0c4c99596c19bbbd5d46e1d5c5f62a7643b8aefcc39951fbf619dbbc8",
+    "packages/kce_core/cli.py": "7956e1a814b5eb679515258b4ed22b814dc2dc0f0b07e2e7b99944fff9389b4b",
+    "packages/kce_core/composer.py": "8ea834fd71bde61be8baefd155b5a169dc2ee09a35a58d7845fd0b357b5c224d",
+    "packages/kce_core/deployment.py": "447ce0cc8ec0d977d6936e5869b283ec48a6e85808e2fa93b7ea552b6c8a3e4f",
+    "packages/kce_core/encrypted_backup.py": "b7b51c55756139d9f9bd979d6aa5f731c449c13876bb41af5c3d636d07b0239e",
+    "packages/kce_core/errors.py": "0952236d250d5dc995f22897b9a761166b5e231e2836087ba00dc80db005f45e",
+    "packages/kce_core/harness.py": "e06ab1c06453c3b12c70e06127b98325e8a650cdd5c2fd40d1654efa5d9ee29b",
+    "packages/kce_core/knowledge.py": "a7f2fa0987520b2d2d0d9575af02d3d894539612da02b675e19ddd9e48eee99c",
+    "packages/kce_core/observatory/__init__.py": "4d8d4c1d94f72582dfc1a482471dfc08462e5849e25d4c9bbbafc581ccc5c3fd",
+    "packages/kce_core/observatory/events.py": "db495b81e17da276b80b3005c23d8e80a8221c1862b034c8f350887f28693bf4",
+    "packages/kce_core/observatory/heat.py": "32693148859347ac8d78f6f8968cd418cbd22808f9d021de710438e53a5d309f",
+    "packages/kce_core/observatory/report.py": "10d4e7094d4fae14a389e8506b1d4deabb4b28f663d80cce692717d4cd163a5f",
+    "packages/kce_core/observatory/store.py": "ca7f01e9ada88cf4ed0d40c71a4a9e7ce695a6c788bff55cef05ff184ee54f74",
+    "packages/kce_core/publication/__init__.py": "0520666500b622d6c6cbe2519386d379a495426e895e01391860e62fa3041211",
+    "packages/kce_core/publication/authority.py": "fe7862b35fb38aa26ef1400c45bcf757a42ba418991a4eb05352dc8b47f6e2b8",
+    "packages/kce_core/publication/identity.py": "56f77cd2877eabb92e1ae970a2236f5dd326c3f966519f3d57ea523f79e41c71",
+    "packages/kce_core/publication/io.py": "1f682532e27d88991e8c2ac015abccf709233053db96e272416bafd4937b77b8",
+    "packages/kce_core/publication/read_paths.py": "d29e2f01e054e9ff8490bc3bd21fd833f43f4e05820148768b1b09ab9c6fb428",
+    "packages/kce_core/reconciliation.py": "eeed50e29a2858fd8cfeb471937972c7a1a10a451f979cf7e91c4129682d6158",
+    "packages/kce_core/recovery.py": "8249f549946f487c3094858c67902c63c50bca61665716c073a326c8e0c59b88",
+    "packages/kce_core/router.py": "55d19abfd09b4d68382600c1671808ddff8bda359c7e7dd41f7f9234a1f0a87b",
+    "packages/kce_core/validation.py": "56c2dab8dc4b2474d5f1e91bc5c4350fa56c1064fd1f7d92d93338433dfb2a4b",
+    "packages/kce_core/wiki.py": "48147c85124f5fde622f83c1a2ac0222b452cc7dfa697ec81ac7831ba50b52a7",
+    "scripts/kce-mcp.py": "b2a68f9af80368943a9e4bc544c443d9e7d65629c8c7f00c33a91db344477c58",
+    "specs/capability.schema.json": "40ec4fe9231723c387e2673e031e5ffd8fe2043d9a1198f34759e102b7074a30",
+    "specs/deployment.schema.json": "48be0df2dff3eb00323040db57845a71f6d19ba68c2a62889ac446dfd2d6f83f",
+    "specs/event.schema.json": "9a90e742ed8f1d1915bb3ffe01fc76b059302f49dda2caacf57ebcfeaef82191",
+    "specs/knowledge.schema.json": "3791f239d12a35288c9b31a1b7a6457428b72996fd10219fb6326c1418969297",
+    "specs/publication-state.schema.json": "923dd32edd977d065a297477364fa2e218b4b307c25a9df0adc93878d4f639d4"
+  },
+  "source_tree_sha256_after": "6f94e94368bdf8ee8dacfd70b385d7c75f559780dc4a76187474c8469acc460d",
+  "source_unchanged": true,
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce012\\live-20261205T143013",
+  "records": [
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-bc9ff96b1566407690f775d1349c6f64",
+        "ok": true,
+        "data": {
+          "id": "KB-1710bd5c8e504ce0914c4cf668a32773",
+          "revision": 1,
+          "checksum": "c60582d6885d8da5dbabd1ccb98f65d63495591e57c4d6454cfb97ef41f370e8",
+          "access_epoch": 5,
+          "sources": [
+            "SRC-SYNTHETIC"
+          ],
+          "requested_section": "quick",
+          "section": "quick",
+          "fallback_reason": null,
+          "content": "harnessprobe KCE012_READ_PROOF",
+          "section_checksum": "4d81306c0d94325b5dda63f02aef0e42f922bd85f0158f5e65d6851ef8e0d166",
+          "status": "reviewed",
+          "confidence": "supported",
+          "tokens_estimate": 30,
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "truncated": false
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "kb_search",
+      "result": {
+        "request_id": "req-b3b587d61a604ed1a3ba715fc7e9e6aa",
+        "ok": true,
+        "data": {
+          "hits": [
+            {
+              "id": "KB-1710bd5c8e504ce0914c4cf668a32773",
+              "revision": 1,
+              "checksum": "c60582d6885d8da5dbabd1ccb98f65d63495591e57c4d6454cfb97ef41f370e8",
+              "access_epoch": 5,
+              "sources": [
+                "SRC-SYNTHETIC"
+              ],
+              "requested_section": "quick",
+              "section": "quick",
+              "fallback_reason": null,
+              "content": "harnessprobe KCE012_READ_PROOF",
+              "section_checksum": "4d81306c0d94325b5dda63f02aef0e42f922bd85f0158f5e65d6851ef8e0d166",
+              "status": "reviewed",
+              "confidence": "supported",
+              "tokens_estimate": 30,
+              "budget_method": "utf8_bytes_upper_bound",
+              "budget_scope": "content",
+              "truncated": false,
+              "score": 0.788317854877575,
+              "relevance": 1.0,
+              "heat": 0.1331785487757514,
+              "score_method": "lexical_coverage_then_quality_heat_not_confidence"
+            }
+          ],
+          "partial": false,
+          "reason": null,
+          "request_id": "req-7685579320084b689088f78d1050ee74",
+          "degraded": [],
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "tokens_estimate": 30
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "cap_discover",
+      "result": {
+        "request_id": "req-b6e932f55ac445b0bc268015d91a5a60",
+        "ok": true,
+        "data": {
+          "candidates": [
+            {
+              "id": "skill.synthetic",
+              "version": "0.1.0",
+              "description": "Local synthetic test only",
+              "matched_triggers": [
+                "harnessproof"
+              ],
+              "cost": {
+                "estimated_tool_calls": 0,
+                "instruction_tokens": 100
+              }
+            }
+          ],
+          "mode": "recommendation_only",
+          "reason": "ok",
+          "fallback": "人工静态审查，不自动安装或执行",
+          "untrusted_data": true,
+          "limitations": [
+            "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+            "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+            "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+          ],
+          "degraded": false
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "cap_compose",
+      "result": {
+        "request_id": "req-0d6356410f80447f97ee798fde61842e",
+        "ok": true,
+        "data": {
+          "plan_id": "plan-4e3c1d30b31349909d126c42c3720f6d",
+          "selected": [
+            {
+              "id": "skill.synthetic",
+              "version": "0.1.0"
+            }
+          ],
+          "dependency_order": [
+            "skill.synthetic"
+          ],
+          "mode": "recommendation_only",
+          "reason": "ok",
+          "fallback": null,
+          "costs": {
+            "skills": 1,
+            "tools": 0,
+            "estimated_calls": 2,
+            "instruction_estimate": 100,
+            "overhead_units": 959,
+            "context_units": 1059,
+            "method": "utf8-json-bytes-plus-manifest-estimates-not-token-usage"
+          },
+          "limitations": [
+            "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+            "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+            "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+          ],
+          "untrusted_data": true,
+          "source_sha256": "b94690a1c0e7c4f2c3a3d0850ea9f21c3be0e18d7e20b08912a47e9fc312a229",
+          "degraded": false,
+          "selection_method": "trigger-greedy-cover-with-redundancy-pruning",
+          "requested_mode": "recommendation_only"
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "cap_describe",
+      "result": {
+        "request_id": "req-6e431e2dbcd34c579264875bd7091ecc",
+        "ok": true,
+        "data": {
+          "id": "skill.synthetic",
+          "version": "0.1.0",
+          "domain_id": "synthetic-harness",
+          "source_sha256": "b94690a1c0e7c4f2c3a3d0850ea9f21c3be0e18d7e20b08912a47e9fc312a229",
+          "content_sha256": "32b005c5d03d426453872caabd461f0869504ac9b2ffb9aa2dc34e3edcf5c2ff",
+          "content": "---\nname: synthetic\nversion: '0.1.0'\ndescription: Synthetic only\n---\nKCE012_CAPABILITY_PROOF. Recommendation only; never execute.\n",
+          "untrusted_data": true,
+          "budget_method": "utf8-response-bytes-or-manifest-estimate-not-token-usage",
+          "degraded": false,
+          "charged_units": 568
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "kb_search",
+      "result": {
+        "request_id": "req-c527778b43544ef9a0fcff9ef7f4535c",
+        "ok": true,
+        "data": {
+          "hits": [
+            {
+              "id": "KB-1710bd5c8e504ce0914c4cf668a32773",
+              "revision": 1,
+              "checksum": "c60582d6885d8da5dbabd1ccb98f65d63495591e57c4d6454cfb97ef41f370e8",
+              "access_epoch": 5,
+              "sources": [
+                "SRC-SYNTHETIC"
+              ],
+              "requested_section": "quick",
+              "section": "quick",
+              "fallback_reason": null,
+              "content": "harnessprobe KCE012_READ_PROOF",
+              "section_checksum": "4d81306c0d94325b5dda63f02aef0e42f922bd85f0158f5e65d6851ef8e0d166",
+              "status": "reviewed",
+              "confidence": "supported",
+              "tokens_estimate": 30,
+              "budget_method": "utf8_bytes_upper_bound",
+              "budget_scope": "content",
+              "truncated": false,
+              "score": 0.7749999999999999,
+              "relevance": 1.0,
+              "heat": null,
+              "score_method": "lexical_coverage_then_quality_heat_not_confidence"
+            }
+          ],
+          "partial": false,
+          "reason": null,
+          "request_id": "req-a190703c369b4c41abf8ce5b25adda5d",
+          "degraded": [
+            "events_unavailable",
+            "heat_unavailable"
+          ],
+          "budget_method": "utf8_bytes_upper_bound",
+          "budget_scope": "content",
+          "tokens_estimate": 30
+        },
+        "untrusted_data": true,
+        "work_ref": null,
+        "work_state": "not_managed_by_kce"
+      }
+    },
+    {
+      "tool": "kb_read",
+      "result": {
+        "request_id": "req-a1b815f7d78745b79763c455ee3842eb",
+        "ok": false,
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "请求未完成；不自动重试写入"
+        },
+        "untrusted_data": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "asset_id": "KB-1710bd5c8e504ce0914c4cf668a32773",
+      "asset_kind": "knowledge",
+      "domain": "synthetic-harness",
+      "event_id": "evt-282b78ec1a6649d2a28e3c9f916f1186",
+      "event_type": "knowledge.read",
+      "evidence_kind": "observed",
+      "harness": "kce",
+      "latency_ms": null,
+      "occurred_at": "2026-12-05T14:32:18.282095Z",
+      "request_id": "req-c3d67636e87c4e30866950409a5dc208",
+      "result_code": "ok",
+      "revision": "1",
+      "tokens_in": null,
+      "tokens_out": null,
+      "work_ref": null
+    },
+    {
+      "asset_id": null,
+      "asset_kind": "knowledge",
+      "domain": "synthetic-harness",
+      "event_id": "evt-d199a240705f4c259e0f2ec75b281aa4",
+      "event_type": "knowledge.searched",
+      "evidence_kind": "observed",
+      "harness": "kce",
+      "latency_ms": null,
+      "occurred_at": "2026-12-05T14:32:18.351648Z",
+      "request_id": "req-7685579320084b689088f78d1050ee74",
+      "result_code": "ok",
+      "revision": null,
+      "tokens_in": null,
+      "tokens_out": null,
+      "work_ref": null
+    },
+    {
+      "asset_id": "KB-1710bd5c8e504ce0914c4cf668a32773",
+      "asset_kind": "knowledge",
+      "domain": "synthetic-harness",
+      "event_id": "evt-05c6653ddd3c487aacb9b47dbab7f0a3",
+      "event_type": "knowledge.retrieved",
+      "evidence_kind": "observed",
+      "harness": "kce",
+      "latency_ms": null,
+      "occurred_at": "2026-12-05T14:32:18.557283Z",
+      "request_id": "req-7685579320084b689088f78d1050ee74",
+      "result_code": "unknown",
+      "revision": "1",
+      "tokens_in": null,
+      "tokens_out": null,
+      "work_ref": null
+    },
+    {
+      "asset_id": "skill.synthetic",
+      "asset_kind": "capability",
+      "domain": "synthetic-harness",
+      "event_id": "evt-91332cc7a1664dcc81aa9d9c7788367b",
+      "event_type": "capability.discovered",
+      "evidence_kind": "observed",
+      "harness": "codex",
+      "latency_ms": null,
+      "occurred_at": "2026-12-05T14:32:18.613248Z",
+      "request_id": "req-320a663caf314686b17e70345f567ead",
+      "result_code": "unknown",
+      "revision": "0.1.0",
+      "tokens_in": null,
+      "tokens_out": null,
+      "work_ref": null
+    },
+    {
+      "asset_id": "skill.synthetic",
+      "asset_kind": "capability",
+      "domain": "synthetic-harness",
+      "event_id": "evt-5fa0ea0211594ced9597af6c05277bc0",
+      "event_type": "capability.selected",
+      "evidence_kind": "observed",
+      "harness": "codex",
+      "latency_ms": null,
+      "occurred_at": "2026-12-05T14:32:18.661961Z",
+      "request_id": "req-17b8f596fe96403ab21bd37f996a0af5",
+      "result_code": "unknown",
+      "revision": "0.1.0",
+      "tokens_in": null,
+      "tokens_out": null,
+      "work_ref": null
+    },
+    {
+      "asset_id": "skill.synthetic",
+      "asset_kind": "capability",
+      "domain": "synthetic-harness",
+      "event_id": "evt-62f64663b74940e08b0a4ee9b1fd79cb",
+      "event_type": "capability.loaded",
+      "evidence_kind": "observed",
+      "harness": "codex",
+      "latency_ms": null,
+      "occurred_at": "2026-12-05T14:32:18.705945Z",
+      "request_id": "req-b86127684c314c65b70d7820e75b6bee",
+      "result_code": "unknown",
+      "revision": "0.1.0",
+      "tokens_in": null,
+      "tokens_out": null,
+      "work_ref": null
+    }
+  ],
+  "day_report": {
+    "period": "day",
+    "utc_start": "2026-12-05",
+    "utc_end_exclusive": "2026-12-06",
+    "total_events": 6,
+    "distinct_requests": 5,
+    "event_counts": {
+      "capability.discovered": 1,
+      "capability.loaded": 1,
+      "capability.selected": 1,
+      "knowledge.read": 1,
+      "knowledge.retrieved": 1,
+      "knowledge.searched": 1
+    },
+    "retrieved_events": 1,
+    "applied_events": 0,
+    "applied_self_report_events": 0,
+    "search_requests": 1,
+    "feedback_requests": 0,
+    "conflicting_feedback_requests": 0,
+    "feedback_coverage": 0.0,
+    "effective_hit_rate": null,
+    "task_success_rate": null,
+    "evaluated_requests": 0,
+    "event_latency_samples": 0,
+    "event_latency_p95_ms": null,
+    "tokens_in": null,
+    "tokens_in_known_events": 0,
+    "tokens_out": null,
+    "tokens_out_known_events": 0
+  },
+  "checks": [
+    {
+      "name": "five-actual-tools-succeeded",
+      "passed": true
+    },
+    {
+      "name": "read-search-and-capability-collected",
+      "passed": true
+    },
+    {
+      "name": "no-query-or-body-in-events",
+      "passed": true
+    },
+    {
+      "name": "daily-report-recomputed",
+      "passed": true
+    },
+    {
+      "name": "heat-recomputed-with-known-read",
+      "passed": true
+    },
+    {
+      "name": "event-unavailable-does-not-block-authorized-read",
+      "passed": true
+    },
+    {
+      "name": "event-fault-never-bypasses-revocation",
+      "passed": true
+    },
+    {
+      "name": "no-automatic-event-db-recreation",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "scope": "实际预初始化单域SQLite/stdio接线、日派生与热度重算、事件故障降级；非生产OS认证或自动定时任务"
+}

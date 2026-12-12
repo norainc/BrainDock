@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KCE Knowledge",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "memory",
+        "source",
+        "concept",
+        "research",
+        "experience",
+        "decision",
+        "principle",
+        "runbook"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "scope": {
+      "enum": [
+        "personal",
+        "company",
+        "public"
+      ]
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "private",
+        "confidential"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "verified",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "unverified",
+        "supported",
+        "validated"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_after": {
+      "type": "string",
+      "format": "date"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "derived_from",
+              "part_of",
+              "depends_on",
+              "validated_by",
+              "applied_in",
+              "contradicts",
+              "supersedes",
+              "implemented_by"
+            ]
+          }
+        }
+      }
+    },
+    "project_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "type",
+    "domain",
+    "topics",
+    "scope",
+    "sensitivity",
+    "status",
+    "confidence",
+    "revision",
+    "created_at",
+    "updated_at",
+    "summary",
+    "sources",
+    "related",
+    "project_refs"
+  ]
+}

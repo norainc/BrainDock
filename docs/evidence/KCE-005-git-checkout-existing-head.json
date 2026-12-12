@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005\\live-20261130T141445\\git-copy",
+    "checkout",
+    "--detach",
+    "HEAD"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.112,
+  "stdout": "",
+  "stderr": "HEAD is now at 93229a6 Declare LF Markdown checkout for reproducible synthetic hashes\n"
+}

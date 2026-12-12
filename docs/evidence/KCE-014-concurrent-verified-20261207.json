@@ -1,0 +1,23 @@
+{
+  "raw_report_sha256": "84f235e4977a74802b5becf3f744570ace60c9ef6bc708dcef64710d35460459",
+  "raw_failed": 1,
+  "checks": {
+    "original_failure_retained_and_explained": true,
+    "all_actual_source_hashes_current": true,
+    "seven_responses_and_two_equal_copies": true,
+    "warm_exact_grant": true,
+    "error_envelope_1": true,
+    "error_envelope_2": true,
+    "error_envelope_3": true,
+    "error_envelope_4": true,
+    "error_envelope_5": true,
+    "empty_success_search": true,
+    "all_post_revoke_text_and_structured_without_old_data": true,
+    "real_bm_barrier_and_release": true,
+    "distinct_process_and_completed_request": true
+  },
+  "failed": 0,
+  "source_archive_sha256": "3f11ea38106742902e07274538bf2cfca625334e4725409b70bbb13acf76a1fd",
+  "correction": "首次判定器只接受_call的通用文案，漏了call读取作用域退出检查的固定文案；原始Fail不变。",
+  "scope": "原始同机跨进程实际撤权竞态复核；不声称删除/新版/周治理、模型或OS认证。"
+}

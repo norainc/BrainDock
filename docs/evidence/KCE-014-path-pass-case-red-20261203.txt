@@ -1,0 +1,22 @@
+test_exact_cache_keys_do_not_merge_distinct_case_directories (test_read_path_pass.ReadPathPassTests.test_exact_cache_keys_do_not_merge_distinct_case_directories) ... Executing <Task finished name='Task-2' coro=<ReadPathPassTests.test_exact_cache_keys_do_not_merge_distinct_case_directories() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py:55> exception=AssertionError('100 != 200') created at D:\Program\Lib\asyncio\runners.py:101> took 0.209 seconds
+FAIL
+
+======================================================================
+FAIL: test_exact_cache_keys_do_not_merge_distinct_case_directories (test_read_path_pass.ReadPathPassTests.test_exact_cache_keys_do_not_merge_distinct_case_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py", line 76, in test_exact_cache_keys_do_not_merge_distinct_case_directories
+    self.assertEqual(batch._parent(Path(lower)).st_ino, 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 100 != 200
+
+----------------------------------------------------------------------
+Ran 1 test in 0.265s
+
+FAILED (failures=1)

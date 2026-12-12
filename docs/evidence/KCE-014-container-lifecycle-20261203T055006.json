@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "actual-timeout-raised": true,
+    "child-actually-started": true,
+    "whole-container-stopped": true,
+    "container-preserved": true,
+    "client-nonzero-kills-owned-container": true,
+    "python-cancel-kills-owned-container": true,
+    "inspect-error-still-kills": true,
+    "source-unchanged": true
+  },
+  "failed": 0,
+  "cid": "70905ddcc919732ebd632bc52139b74798bc4d2995fc6451037af7f5555c4718",
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 137,
+    "Error": "",
+    "StartedAt": "2026-12-03T05:50:06.427116856Z",
+    "FinishedAt": "2026-12-03T05:50:09.470148991Z"
+  },
+  "source_sha256": {
+    "docs/evidence/kce014_public_index_host.py": "8e534e8a928a5d00a399082b476b3e9da05d5a5601f9c5628371e329c72c57db",
+    "docs/evidence/kce014_container_lifecycle.py": "ecfdf8f3c3cb7ba42cc2ace03565d342e18d48c8eaccc8efc433dd7981cb226c"
+  },
+  "scope": "actual Linux container timeout with child; client nonzero/KeyboardInterrupt/inspect error are isolated mocked branches, not OS signal certification"
+}

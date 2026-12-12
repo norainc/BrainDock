@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KCE Event",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$"
+    },
+    "harness": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$"
+    },
+    "event_type": {
+      "enum": [
+        "knowledge.searched",
+        "knowledge.retrieved",
+        "knowledge.read",
+        "knowledge.cited",
+        "knowledge.applied",
+        "knowledge.feedback",
+        "knowledge.missed",
+        "knowledge.updated",
+        "capability.discovered",
+        "capability.selected",
+        "capability.loaded",
+        "capability.invoked",
+        "capability.completed",
+        "task.evaluated",
+        "system.degraded"
+      ]
+    },
+    "asset_kind": {
+      "enum": [
+        "knowledge",
+        "capability",
+        "system"
+      ]
+    },
+    "asset_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 64
+    },
+    "evidence_kind": {
+      "enum": [
+        "observed",
+        "self_report",
+        "explicit_eval",
+        "unknown"
+      ]
+    },
+    "result_code": {
+      "type": "string",
+      "maxLength": 64,
+      "enum": [
+        "ok",
+        "failed",
+        "unknown",
+        "useful",
+        "not_useful",
+        "incorrect",
+        "unavailable",
+        "denied",
+        "conflict",
+        "cancelled",
+        "timeout",
+        "stale_index",
+        "budget_exceeded",
+        "revoked"
+      ]
+    },
+    "latency_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "tokens_in": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "tokens_out": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "work_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128,
+      "pattern": "^work-[0-9a-f]{32}$"
+    }
+  },
+  "required": [
+    "event_id",
+    "request_id",
+    "domain",
+    "harness",
+    "event_type",
+    "asset_kind",
+    "occurred_at",
+    "evidence_kind",
+    "result_code"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "knowledge.searched",
+              "knowledge.retrieved",
+              "knowledge.read",
+              "knowledge.cited",
+              "knowledge.applied",
+              "knowledge.feedback",
+              "knowledge.missed",
+              "knowledge.updated"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "asset_kind": {
+            "const": "knowledge"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "capability.discovered",
+              "capability.selected",
+              "capability.loaded",
+              "capability.invoked",
+              "capability.completed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "asset_kind": {
+            "const": "capability"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "system.degraded"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "asset_kind": {
+            "const": "system"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "task.evaluated"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "asset_kind": {
+            "const": "system"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "knowledge.retrieved",
+              "knowledge.read",
+              "knowledge.cited",
+              "knowledge.applied",
+              "knowledge.feedback",
+              "knowledge.updated",
+              "capability.discovered",
+              "capability.selected",
+              "capability.loaded",
+              "capability.invoked",
+              "capability.completed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "asset_id",
+          "revision"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "asset_id": {
+            "type": "null"
+          },
+          "revision": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

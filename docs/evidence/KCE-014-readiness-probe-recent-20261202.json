@@ -1,0 +1,28 @@
+{
+  "verified_at": "2026-12-02T12:08:15.630703+00:00",
+  "records": [
+    {
+      "mode": "no-probe",
+      "connect_ms": 6912.885300000198,
+      "search_1_ms": 533.5013000003528,
+      "search_1_path_count": 1,
+      "search_2_ms": 32.354499999200925,
+      "search_2_path_count": 1
+    },
+    {
+      "mode": "project-recent",
+      "connect_ms": 5675.386699997034,
+      "readiness_ms": 740.0323000001663,
+      "readiness_payload_sha256": "4a8f8404cba51fe3231b3081eebf89c251df8067e55d3ea3eed45978664b530c",
+      "readiness_fields": [
+        "result"
+      ],
+      "search_1_ms": 90.90439999999944,
+      "search_1_path_count": 1,
+      "search_2_ms": 30.077399998845067,
+      "search_2_path_count": 1
+    }
+  ],
+  "input_unchanged": true,
+  "scope": "两个独立BM子进程/同冻结1k本地profile，仅公开只读list与两次search；不是模型或A06三轮，不清OS缓存，无生产启动改动"
+}

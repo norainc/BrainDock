@@ -1,0 +1,89 @@
+{
+  "verified_at": "2026-11-29T08:57:49.628572+00:00",
+  "checks": [
+    {
+      "check": "actual-ui-edit-saved",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "index-induced-git-drift-observed",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "no-authored-content-lost:G0 Obsidian Loop.md",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "no-authored-content-lost:Source Demo.md",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "bm-other-instance-marker",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "other-instance-id-revision-source",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "canonical-note-not-rewritten",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "cloned-note-byte-identical",
+      "status": "Fail",
+      "detail": null
+    },
+    {
+      "check": "canonical-git-clean:a",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "canonical-git-clean:b",
+      "status": "Pass",
+      "detail": null
+    },
+    {
+      "check": "git-heads-match",
+      "status": "Pass",
+      "detail": null
+    }
+  ],
+  "source_git_sha": "ea1b5353945f680ea6f79f47d746b93f54f30db5",
+  "retained_b_stash_sha": "bbe997fbfa00d1f0e62c20a0bd2454d925cbadeb",
+  "note_sha256": "0d2ed41ba826187f6a869ebef6a5d3dfa3f0055d3bdb81f38b6d88b0dd7771ca",
+  "metadata": {
+    "id": "KB-G0-OBSIDIAN-001",
+    "title": "SQL 审查的基本原则（合成示例）",
+    "type": "concept",
+    "domain": "data-engineering",
+    "topics": [
+      "sql",
+      "review"
+    ],
+    "scope": "personal",
+    "sensitivity": "private",
+    "status": "draft",
+    "confidence": "unverified",
+    "revision": 2,
+    "embed": false,
+    "created_at": "2026-11-29",
+    "updated_at": "2026-11-29",
+    "summary": "合成示例，用于验证知识结构；尚未经审核。",
+    "sources": [
+      "SRC-DEMO-001"
+    ],
+    "related": [],
+    "project_refs": [],
+    "permalink": "main/g0-obsidian-loop"
+  },
+  "scope": "Actual Obsidian UI + BM A/B + local Git. Initial index normalization blocked pull; preserved in stash, explicitly canonicalized, then replayed. No human publication/second-device/OS isolation acceptance."
+}

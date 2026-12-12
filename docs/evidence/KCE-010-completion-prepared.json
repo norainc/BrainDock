@@ -1,0 +1,22 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "work",
+    "prepare-completion",
+    "KCE-010",
+    "--report",
+    "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-010-completion.json",
+    "--evidence-key",
+    "KCE-010-CAPABILITIES-20261201",
+    "--source-sha",
+    "bc68c3aa9245a48031aa842a21ad994e09d3f7899ddee5514248ff77bd4b4274",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.168,
+  "stdout": "{\n  \"completion\": {\n    \"acceptance\": [\n      {\n        \"criterion\": \"能力 manifest/registry 使用 Capability Git 权威，固定版本、来源/hash/权限声明；拒绝重复ID、未知字段和不兼容依赖，不重建包管理器\",\n        \"evidence\": [\n          \"KCE-010-CAPABILITIES-20261201\"\n        ]\n      },\n      {\n        \"criterion\": \"通过已审 APM 公开接口完成合成包分发、锁定、漂移检测及回滚；不覆盖手工 AGENTS.md，不自动信任 hooks/lifecycle\",\n        \"evidence\": [\n          \"KCE-010-CAPABILITIES-20261201\"\n        ]\n      },\n      {\n        \"criterion\": \"按 A08 记录实际客户端发现、权限隔离及正负向证据；Claude 模型交互按 ADR-019 后置，不把文件生成当模型兼容\",\n        \"evidence\": [\n          \"KCE-010-CAPABILITIES-20261201\"\n        ]\n      }\n    ],\n    \"minimum_level\": \"locally_verified\",\n    \"required_evidence\": [],\n    \"source_sha\": \"bc68c3aa9245a48031aa842a21ad994e09d3f7899ddee5514248ff77bd4b4274\",\n    \"version\": 1\n  },\n  \"completion_claimed\": false,\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"kce010_verify.py; kce010_apm.py; kce010_client.py; kce010_os.py KCE-010-os-final-2.json\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-010-CAPABILITIES-20261201\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-010-completion.json\",\n    \"scope\": [\n      \"本地合成能力清单/Registry及APM原生分发组件\",\n      \"完整A08/G1、真实Capability Git发布、Claude模型和认证Harness安全未验\"\n    ],\n    \"sha256\": \"e42174d157794edf5a660728aac39d1aec7a283eeafcf3314c2700f3e0d18205\",\n    \"source_sha\": \"bc68c3aa9245a48031aa842a21ad994e09d3f7899ddee5514248ff77bd4b4274\",\n    \"summary\": \"Completion report for KCE-010\",\n    \"verified_at\": 1796116569017,\n    \"work_item_key\": \"KCE-010\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"level_basis\": \"caller_assertion\",\n  \"next_action\": \"record_evidence_then_complete_with_current_revision_and_owned_session\",\n  \"ok\": true,\n  \"project_revision\": 293,\n  \"read_only\": false,\n  \"report_sha256\": \"e42174d157794edf5a660728aac39d1aec7a283eeafcf3314c2700f3e0d18205\",\n  \"snapshot\": {\n    \"coherent\": true,\n    \"project_revision\": 293,\n    \"source_currentness_verified\": true,\n    \"source_refresh_revision\": 293,\n    \"source_state_fingerprint\": \"sha256:5d94a4c1cdf688841d58da05962b8357bb22aec79360067a0017df23d7d0429c\",\n    \"storage\": \"private_memory\",\n    \"version\": 1\n  },\n  \"source_issues\": [],\n  \"source_refresh_performed\": true,\n  \"source_warnings\": 0,\n  \"stage\": \"report_validated\",\n  \"verification_executed\": false,\n  \"version\": 1,\n  \"warning\": \"report is not in canonical form: it ends with a CRLF line ending instead of a single LF; the canonical form ends with exactly one trailing newline and its digest would be 10d4e29e1f27dea3baa7c405e39d96f7e309f00a7a095f9c2d39689b87baec20\"\n}\n",
+  "stderr": ""
+}

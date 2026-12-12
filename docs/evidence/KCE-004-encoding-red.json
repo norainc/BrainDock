@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_foundation.py",
+    "-v"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "environment_overrides": {
+    "PYTHONPATH": "D:\\CodeX\\knowledge-capability-engine\\packages",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 1.769,
+  "stdout": "",
+  "stderr": "test_bad_deployments (test_foundation.FoundationTests.test_bad_deployments) ... ok\ntest_canonical_without_mutation (test_foundation.FoundationTests.test_canonical_without_mutation) ... ok\ntest_cli_errors_without_utf8_console (test_foundation.FoundationTests.test_cli_errors_without_utf8_console) ... FAIL\ntest_cli_json_exit_and_read_only (test_foundation.FoundationTests.test_cli_json_exit_and_read_only) ... ok\ntest_default_provider_denied_and_explicit_allowlist (test_foundation.FoundationTests.test_default_provider_denied_and_explicit_allowlist) ... ok\ntest_domain_isolation (test_foundation.FoundationTests.test_domain_isolation) ... ok\ntest_draft_and_publication_boundaries (test_foundation.FoundationTests.test_draft_and_publication_boundaries) ... ok\ntest_duplicate_ids_and_no_rewrite (test_foundation.FoundationTests.test_duplicate_ids_and_no_rewrite) ... ok\ntest_duplicate_yaml_key_rejected (test_foundation.FoundationTests.test_duplicate_yaml_key_rejected) ... ok\ntest_existing_file_cannot_be_deployment_root (test_foundation.FoundationTests.test_existing_file_cannot_be_deployment_root) ... ok\ntest_invalid_metadata (test_foundation.FoundationTests.test_invalid_metadata) ... ok\ntest_link_escape (test_foundation.FoundationTests.test_link_escape) ... ok\ntest_path_traversal_and_windows_forms (test_foundation.FoundationTests.test_path_traversal_and_windows_forms) ... ok\ntest_windows_ambiguous_components (test_foundation.FoundationTests.test_windows_ambiguous_components) ... ok\n\n======================================================================\nFAIL: test_cli_errors_without_utf8_console (test_foundation.FoundationTests.test_cli_errors_without_utf8_console)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\CodeX\\knowledge-capability-engine\\tests\\test_foundation.py\", line 170, in test_cli_errors_without_utf8_console\n    self.assertEqual(result.returncode, 2, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 2 : b'Traceback (most recent call last):\\r\\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\\r\\n  File \"<frozen runpy>\", line 88, in _run_code\\r\\n  File \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\packages\\\\kce_core\\\\__main__.py\", line 3, in <module>\\r\\n    raise SystemExit(main())\\r\\n                     ~~~~^^\\r\\n  File \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\packages\\\\kce_core\\\\cli.py\", line 38, in main\\r\\n    print(json.dumps(response, ensure_ascii=False))\\r\\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\r\\nUnicodeEncodeError: \\'ascii\\' codec can\\'t encode characters in position 118-124: ordinal not in range(128)\\r\\n'\n\n----------------------------------------------------------------------\nRan 14 tests in 1.471s\n\nFAILED (failures=1)\n"
+}

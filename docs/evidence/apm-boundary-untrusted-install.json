@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+    "install"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-boundary-20261129T123022\\consumer",
+  "exit_code": 0,
+  "elapsed_seconds": 2.088,
+  "stdout": "[>] Installing dependencies from apm.yml...\n[!] Skipped 1 untrusted project script(s). Run 'apm lifecycle trust' to allow the project lifecycle scripts to run.\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-boundary-20261129T123022\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-boundary-20261129T123022\\source (local)\n  |-- 1 rule(s) integrated -> .claude/rules/\n  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/\n[i] Added apm_modules/ to .gitignore\n[i] Instructions installed for claude, codex. Run 'apm compile' to update AGENTS.md / CLAUDE.md.\n  [!] CLAUDE.md is hand-authored and does not import @AGENTS.md; add '@AGENTS.md' to it, then run 'apm install' to retire the .claude/rules/ copies a compiled AGENTS.md already carries. Always-on and directory instructions stay in .claude/rules/ until a compiled AGENTS.md carries them.\n[*] Installed 1 APM dependency in 0.9s.\n",
+  "stderr": ""
+}

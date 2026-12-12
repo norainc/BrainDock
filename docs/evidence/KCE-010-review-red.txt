@@ -1,0 +1,30 @@
+test_deployed_drift_missing_and_extra_resource (test_apm_audit.APMAuditTests.test_deployed_drift_missing_and_extra_resource) ... ok
+test_hidden_git_resource_cannot_bypass_drift (test_apm_audit.APMAuditTests.test_hidden_git_resource_cannot_bypass_drift) ... FAIL
+test_lock_drift_and_expected_files_cannot_omit_target (test_apm_audit.APMAuditTests.test_lock_drift_and_expected_files_cannot_omit_target) ... ok
+test_path_escape_and_unowned_file (test_apm_audit.APMAuditTests.test_path_escape_and_unowned_file) ... ok
+test_success_is_readonly_and_reports_exact_file_set (test_apm_audit.APMAuditTests.test_success_is_readonly_and_reports_exact_file_set) ... ok
+test_unhashed_deployment_rows_and_mismatched_targets_refused (test_apm_audit.APMAuditTests.test_unhashed_deployment_rows_and_mismatched_targets_refused) ... FAIL
+test_unknown_native_version_and_missing_hash (test_apm_audit.APMAuditTests.test_unknown_native_version_and_missing_hash) ... ok
+
+======================================================================
+FAIL: test_hidden_git_resource_cannot_bypass_drift (test_apm_audit.APMAuditTests.test_hidden_git_resource_cannot_bypass_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_apm_audit.py", line 96, in test_hidden_git_resource_cannot_bypass_drift
+    with self.assertRaises(KCEError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+======================================================================
+FAIL: test_unhashed_deployment_rows_and_mismatched_targets_refused (test_apm_audit.APMAuditTests.test_unhashed_deployment_rows_and_mismatched_targets_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_apm_audit.py", line 81, in test_unhashed_deployment_rows_and_mismatched_targets_refused
+    with self.assertRaises(KCEError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.172s
+
+FAILED (failures=2)

@@ -1,0 +1,610 @@
+{
+  "verified_at": "2026-12-01T09:05:23.286178+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7",
+  "source_snapshot": "d0280c91129f013219dc7c0472c14b46f92c2731b4de8b4bb3ab833f75bac951",
+  "source_files": {
+    "apm.yml": "edff00e04db2193c4c8fa1ca1c2583fa468380e47eda556015a71ba15d6d0f86",
+    "LICENSE": "3bbf8d62f8613a90986e297f462b0eb182238fc34ef6eb4b4006e1f14494800d",
+    ".apm/skills/capability-discovery/capability.yaml": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810",
+    ".apm/skills/capability-discovery/SKILL.md": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd",
+    ".apm/skills/knowledge-capture/capability.yaml": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd",
+    ".apm/skills/knowledge-capture/SKILL.md": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a",
+    ".apm/skills/knowledge-review/capability.yaml": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795",
+    ".apm/skills/knowledge-review/SKILL.md": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327",
+    ".apm/skills/knowledge-search/capability.yaml": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c",
+    ".apm/skills/knowledge-search/SKILL.md": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20",
+    ".apm/skills/sql-review/capability.yaml": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac",
+    ".apm/skills/sql-review/SKILL.md": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+  },
+  "expected_files": {
+    ".agents/skills/capability-discovery/capability.yaml": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810",
+    ".agents/skills/capability-discovery/SKILL.md": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd",
+    ".agents/skills/knowledge-capture/capability.yaml": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd",
+    ".agents/skills/knowledge-capture/SKILL.md": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a",
+    ".agents/skills/knowledge-review/capability.yaml": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795",
+    ".agents/skills/knowledge-review/SKILL.md": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327",
+    ".agents/skills/knowledge-search/capability.yaml": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c",
+    ".agents/skills/knowledge-search/SKILL.md": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20",
+    ".agents/skills/sql-review/capability.yaml": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac",
+    ".agents/skills/sql-review/SKILL.md": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051",
+    ".claude/skills/capability-discovery/capability.yaml": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810",
+    ".claude/skills/capability-discovery/SKILL.md": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd",
+    ".claude/skills/knowledge-capture/capability.yaml": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd",
+    ".claude/skills/knowledge-capture/SKILL.md": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a",
+    ".claude/skills/knowledge-review/capability.yaml": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795",
+    ".claude/skills/knowledge-review/SKILL.md": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327",
+    ".claude/skills/knowledge-search/capability.yaml": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c",
+    ".claude/skills/knowledge-search/SKILL.md": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20",
+    ".claude/skills/sql-review/capability.yaml": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac",
+    ".claude/skills/sql-review/SKILL.md": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+  },
+  "lock_v1_sha256": "e1589249df4890cf40a54ee84d31ff3004f53acf9a9593a33672f27828302ed7",
+  "wheel_sha256": "af1636869ee0217129549f16d8ac9e645c77af5a6d4fbfc9dbd08e47bdefd0da",
+  "checks": [
+    {
+      "name": "five-draft-manifests-validated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native-missing-local-dependency-refused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dry-run-no-target-files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native-install-v1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all-ten-target-skills-and-resources-exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen-byte-identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native-frozen-refuses-source-drift",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native-update-v2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rollback-restores-all-source-v1-targets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rollback-native-lock-byte-identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rollback-frozen-reproducible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native-manual-skill-preserved-and-reported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audit-refuses-native-partial-success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "untrusted-lifecycle-skipped",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all-hand-authored-instructions-preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source-v1-restored",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "commands": [
+    {
+      "label": "missing-dependency",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\missing-consumer",
+      "exit_code": 1,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\never-created...\n[i] Targets: claude, codex  (source: apm.yml)\n[i] Run with --verbose for detailed diagnostics\n",
+      "stderr": "[x] Local package path does not exist: D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\never-created. Restore the source or correct the dependency path, then run 'apm install' to materialize the local package.\n[x] Failed to install APM dependencies: One or more direct dependencies failed validation. Run with --verbose for details.\n[x] Install failed after 0.4s.\n",
+      "changed_files": {}
+    },
+    {
+      "label": "dry-run",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install",
+        "--dry-run"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[i] Dry run mode - showing what would change:\n[i] APM dependencies (1):\n[i]   - D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source -> install\n[i] [dry-run] Stale-file cleanup (renames within a package or in the project's .apm/ content) is not previewed -- it requires running integration. Run without --dry-run to apply.\n\n[i] Dry run completed: would install 1 APM dependency in 0.3s.\n",
+      "stderr": "",
+      "changed_files": {}
+    },
+    {
+      "label": "install-v1",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n  |-- 5 skill(s) integrated -> .agents/skills/, .claude/skills/\n[i] Added apm_modules/ to .gitignore\n\n[*] Installed 1 APM dependency in 1.0s.\n",
+      "stderr": "",
+      "changed_files": {
+        ".agents/skills/capability-discovery/SKILL.md": {
+          "before": null,
+          "after": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd"
+        },
+        ".agents/skills/capability-discovery/capability.yaml": {
+          "before": null,
+          "after": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810"
+        },
+        ".agents/skills/knowledge-capture/SKILL.md": {
+          "before": null,
+          "after": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a"
+        },
+        ".agents/skills/knowledge-capture/capability.yaml": {
+          "before": null,
+          "after": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd"
+        },
+        ".agents/skills/knowledge-review/SKILL.md": {
+          "before": null,
+          "after": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327"
+        },
+        ".agents/skills/knowledge-review/capability.yaml": {
+          "before": null,
+          "after": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795"
+        },
+        ".agents/skills/knowledge-search/SKILL.md": {
+          "before": null,
+          "after": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20"
+        },
+        ".agents/skills/knowledge-search/capability.yaml": {
+          "before": null,
+          "after": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c"
+        },
+        ".agents/skills/sql-review/SKILL.md": {
+          "before": null,
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        ".agents/skills/sql-review/capability.yaml": {
+          "before": null,
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        ".apm-local/.gitignore": {
+          "before": null,
+          "after": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        ".apm-local/installation": {
+          "before": null,
+          "after": "002049c2f5ceeecefa86fa5732af903c42c922682fc72b15041c57fbcf716ca0"
+        },
+        ".claude/skills/capability-discovery/SKILL.md": {
+          "before": null,
+          "after": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd"
+        },
+        ".claude/skills/capability-discovery/capability.yaml": {
+          "before": null,
+          "after": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810"
+        },
+        ".claude/skills/knowledge-capture/SKILL.md": {
+          "before": null,
+          "after": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a"
+        },
+        ".claude/skills/knowledge-capture/capability.yaml": {
+          "before": null,
+          "after": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd"
+        },
+        ".claude/skills/knowledge-review/SKILL.md": {
+          "before": null,
+          "after": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327"
+        },
+        ".claude/skills/knowledge-review/capability.yaml": {
+          "before": null,
+          "after": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795"
+        },
+        ".claude/skills/knowledge-search/SKILL.md": {
+          "before": null,
+          "after": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20"
+        },
+        ".claude/skills/knowledge-search/capability.yaml": {
+          "before": null,
+          "after": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c"
+        },
+        ".claude/skills/sql-review/SKILL.md": {
+          "before": null,
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        ".claude/skills/sql-review/capability.yaml": {
+          "before": null,
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        ".gitignore": {
+          "before": null,
+          "after": "298fbe34665fe165107cf5ee7de3c74cc7d883235f31c0e4b93768759e00e1ce"
+        },
+        "apm.lock.yaml": {
+          "before": null,
+          "after": "e1589249df4890cf40a54ee84d31ff3004f53acf9a9593a33672f27828302ed7"
+        },
+        "apm_modules/_local/source/.apm/skills/capability-discovery/SKILL.md": {
+          "before": null,
+          "after": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd"
+        },
+        "apm_modules/_local/source/.apm/skills/capability-discovery/capability.yaml": {
+          "before": null,
+          "after": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-capture/SKILL.md": {
+          "before": null,
+          "after": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-capture/capability.yaml": {
+          "before": null,
+          "after": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-review/SKILL.md": {
+          "before": null,
+          "after": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-review/capability.yaml": {
+          "before": null,
+          "after": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-search/SKILL.md": {
+          "before": null,
+          "after": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-search/capability.yaml": {
+          "before": null,
+          "after": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/SKILL.md": {
+          "before": null,
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/capability.yaml": {
+          "before": null,
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        "apm_modules/_local/source/LICENSE": {
+          "before": null,
+          "after": "3bbf8d62f8613a90986e297f462b0eb182238fc34ef6eb4b4006e1f14494800d"
+        },
+        "apm_modules/_local/source/apm.yml": {
+          "before": null,
+          "after": "edff00e04db2193c4c8fa1ca1c2583fa468380e47eda556015a71ba15d6d0f86"
+        }
+      }
+    },
+    {
+      "label": "repeat-frozen-v1",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install",
+        "--frozen"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n  |-- (files unchanged)\n\n[i] No changes -- install state already up to date in 1.1s.\n[i] Deployed files verified against apm.lock.yaml.\n",
+      "stderr": "",
+      "changed_files": {}
+    },
+    {
+      "label": "source-drift-frozen",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install",
+        "--frozen"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 1,
+      "stdout": "[>] Installing dependencies from apm.yml...\n  - local dependency 'D:\\\\CodeX\\\\knowledge-capability-engine\\\\runtime\\\\kce010\\\\apm-d2e731dd3ee7\\\\source' content differs from its locked snapshot\n[i] Restore the locked local content, or run 'apm install' to accept and record the local content change (without --frozen).\n",
+      "stderr": "[x] --frozen: local dependency content does not match apm.lock.yaml.\n[x] Install failed after 0.1s.\n",
+      "changed_files": {}
+    },
+    {
+      "label": "install-v2",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/\n[i] New locked content for 1 dependency (see apm.lock.yaml)\n\n[*] Installed 1 APM dependency in 1.0s.\n",
+      "stderr": "",
+      "changed_files": {
+        ".agents/skills/sql-review/SKILL.md": {
+          "before": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051",
+          "after": "46d3c6b353d0ade9a95a5431113862bcc72d87c8a630a68ac806e396bc19c1ee"
+        },
+        ".agents/skills/sql-review/capability.yaml": {
+          "before": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac",
+          "after": "882eb9413727c045f51211d5d42077e5cb8178777fe3c6fa117d3b4fa62aa9a1"
+        },
+        ".claude/skills/sql-review/SKILL.md": {
+          "before": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051",
+          "after": "46d3c6b353d0ade9a95a5431113862bcc72d87c8a630a68ac806e396bc19c1ee"
+        },
+        ".claude/skills/sql-review/capability.yaml": {
+          "before": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac",
+          "after": "882eb9413727c045f51211d5d42077e5cb8178777fe3c6fa117d3b4fa62aa9a1"
+        },
+        "apm.lock.yaml": {
+          "before": "e1589249df4890cf40a54ee84d31ff3004f53acf9a9593a33672f27828302ed7",
+          "after": "d807600f4dd3604b170cbce85f3aa37d3f3ac87180d8f3f572840f66d408cae6"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/SKILL.md": {
+          "before": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051",
+          "after": "46d3c6b353d0ade9a95a5431113862bcc72d87c8a630a68ac806e396bc19c1ee"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/capability.yaml": {
+          "before": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac",
+          "after": "882eb9413727c045f51211d5d42077e5cb8178777fe3c6fa117d3b4fa62aa9a1"
+        },
+        "apm_modules/_local/source/apm.yml": {
+          "before": "edff00e04db2193c4c8fa1ca1c2583fa468380e47eda556015a71ba15d6d0f86",
+          "after": "310bee1df3e3a69ad51a2e43b8e92b5a36489a0b398afa30a08e229ad8a24842"
+        }
+      }
+    },
+    {
+      "label": "rollback-native-v1",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install",
+        "--no-frozen"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/\n\n[*] Installed 1 APM dependency in 1.0s.\n",
+      "stderr": "",
+      "changed_files": {
+        ".agents/skills/sql-review/SKILL.md": {
+          "before": "46d3c6b353d0ade9a95a5431113862bcc72d87c8a630a68ac806e396bc19c1ee",
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        ".agents/skills/sql-review/capability.yaml": {
+          "before": "882eb9413727c045f51211d5d42077e5cb8178777fe3c6fa117d3b4fa62aa9a1",
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        ".claude/skills/sql-review/SKILL.md": {
+          "before": "46d3c6b353d0ade9a95a5431113862bcc72d87c8a630a68ac806e396bc19c1ee",
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        ".claude/skills/sql-review/capability.yaml": {
+          "before": "882eb9413727c045f51211d5d42077e5cb8178777fe3c6fa117d3b4fa62aa9a1",
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/SKILL.md": {
+          "before": "46d3c6b353d0ade9a95a5431113862bcc72d87c8a630a68ac806e396bc19c1ee",
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/capability.yaml": {
+          "before": "882eb9413727c045f51211d5d42077e5cb8178777fe3c6fa117d3b4fa62aa9a1",
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        "apm_modules/_local/source/apm.yml": {
+          "before": "310bee1df3e3a69ad51a2e43b8e92b5a36489a0b398afa30a08e229ad8a24842",
+          "after": "edff00e04db2193c4c8fa1ca1c2583fa468380e47eda556015a71ba15d6d0f86"
+        }
+      }
+    },
+    {
+      "label": "rollback-frozen",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install",
+        "--frozen"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n  |-- (files unchanged)\n\n[i] No changes -- install state already up to date in 1.1s.\n[i] Deployed files verified against apm.lock.yaml.\n",
+      "stderr": "",
+      "changed_files": {}
+    },
+    {
+      "label": "unowned-skill-collision",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\collision-consumer",
+      "exit_code": 1,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n[i] Run with --verbose for detailed diagnostics\n",
+      "stderr": "[x] Failed to install APM dependencies: Installation refused: skill 'sql-review' from 'D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source' (source: D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\collision-consumer\\apm_modules\\_local\\source\\.apm\\skills\\sql-review\\SKILL.md) conflicts with unmanaged file '.agents/skills/sql-review/SKILL.md'. Affected targets: claude, codex.\nRename the local skill or use a valid existing skills: or targets: selection in apm.yml that excludes these conflicts, then run 'apm install' to deploy the skills without the conflicts.\n[x] Install failed after 0.5s.\n",
+      "changed_files": {}
+    },
+    {
+      "label": "untrusted-lifecycle",
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+        "install"
+      ],
+      "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\untrusted-consumer",
+      "exit_code": 0,
+      "stdout": "[>] Installing dependencies from apm.yml...\n[!] Skipped 1 untrusted project script(s). Run 'apm lifecycle trust' to allow the project lifecycle scripts to run.\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\source (local)\n  |-- 5 skill(s) integrated -> .agents/skills/, .claude/skills/\n[i] Added apm_modules/ to .gitignore\n\n[*] Installed 1 APM dependency in 1.0s.\n",
+      "stderr": "",
+      "changed_files": {
+        ".agents/skills/capability-discovery/SKILL.md": {
+          "before": null,
+          "after": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd"
+        },
+        ".agents/skills/capability-discovery/capability.yaml": {
+          "before": null,
+          "after": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810"
+        },
+        ".agents/skills/knowledge-capture/SKILL.md": {
+          "before": null,
+          "after": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a"
+        },
+        ".agents/skills/knowledge-capture/capability.yaml": {
+          "before": null,
+          "after": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd"
+        },
+        ".agents/skills/knowledge-review/SKILL.md": {
+          "before": null,
+          "after": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327"
+        },
+        ".agents/skills/knowledge-review/capability.yaml": {
+          "before": null,
+          "after": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795"
+        },
+        ".agents/skills/knowledge-search/SKILL.md": {
+          "before": null,
+          "after": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20"
+        },
+        ".agents/skills/knowledge-search/capability.yaml": {
+          "before": null,
+          "after": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c"
+        },
+        ".agents/skills/sql-review/SKILL.md": {
+          "before": null,
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        ".agents/skills/sql-review/capability.yaml": {
+          "before": null,
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        ".apm-local/.gitignore": {
+          "before": null,
+          "after": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        ".apm-local/installation": {
+          "before": null,
+          "after": "783f29e92316dbbeeffb3b11a399d3e599180fa7b910012860cf1c9847f4d87a"
+        },
+        ".claude/skills/capability-discovery/SKILL.md": {
+          "before": null,
+          "after": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd"
+        },
+        ".claude/skills/capability-discovery/capability.yaml": {
+          "before": null,
+          "after": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810"
+        },
+        ".claude/skills/knowledge-capture/SKILL.md": {
+          "before": null,
+          "after": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a"
+        },
+        ".claude/skills/knowledge-capture/capability.yaml": {
+          "before": null,
+          "after": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd"
+        },
+        ".claude/skills/knowledge-review/SKILL.md": {
+          "before": null,
+          "after": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327"
+        },
+        ".claude/skills/knowledge-review/capability.yaml": {
+          "before": null,
+          "after": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795"
+        },
+        ".claude/skills/knowledge-search/SKILL.md": {
+          "before": null,
+          "after": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20"
+        },
+        ".claude/skills/knowledge-search/capability.yaml": {
+          "before": null,
+          "after": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c"
+        },
+        ".claude/skills/sql-review/SKILL.md": {
+          "before": null,
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        ".claude/skills/sql-review/capability.yaml": {
+          "before": null,
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        ".gitignore": {
+          "before": null,
+          "after": "298fbe34665fe165107cf5ee7de3c74cc7d883235f31c0e4b93768759e00e1ce"
+        },
+        "apm.lock.yaml": {
+          "before": null,
+          "after": "e1589249df4890cf40a54ee84d31ff3004f53acf9a9593a33672f27828302ed7"
+        },
+        "apm_modules/_local/source/.apm/skills/capability-discovery/SKILL.md": {
+          "before": null,
+          "after": "2be37801d47c8297030eb84a7333d995bae93b6374ef28797fc0ce4c5ff1c6bd"
+        },
+        "apm_modules/_local/source/.apm/skills/capability-discovery/capability.yaml": {
+          "before": null,
+          "after": "33baf5a2518427c48b62e63d4739745485859fc6be0f9f3731694a824ffba810"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-capture/SKILL.md": {
+          "before": null,
+          "after": "0f47b4fbb9b18bab0085a66bed20ff983318586bd6570e9e3696934b9cf9a55a"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-capture/capability.yaml": {
+          "before": null,
+          "after": "74960f86636c51959e4a463a1e0ddaf7569d79ea299a9a67348f263e4d968fcd"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-review/SKILL.md": {
+          "before": null,
+          "after": "7773fd917b83d144e65021a864ac62597d44ff4b5daa0c3ce1ea991608e88327"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-review/capability.yaml": {
+          "before": null,
+          "after": "4ed8f06b8c19a13fa5730f2ef3d121dff8ad919ec7e3918a005a80c8ce60a795"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-search/SKILL.md": {
+          "before": null,
+          "after": "feb21d97af5dec1f34a594f5c09910355d33a31b7346b9b6671335bea5ab8d20"
+        },
+        "apm_modules/_local/source/.apm/skills/knowledge-search/capability.yaml": {
+          "before": null,
+          "after": "1842076798e751e3136b34809e05e55e896f26b2945697aff9c2e696c002f02c"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/SKILL.md": {
+          "before": null,
+          "after": "61d31b157f95da0316ffb19960cc969d76c2f135c465605f8b9917ac096a4051"
+        },
+        "apm_modules/_local/source/.apm/skills/sql-review/capability.yaml": {
+          "before": null,
+          "after": "f074da1a66523f460903d64be95a273e7e7b051f2d96857f411d9d3aea3ba4ac"
+        },
+        "apm_modules/_local/source/LICENSE": {
+          "before": null,
+          "after": "3bbf8d62f8613a90986e297f462b0eb182238fc34ef6eb4b4006e1f14494800d"
+        },
+        "apm_modules/_local/source/apm.yml": {
+          "before": null,
+          "after": "edff00e04db2193c4c8fa1ca1c2583fa468380e47eda556015a71ba15d6d0f86"
+        }
+      }
+    }
+  ],
+  "failed": 0,
+  "marker": "KCE010_DISCOVERY_a172834a140f40bfa283fb7dcff0be3a",
+  "client_consumer": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce010\\apm-d2e731dd3ee7\\consumer",
+  "source_kind": "local-authored-synthetic-no-git",
+  "apm_version": "0.39.1",
+  "network": "native PROXY_REGISTRY_ONLY=1 refuses update/probes; proxy blackhole; no remote dependencies, no policy URL; not full OS egress certification"
+}

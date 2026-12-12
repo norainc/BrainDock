@@ -1,0 +1,25 @@
+{
+  "command": [
+    "awr",
+    "session",
+    "end",
+    "--project",
+    "D:/CodeX/knowledge-capability-engine",
+    "--session",
+    "01M8KPKZRXDCYRYAZGY2RRZ6Y7",
+    "--agent",
+    "codex-kce-continuous",
+    "--work",
+    "KCE-001",
+    "--outcome",
+    "interrupted",
+    "--expected-revision",
+    "45",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.146,
+  "stdout": "{\n  \"closed_claim_ids\": [\n    \"01M8KPKZRY5YSR52G8R1PAHA58\"\n  ],\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": null,\n    \"created_at\": 1795958087929,\n    \"id\": \"01M8KQ387SY8Z1JN4X6G0TM1YG\",\n    \"importance\": \"normal\",\n    \"project_revision\": 46,\n    \"session_id\": \"01M8KPKZRXDCYRYAZGY2RRZ6Y7\",\n    \"source_id\": null,\n    \"summary\": \"Ended agent work session\",\n    \"type\": \"session.ended\",\n    \"work_item_id\": \"01M8K62RRPV05E3RR3MT9ZWMAQ\"\n  },\n  \"freshness_basis\": \"runtime_database\",\n  \"ok\": true,\n  \"project_revision\": 46,\n  \"session\": {\n    \"agent_id\": \"codex-kce-continuous\",\n    \"branch_id\": null,\n    \"end_project_revision\": 46,\n    \"ended_at\": 1795958087929,\n    \"id\": \"01M8KPKZRXDCYRYAZGY2RRZ6Y7\",\n    \"last_checkpoint_id\": \"01M8KQ383763CP8V27KD6C1HC3\",\n    \"model\": \"gpt-6\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"provider\": \"openai\",\n    \"revision\": 3,\n    \"start_project_revision\": 42,\n    \"started_at\": 1795957587741,\n    \"status\": \"interrupted\",\n    \"work_item_id\": \"01M8K62RRPV05E3RR3MT9ZWMAQ\"\n  },\n  \"source_refresh_performed\": false\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,118 @@
+{
+  "verified_at": "2026-11-30T14:46:27.479393+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce006\\demo-20261130T144627",
+  "python": "3.13.14",
+  "sqlite": "3.50.4",
+  "checks": [
+    {
+      "name": "real-sqlite-append",
+      "passed": true
+    },
+    {
+      "name": "real-sqlite-idempotent-retry",
+      "passed": true
+    },
+    {
+      "name": "conflicting-retry-refused",
+      "passed": true
+    },
+    {
+      "name": "unknown-body-field-refused",
+      "passed": true
+    },
+    {
+      "name": "wrong-domain-database-refused",
+      "passed": true
+    },
+    {
+      "name": "second-domain-remains-empty",
+      "passed": true
+    },
+    {
+      "name": "cli-json-success",
+      "passed": true
+    },
+    {
+      "name": "cli-markdown-success",
+      "passed": true
+    },
+    {
+      "name": "unknown-usage-not-zero",
+      "passed": true
+    },
+    {
+      "name": "feedback-and-self-report-separated",
+      "passed": true
+    },
+    {
+      "name": "reports-have-no-asset-or-request-identifiers",
+      "passed": true
+    },
+    {
+      "name": "backup-api-preserves-committed-events",
+      "passed": true
+    },
+    {
+      "name": "backup-never-overwrites",
+      "passed": true
+    },
+    {
+      "name": "no-automatic-retention-delete",
+      "passed": true
+    },
+    {
+      "name": "explicit-retention-removes-only-expired-fixture-rows",
+      "passed": true
+    },
+    {
+      "name": "expired-event-replay-refused",
+      "passed": true
+    },
+    {
+      "name": "forbidden-body-absent-from-db-and-backup",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "reports": {
+    "json": {
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\python.exe",
+        "-m",
+        "kce_core",
+        "report",
+        "--config",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce006\\demo-20261130T144627\\demo-a\\deployment.yaml",
+        "--period",
+        "day",
+        "--date",
+        "2026-11-30",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"request_id\": \"req-1c1e20e7b01a4a06ba26aabda32ca54f\", \"ok\": true, \"data\": {\"period\": \"day\", \"utc_start\": \"2026-11-30\", \"utc_end_exclusive\": \"2026-12-01\", \"total_events\": 4, \"distinct_requests\": 1, \"event_counts\": {\"knowledge.applied\": 1, \"knowledge.feedback\": 1, \"knowledge.retrieved\": 1, \"knowledge.searched\": 1}, \"retrieved_events\": 1, \"applied_events\": 1, \"applied_self_report_events\": 1, \"search_requests\": 1, \"feedback_requests\": 1, \"conflicting_feedback_requests\": 0, \"feedback_coverage\": 1.0, \"effective_hit_rate\": 1.0, \"task_success_rate\": null, \"evaluated_requests\": 0, \"event_latency_samples\": 0, \"event_latency_p95_ms\": null, \"tokens_in\": null, \"tokens_in_known_events\": 0, \"tokens_out\": null, \"tokens_out_known_events\": 0}, \"warnings\": [], \"partial\": false}\n",
+      "stderr": ""
+    },
+    "markdown": {
+      "command": [
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\python.exe",
+        "-m",
+        "kce_core",
+        "report",
+        "--config",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce006\\demo-20261130T144627\\demo-a\\deployment.yaml",
+        "--period",
+        "day",
+        "--date",
+        "2026-11-30",
+        "--format",
+        "markdown"
+      ],
+      "exit_code": 0,
+      "stdout": "# KCE 事件基础报告\n\nUTC：2026-11-30 至 2026-12-01（不含）\n\n- 事件数：4\n- 检索返回：1\n- 应用事件：1（含自报 1）\n- 明确反馈覆盖：1.0\n- 有效命中率：1.0\n- 输入 Token 合计：未知\n\n仅选定窗口的脱敏事件；缺失及冲突反馈不计成功，检索返回不等于应用。\n\n",
+      "stderr": ""
+    }
+  },
+  "scope": "New synthetic domains, real SQLite WAL/backup and actual CLI; no OS isolation, encryption, model or production certification."
+}

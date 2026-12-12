@@ -1,0 +1,19 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "evidence",
+    "add",
+    "--input",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce012-evidence.json",
+    "--expected-revision",
+    "346",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.158,
+  "stdout": "{\n  \"event_id\": \"01M8RJGRHJZPS5A4K5MTXZ9KYX\",\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"ci/check.py (183); kce012_live.py; kce012_codex.py; installed kce012_dsh.mjs; kce012_awr.py; kce012_cross.py; kce012_verify.py; independent 43 tests/review\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-012-HARNESS-20261201\",\n    \"id\": \"01M8RJGRHJVYFX7YJA182S6Y3F\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-012-completion.json\",\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"revision\": 1,\n    \"scope\": [\n      \"本地合成受控stdio、可用客户端公开桥接与AWR边界组件\",\n      \"Claude按ADR019后置，DeepSeek模型/live注册未验，完整A03/A13/A14与生产安全/效率/G1/G2不放行\"\n    ],\n    \"sha256\": \"e67a628a6262b21f2e1bfc7f9b009ddbece2e2e341658819eeb0a06a660d9f9d\",\n    \"source_ref\": null,\n    \"source_sha\": \"5074f404493ed69490a90fa906347668a53d6c59b7936e6fd65a852b4c29fe41\",\n    \"summary\": \"Completion report for KCE-012\",\n    \"verified_at\": 1796121059583,\n    \"work_item_id\": \"01M8RBJQ5N1ZFHEYCDK9C19F1K\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 347,\n  \"source_refresh_performed\": true,\n  \"validation_basis\": \"caller_supplied_bindings\"\n}\n",
+  "stderr": ""
+}

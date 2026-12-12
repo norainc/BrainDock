@@ -1,0 +1,95 @@
+test_candidate_and_original_draft_checksum_cas (test_publication.PublicationTests.test_candidate_and_original_draft_checksum_cas) ... Executing <Task finished name='Task-2' coro=<PublicationTests.test_candidate_and_original_draft_checksum_cas() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:84> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.165 seconds
+ok
+test_cli_has_no_actor_or_role_override (test_publication.PublicationTests.test_cli_has_no_actor_or_role_override) ... ok
+test_declared_dependency_revision_must_match_resolved_version (test_publication.PublicationTests.test_declared_dependency_revision_must_match_resolved_version) ... Executing <Task finished name='Task-11' coro=<PublicationTests.test_declared_dependency_revision_must_match_resolved_version() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:249> exception=AssertionError('KCEError not raised') created at D:\Program\Lib\asyncio\runners.py:101> took 0.581 seconds
+FAIL
+test_external_edit_delete_and_tombstone (test_publication.PublicationTests.test_external_edit_delete_and_tombstone) ... Executing <Task finished name='Task-16' coro=<PublicationTests.test_external_edit_delete_and_tombstone() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:156> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.323 seconds
+ok
+test_external_target_race_preserves_both_versions (test_publication.PublicationTests.test_external_target_race_preserves_both_versions) ... Executing <Task finished name='Task-21' coro=<PublicationTests.test_external_target_race_preserves_both_versions() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:205> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.337 seconds
+ok
+test_failed_index_never_activates_or_restores_old_grant (test_publication.PublicationTests.test_failed_index_never_activates_or_restores_old_grant) ... Executing <Task finished name='Task-26' coro=<PublicationTests.test_failed_index_never_activates_or_restores_old_grant() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:114> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.436 seconds
+ok
+test_index_rewrite_quarantined (test_publication.PublicationTests.test_index_rewrite_quarantined) ... Executing <Task finished name='Task-31' coro=<PublicationTests.test_index_rewrite_quarantined() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:123> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.176 seconds
+ok
+test_pending_state_visible_before_file_change (test_publication.PublicationTests.test_pending_state_visible_before_file_change) ... Executing <Task finished name='Task-36' coro=<PublicationTests.test_pending_state_visible_before_file_change() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:169> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.205 seconds
+ok
+test_principal_from_os_not_environment_username (test_publication.PublicationTests.test_principal_from_os_not_environment_username) ... ok
+test_publish_sources_lineage_and_grant (test_publication.PublicationTests.test_publish_sources_lineage_and_grant) ... Executing <Task finished name='Task-45' coro=<PublicationTests.test_publish_sources_lineage_and_grant() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:68> exception=FileNotFoundError(2, 'No such file or directory') created at D:\Program\Lib\asyncio\runners.py:101> took 0.260 seconds
+ERROR
+test_resolved_source_revocation_invalidates_dependent_immediately (test_publication.PublicationTests.test_resolved_source_revocation_invalidates_dependent_immediately) ... Executing <Task finished name='Task-50' coro=<PublicationTests.test_resolved_source_revocation_invalidates_dependent_immediately() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:229> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.468 seconds
+ok
+test_reviewer_bm_ignores_agent_writable_current_directory (test_publication.PublicationTests.test_reviewer_bm_ignores_agent_writable_current_directory) ... ok
+test_revocation_during_observation_still_blocks_output (test_publication.PublicationTests.test_revocation_during_observation_still_blocks_output) ... Executing <Task finished name='Task-59' coro=<PublicationTests.test_revocation_during_observation_still_blocks_output() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:220> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.290 seconds
+ok
+test_revoke_during_index_cannot_be_overridden (test_publication.PublicationTests.test_revoke_during_index_cannot_be_overridden) ... Executing <Task finished name='Task-64' coro=<PublicationTests.test_revoke_during_index_cannot_be_overridden() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:131> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.270 seconds
+ok
+test_revoke_in_flight_read_and_future_read (test_publication.PublicationTests.test_revoke_in_flight_read_and_future_read) ... Executing <Task pending name='Task-69' coro=<PublicationTests.test_revoke_in_flight_read_and_future_read() running at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:150> wait_for=<Future pending cb=[Task.task_wakeup()] created at D:\Program\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at D:\Program\Lib\asyncio\base_events.py:181] created at D:\Program\Lib\asyncio\runners.py:101> took 0.184 seconds
+ok
+test_separate_process_cannot_enter_held_writer_lock (test_publication.PublicationTests.test_separate_process_cannot_enter_held_writer_lock) ... ok
+test_state_domain_unknown_version_duplicate_keys_and_stale_lock (test_publication.PublicationTests.test_state_domain_unknown_version_duplicate_keys_and_stale_lock) ... ok
+test_two_prepared_updates_only_one_can_publish (test_publication.PublicationTests.test_two_prepared_updates_only_one_can_publish) ... Executing <Task pending name='Task-83' coro=<PublicationTests.test_two_prepared_updates_only_one_can_publish() running at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:110> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at D:\Program\Lib\asyncio\tasks.py:767> cb=[_run_until_complete_cb() at D:\Program\Lib\asyncio\base_events.py:181] created at D:\Program\Lib\asyncio\runners.py:101> took 0.338 seconds
+Executing <Task finished name='Task-84' coro=<PublicationTests.publish() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:40> result={'access_epoch': 4, 'checksum': '5fd0e38fd16f...b9a35f62c6b63', 'id': 'KB-ec5413d31...c219a25823de4', 'revision': 2, ...} created at D:\Program\Lib\asyncio\tasks.py:750> took 0.189 seconds
+ok
+test_unapproved_and_wrong_os_reviewer_refused (test_publication.PublicationTests.test_unapproved_and_wrong_os_reviewer_refused) ... ok
+test_unresolved_source_later_registered_requires_new_review (test_publication.PublicationTests.test_unresolved_source_later_registered_requires_new_review) ... Executing <Task finished name='Task-95' coro=<PublicationTests.test_unresolved_source_later_registered_requires_new_review() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:238> exception=AssertionError("ReadGrant(domain_id='demo', id='KB-5d7d77fe1dda4401ae97077700d9e5db', relative='wiki/published.md', revision=1, sha256='7fd51520712b600b151a943a575ce7ac9609b27b92d468ebc55974bafa8386e5', access_epoch=2, reviewer_id='os-8b14e15f6df6c46c92ff61cacb818f2567c217acb73a1bcc350022ef3e6b42eb') is not None") created at D:\Program\Lib\asyncio\runners.py:101> took 0.559 seconds
+FAIL
+test_update_cas_and_old_file_preserved (test_publication.PublicationTests.test_update_cas_and_old_file_preserved) ... Executing <Task finished name='Task-100' coro=<PublicationTests.test_update_cas_and_old_file_preserved() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_publication.py:95> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.467 seconds
+ok
+
+======================================================================
+ERROR: test_publish_sources_lineage_and_grant (test_publication.PublicationTests.test_publish_sources_lineage_and_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 82, in test_publish_sources_lineage_and_grant
+    self.assertEqual(hashlib.sha256(frozen_draft.read_bytes()).hexdigest(), state["draft_sha256"])
+                                    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Program\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "D:\Program\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\CodeX\\knowledge-capability-engine\\runtime\\tmpfk21tp4k\\.knowledge\\candidates\\2f693770870641aebd14694aace948fd\\draft.md'
+
+======================================================================
+FAIL: test_declared_dependency_revision_must_match_resolved_version (test_publication.PublicationTests.test_declared_dependency_revision_must_match_resolved_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 256, in test_declared_dependency_revision_must_match_resolved_version
+    await self.rejects("CONFLICT", self.publish(candidate))
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 45, in rejects
+    with self.assertRaises(KCEError) as error:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+======================================================================
+FAIL: test_unresolved_source_later_registered_requires_new_review (test_publication.PublicationTests.test_unresolved_source_later_registered_requires_new_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication.py", line 247, in test_unresolved_source_later_registered_requires_new_review
+    self.assertIsNone(self.authority.lookup(dependent["id"]))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReadGrant(domain_id='demo', id='KB-5d7d77fe1dda4401ae97077700d9e5db', relative='wiki/published.md', revision=1, sha256='7fd51520712b600b151a943a575ce7ac9609b27b92d468ebc55974bafa8386e5', access_epoch=2, reviewer_id='os-8b14e15f6df6c46c92ff61cacb818f2567c217acb73a1bcc350022ef3e6b42eb') is not None
+
+----------------------------------------------------------------------
+Ran 21 tests in 7.330s
+
+FAILED (failures=2, errors=1)

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+    "lifecycle",
+    "trust"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-boundary-20261129T123022\\consumer",
+  "exit_code": 0,
+  "elapsed_seconds": 0.784,
+  "stdout": "[!] Project lifecycle scripts can execute arbitrary commands during apm install, update, uninstall, and compile.\n[+] Trusted apm.yml lifecycle: (f4e446dec1ed...). Its scripts will now run.\n",
+  "stderr": ""
+}

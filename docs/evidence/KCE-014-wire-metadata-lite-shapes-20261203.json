@@ -1,0 +1,393 @@
+{
+  "verified_at": "2026-12-03T06:01:03.140888+00:00",
+  "records": [
+    {
+      "case": "code-mode-and-search-enabled",
+      "command": [
+        "codex",
+        "--no-daemon",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--json",
+        "--cd",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\wire-metadata-lite-shapes-20261203",
+        "--disable",
+        "apps",
+        "--disable",
+        "shell_tool",
+        "--disable",
+        "multi_agent",
+        "--disable",
+        "multi_agent_v2",
+        "--disable",
+        "view_image",
+        "--disable",
+        "image_generation",
+        "--disable",
+        "goals",
+        "-c",
+        "model_provider=\"kce014-local\"",
+        "-c",
+        "model=\"gpt-6.1-sol\"",
+        "-c",
+        "model_providers.kce014-local={ \"name\" = \"KCE014 local deterministic stub\", \"base_url\" = \"http://127.0.0.1:55619/v1\", \"wire_api\" = \"responses\", \"requires_openai_auth\" = false, \"supports_websockets\" = false, \"request_max_retries\" = 0, \"stream_max_retries\" = 0 }",
+        "-c",
+        "mcp_servers.kce014={ \"command\" = \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\runtime\\\\g0\\\\venv\\\\Scripts\\\\python.exe\", \"args\" = [\"-I\", \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\kce014_many_tools.py\"], \"required\" = true, \"startup_timeout_sec\" = 30 }",
+        "-c",
+        "web_search=\"disabled\"",
+        "-c",
+        "analytics.enabled=false",
+        "-c",
+        "otel.exporter=\"none\"",
+        "--enable",
+        "code_mode",
+        "--enable",
+        "code_mode_tool_search",
+        "Find and call the local kce014 synthetic_042 tool, then report its synthetic marker. No shell or network tools."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.340908799999852,
+      "requests": [
+        {
+          "path": "/v1/responses",
+          "model": "gpt-6.1-sol",
+          "tools": {
+            "kind": "NoneType",
+            "string_count": 0,
+            "utf8_bytes": 0,
+            "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "synthetic_names": [],
+            "keywords": {
+              "mcp": 0,
+              "tool_search": 0,
+              "code_mode": 0,
+              "namespace": 0,
+              "deferred": 0
+            }
+          },
+          "request_keys": [
+            "client_metadata",
+            "include",
+            "input",
+            "model",
+            "parallel_tool_calls",
+            "prompt_cache_key",
+            "reasoning",
+            "store",
+            "stream",
+            "text",
+            "tool_choice"
+          ],
+          "metadata": {
+            "input": {
+              "kind": "list",
+              "string_count": 172,
+              "utf8_bytes": 81145,
+              "sha256": "35699b1668baf743faac1f3d39c3f236c62bd6ce24cacd033cddfdd28e45e749",
+              "synthetic_names": [
+                "synthetic_042"
+              ],
+              "keywords": {
+                "mcp": 40,
+                "tool_search": 3,
+                "code_mode": 0,
+                "namespace": 6,
+                "deferred": 4
+              },
+              "item_count": 7
+            },
+            "instructions": {
+              "kind": "NoneType",
+              "string_count": 0,
+              "utf8_bytes": 0,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "synthetic_names": [],
+              "keywords": {
+                "mcp": 0,
+                "tool_search": 0,
+                "code_mode": 0,
+                "namespace": 0,
+                "deferred": 0
+              }
+            },
+            "client_metadata": {
+              "kind": "dict",
+              "string_count": 7,
+              "utf8_bytes": 987,
+              "sha256": "9a5f03230bc249b458806ec3669fd55df3defbd3763aefbadc83757bb17ec759",
+              "synthetic_names": [],
+              "keywords": {
+                "mcp": 0,
+                "tool_search": 0,
+                "code_mode": 0,
+                "namespace": 0,
+                "deferred": 0
+              }
+            },
+            "tool_choice": {
+              "kind": "str",
+              "string_count": 1,
+              "utf8_bytes": 4,
+              "sha256": "634635a2166efa2ae765abd31d4ae807082287e329a8a7fff42b1fb30f65087e",
+              "synthetic_names": [],
+              "keywords": {
+                "mcp": 0,
+                "tool_search": 0,
+                "code_mode": 0,
+                "namespace": 0,
+                "deferred": 0
+              },
+              "public_enum": "auto"
+            },
+            "roles": {
+              "developer": 5,
+              "user": 2
+            },
+            "per_item": [
+              {
+                "role": "developer",
+                "item_type": "additional_tools",
+                "tools": {
+                  "kind": "list",
+                  "string_count": 131,
+                  "utf8_bytes": 14713,
+                  "sha256": "a1c8c4e5bfcf629082e05e8d46b94eb4354f51be33471ad7f040f78acc9f8d78",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 20,
+                    "tool_search": 3,
+                    "code_mode": 0,
+                    "namespace": 3,
+                    "deferred": 3
+                  },
+                  "item_count": 3
+                },
+                "content": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                }
+              },
+              {
+                "role": "developer",
+                "item_type": "message",
+                "tools": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                },
+                "content": {
+                  "kind": "list",
+                  "string_count": 2,
+                  "utf8_bytes": 21545,
+                  "sha256": "7bf53e84dd2f859d46447e9625a102f7e4edf6fb7909d1b5cf1272fe101fc700",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 3,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  },
+                  "item_count": 1
+                }
+              },
+              {
+                "role": "developer",
+                "item_type": "message",
+                "tools": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                },
+                "content": {
+                  "kind": "list",
+                  "string_count": 8,
+                  "utf8_bytes": 33066,
+                  "sha256": "bb68b4b24ea3795477b507eede110c8ceaad6bcd20b54ab24964472c4c64b935",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 17,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 1,
+                    "deferred": 1
+                  },
+                  "item_count": 4
+                }
+              },
+              {
+                "role": "developer",
+                "item_type": "message",
+                "tools": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                },
+                "content": {
+                  "kind": "list",
+                  "string_count": 2,
+                  "utf8_bytes": 2411,
+                  "sha256": "41071c0d6762f953f2e2c8b6c38adea9faa82454a39670f7cbc9b6071c5703dc",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 2,
+                    "deferred": 0
+                  },
+                  "item_count": 1
+                }
+              },
+              {
+                "role": "developer",
+                "item_type": "message",
+                "tools": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                },
+                "content": {
+                  "kind": "list",
+                  "string_count": 2,
+                  "utf8_bytes": 282,
+                  "sha256": "8b68d0afeb389be99bbd062fd7b13666a088edf4a8efca106ca37ff9b182a4f0",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  },
+                  "item_count": 1
+                }
+              },
+              {
+                "role": "user",
+                "item_type": "message",
+                "tools": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                },
+                "content": {
+                  "kind": "list",
+                  "string_count": 4,
+                  "utf8_bytes": 8589,
+                  "sha256": "652c183796ae2a6950fb1c429a5efafb4a10183b9b14e484b16416d110d631bc",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  },
+                  "item_count": 2
+                }
+              },
+              {
+                "role": "user",
+                "item_type": "message",
+                "tools": {
+                  "kind": "NoneType",
+                  "string_count": 0,
+                  "utf8_bytes": 0,
+                  "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "synthetic_names": [],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  }
+                },
+                "content": {
+                  "kind": "list",
+                  "string_count": 2,
+                  "utf8_bytes": 122,
+                  "sha256": "ebbbfed1d0a1660feb12194f99d53ea87add532e3408f753d1aec7af5b9ad713",
+                  "synthetic_names": [
+                    "synthetic_042"
+                  ],
+                  "keywords": {
+                    "mcp": 0,
+                    "tool_search": 0,
+                    "code_mode": 0,
+                    "namespace": 0,
+                    "deferred": 0
+                  },
+                  "item_count": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a23a7d-e820-7e11-93d5-35fb7eeb1195\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Under-development features enabled: code_mode, code_mode_tool_search. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\\\\Users\\\\Administrator\\\\.codex\\\\config.toml.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"agent_message\",\"text\":\"SYNTHETIC_TRANSPORT_ONLY\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":0,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":0,\"reasoning_output_tokens\":0}}\n",
+      "stderr": "Reading additional input from stdin...\n"
+    }
+  ],
+  "scope": "本地确定性stub，仅请求形状/长度/摘要/合成名称；无prompt/header/凭据。没有真实模型或实际发现执行/Token证据，usage0不计A12"
+}

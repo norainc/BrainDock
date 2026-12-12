@@ -1,0 +1,38 @@
+test_connection_reuses_one_fixed_isolated_process_and_closes (test_basic_memory.PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes) ... Executing <Task finished name='Task-2' coro=<PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py:271> exception=AttributeError("'BasicMemoryCLI' object has no attribute 'connect'") created at D:\Program\Lib\asyncio\runners.py:101> took 1.235 seconds
+ERROR
+test_connection_start_failure_is_sanitized_and_never_retried (test_basic_memory.PersistentConnectionTests.test_connection_start_failure_is_sanitized_and_never_retried) ... ERROR
+
+======================================================================
+ERROR: test_connection_reuses_one_fixed_isolated_process_and_closes (test_basic_memory.PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 294, in test_connection_reuses_one_fixed_isolated_process_and_closes
+    async with backend.connect() as connected:
+               ^^^^^^^^^^^^^^^
+AttributeError: 'BasicMemoryCLI' object has no attribute 'connect'
+
+======================================================================
+ERROR: test_connection_start_failure_is_sanitized_and_never_retried (test_basic_memory.PersistentConnectionTests.test_connection_start_failure_is_sanitized_and_never_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 314, in test_connection_start_failure_is_sanitized_and_never_retried
+    async with backend.connect():
+               ^^^^^^^^^^^^^^^
+AttributeError: 'BasicMemoryCLI' object has no attribute 'connect'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.251s
+
+FAILED (errors=2)

@@ -1,0 +1,9 @@
+test_policy_and_path_checks_still_run_after_warm_structure (test_schema_validation_cache.AuthorityFreshnessTests.test_policy_and_path_checks_still_run_after_warm_structure) ... Executing <Task finished name='Task-1' coro=<AuthorityFreshnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_schema_validation_cache.py:68> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.257 seconds
+ok
+test_warm_structure_does_not_cache_file_or_revocation (test_schema_validation_cache.AuthorityFreshnessTests.test_warm_structure_does_not_cache_file_or_revocation) ... Executing <Task finished name='Task-6' coro=<AuthorityFreshnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_schema_validation_cache.py:68> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.239 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.608s
+
+OK

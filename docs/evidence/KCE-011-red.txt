@@ -1,0 +1,25 @@
+KCE-011 Composer red test
+Command:
+$env:PYTHONPATH='packages;tests'; $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONUTF8='1'; runtime/g0/venv/Scripts/python.exe -m unittest discover -s tests -p test_composer.py -v
+
+Output (2026-12-01):
+test_composer (unittest.loader._FailedTest.test_composer) ... ERROR
+
+======================================================================
+ERROR: test_composer (unittest.loader._FailedTest.test_composer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_composer
+Traceback (most recent call last):
+  File "D:\Program\Lib\unittest\loader.py", line 396, in _get_test_from_name
+    module = self._get_module_from_name(name)
+  File "D:\Program\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_composer.py", line 12, in <module>
+    from kce_core.composer import CapabilityComposer
+ModuleNotFoundError: No module named 'kce_core.composer'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

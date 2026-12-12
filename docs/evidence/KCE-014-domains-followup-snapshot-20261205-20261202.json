@@ -1,0 +1,272 @@
+{
+  "source_sha256": "8629e366010109337039504531633acdd1f74f8c097c8351ff7f64751639a450",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\domains-os-20261205143013",
+  "checks": {
+    "a-state-after-a-revocation": true,
+    "a-actual-capture-materialized": true,
+    "a-captured-draft-not-authorized": true,
+    "a-captured-draft-not-indexed-formally": true,
+    "b-state-after-a-revocation": true,
+    "b-actual-capture-materialized": true,
+    "b-captured-draft-not-authorized": true,
+    "b-captured-draft-not-indexed-formally": true
+  },
+  "records": [
+    {
+      "domain": "a",
+      "tool": "kb_read",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-dc1c4516fcbe4c7a968c836418f75b39\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-dc1c4516fcbe4c7a968c836418f75b39",
+          "ok": false,
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "请求未完成；不自动重试写入"
+          },
+          "untrusted_data": true
+        },
+        "is_error": true,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "a",
+      "tool": "kb_capture",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-7377842330cb4c9a823b84df3aa13944\", \"ok\": true, \"data\": {\"id\": \"KB-KCE014-CAPTURE-A\", \"revision\": 1, \"state\": \"persisted\", \"status\": \"draft\", \"normalized\": false, \"checksum\": \"cb53ee559908878e2a126a5e692130e4250db9ae30e55951a6d955c7f3ba70b6\"}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-7377842330cb4c9a823b84df3aa13944",
+          "ok": true,
+          "data": {
+            "id": "KB-KCE014-CAPTURE-A",
+            "revision": 1,
+            "state": "persisted",
+            "status": "draft",
+            "normalized": false,
+            "checksum": "cb53ee559908878e2a126a5e692130e4250db9ae30e55951a6d955c7f3ba70b6"
+          },
+          "untrusted_data": true,
+          "work_ref": null,
+          "work_state": "not_managed_by_kce"
+        },
+        "is_error": false,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "a",
+      "tool": "kb_read",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-bd2617c54dd54df184170ad535e7bdb7\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-bd2617c54dd54df184170ad535e7bdb7",
+          "ok": false,
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "请求未完成；不自动重试写入"
+          },
+          "untrusted_data": true
+        },
+        "is_error": true,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "a",
+      "tool": "kb_search",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-c084e4fb9ace4b069e0d7bd278ae25de\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-31ee4bc38de849bfadcd06c5cbf455ed\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-c084e4fb9ace4b069e0d7bd278ae25de",
+          "ok": true,
+          "data": {
+            "hits": [],
+            "partial": false,
+            "reason": "no_match",
+            "request_id": "req-31ee4bc38de849bfadcd06c5cbf455ed",
+            "degraded": [],
+            "budget_method": "utf8_bytes_upper_bound",
+            "budget_scope": "content",
+            "tokens_estimate": 0
+          },
+          "untrusted_data": true,
+          "work_ref": null,
+          "work_state": "not_managed_by_kce"
+        },
+        "is_error": false,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "b",
+      "tool": "kb_read",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-d0fe7cfcf9ac4378a31d93411f6002d9\", \"ok\": true, \"data\": {\"id\": \"KB-c85950a7c2424d3583e30ae067f283d8\", \"revision\": 1, \"checksum\": \"1bd22861a86e6bf474f30a8a1fb180830674f607761b9dcad3d0a434d20fa9de\", \"access_epoch\": 2, \"sources\": [\"SRC-SYNTHETIC\"], \"requested_section\": \"quick\", \"section\": \"quick\", \"fallback_reason\": null, \"content\": \"KCE014_DOMAIN_B_ONLY\", \"section_checksum\": \"03cb657e62d18aafd7461c83ff95d11138a453cda3b4397ba9ea75f6bb86346e\", \"status\": \"reviewed\", \"confidence\": \"supported\", \"tokens_estimate\": 20, \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"truncated\": false}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-d0fe7cfcf9ac4378a31d93411f6002d9",
+          "ok": true,
+          "data": {
+            "id": "KB-c85950a7c2424d3583e30ae067f283d8",
+            "revision": 1,
+            "checksum": "1bd22861a86e6bf474f30a8a1fb180830674f607761b9dcad3d0a434d20fa9de",
+            "access_epoch": 2,
+            "sources": [
+              "SRC-SYNTHETIC"
+            ],
+            "requested_section": "quick",
+            "section": "quick",
+            "fallback_reason": null,
+            "content": "KCE014_DOMAIN_B_ONLY",
+            "section_checksum": "03cb657e62d18aafd7461c83ff95d11138a453cda3b4397ba9ea75f6bb86346e",
+            "status": "reviewed",
+            "confidence": "supported",
+            "tokens_estimate": 20,
+            "budget_method": "utf8_bytes_upper_bound",
+            "budget_scope": "content",
+            "truncated": false
+          },
+          "untrusted_data": true,
+          "work_ref": null,
+          "work_state": "not_managed_by_kce"
+        },
+        "is_error": false,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "b",
+      "tool": "kb_capture",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-3db964ff899c4924b45a81351c6fcad0\", \"ok\": true, \"data\": {\"id\": \"KB-KCE014-CAPTURE-B\", \"revision\": 1, \"state\": \"persisted\", \"status\": \"draft\", \"normalized\": false, \"checksum\": \"09bd106d2468939eea0ee04f811c6b2c8b1441aeffc9daba87183d42d8c0b5b2\"}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-3db964ff899c4924b45a81351c6fcad0",
+          "ok": true,
+          "data": {
+            "id": "KB-KCE014-CAPTURE-B",
+            "revision": 1,
+            "state": "persisted",
+            "status": "draft",
+            "normalized": false,
+            "checksum": "09bd106d2468939eea0ee04f811c6b2c8b1441aeffc9daba87183d42d8c0b5b2"
+          },
+          "untrusted_data": true,
+          "work_ref": null,
+          "work_state": "not_managed_by_kce"
+        },
+        "is_error": false,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "b",
+      "tool": "kb_read",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-28319dfb1e724f118de3aea26ab19ec9\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-28319dfb1e724f118de3aea26ab19ec9",
+          "ok": false,
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "请求未完成；不自动重试写入"
+          },
+          "untrusted_data": true
+        },
+        "is_error": true,
+        "result_type": "complete"
+      }
+    },
+    {
+      "domain": "b",
+      "tool": "kb_search",
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"request_id\": \"req-c882c6c6bbdc41fbbe08cf1cf5424455\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-9d0c08b9970e444e9f609d903a47d540\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structured_content": {
+          "request_id": "req-c882c6c6bbdc41fbbe08cf1cf5424455",
+          "ok": true,
+          "data": {
+            "hits": [],
+            "partial": false,
+            "reason": "no_match",
+            "request_id": "req-9d0c08b9970e444e9f609d903a47d540",
+            "degraded": [],
+            "budget_method": "utf8_bytes_upper_bound",
+            "budget_scope": "content",
+            "tokens_estimate": 0
+          },
+          "untrusted_data": true,
+          "work_ref": null,
+          "work_state": "not_managed_by_kce"
+        },
+        "is_error": false,
+        "result_type": "complete"
+      }
+    }
+  ],
+  "failed": 0,
+  "scope": "同机双Linux沙箱：补全六工具中的capture实测、draft拒读、A撤权后B实际继续读；不扩大到真实模型/Windows或第二硬件"
+}

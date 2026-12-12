@@ -1,0 +1,33 @@
+{
+  "command": [
+    "awr",
+    "session",
+    "checkpoint",
+    "--project",
+    "D:/CodeX/knowledge-capability-engine",
+    "--session",
+    "01M8KM7679NJVB2PCN80YWCETW",
+    "--agent",
+    "codex-kce-g0-sync-docs",
+    "--work",
+    "KCE-001",
+    "--context-hash",
+    "8d91b82debf9493bb6018dae4e38a2c69c5e368428f8388c241422979084501b",
+    "--digest",
+    "G0 续验：真实 Vault 10/10；内核双域沙箱 68 项及 APM lifecycle/指令所有权 10 项通过；真实 Codex 请求 12→3 schema。直接 BM 启动失败保留，诊断转发可握手，真实模型请求超时。新增正式续验报告与 ADR-020–023；27 项交付一致性检查通过，G0 未放行。",
+    "--next-action",
+    "定位 Codex 直接启动 BM 与诊断转发差异；隔离验证固定版 DSH；冻结 Composer 基准并确认真实 usage 路径。按 ADR-019 后置 Claude 模型验收，禁止提前实现 KCE-004。",
+    "--open-loop",
+    "BM 直接 bm.exe 与 Python module 均 initialize 断连；诊断转发可行但根因未定，不作为正式 Adapter。",
+    "--open-loop",
+    "真实模型请求超时，无成功调用或 usage；DSH、Private Git 服务端策略及剩余安全故障未验收。",
+    "--expected-project-revision",
+    "35",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.164,
+  "stdout": "{\n  \"actor\": {\n    \"agent_id\": \"codex-kce-g0-sync-docs\",\n    \"identity_verified\": false,\n    \"origin\": \"caller_supplied_agent\"\n  },\n  \"checkpoint\": {\n    \"changed_entities\": [],\n    \"context_hash\": \"8d91b82debf9493bb6018dae4e38a2c69c5e368428f8388c241422979084501b\",\n    \"created_at\": 1795956237232,\n    \"digest\": \"G0 续验：真实 Vault 10/10；内核双域沙箱 68 项及 APM lifecycle/指令所有权 10 项通过；真实 Codex 请求 12→3 schema。直接 BM 启动失败保留，诊断转发可握手，真实模型请求超时。新增正式续验报告与 ADR-020–023；27 项交付一致性检查通过，G0 未放行。\",\n    \"id\": \"01M8KNARXG1PBVQB7J7K0QG8QS\",\n    \"next_action\": \"定位 Codex 直接启动 BM 与诊断转发差异；隔离验证固定版 DSH；冻结 Composer 基准并确认真实 usage 路径。按 ADR-019 后置 Claude 模型验收，禁止提前实现 KCE-004。\",\n    \"open_loops\": [\n      \"BM 直接 bm.exe 与 Python module 均 initialize 断连；诊断转发可行但根因未定，不作为正式 Adapter。\",\n      \"真实模型请求超时，无成功调用或 usage；DSH、Private Git 服务端策略及剩余安全故障未验收。\"\n    ],\n    \"project_revision\": 35,\n    \"revision\": 1,\n    \"session_id\": \"01M8KM7679NJVB2PCN80YWCETW\"\n  },\n  \"checkpoint_save\": {\n    \"actor\": {\n      \"agent_id\": \"codex-kce-g0-sync-docs\",\n      \"identity_verified\": false,\n      \"origin\": \"caller_supplied_agent\"\n    },\n    \"after_revision\": 34,\n    \"attempt_id\": \"01M8KNARXD7D1SV3EGPPBG034T\",\n    \"context_hash_verified\": false,\n    \"delta_bytes\": 1500,\n    \"delta_recorded\": true,\n    \"event_id\": \"01M8KNARXHKZ661E6W2DX7KEVR\",\n    \"observed_changed_entity_count\": 0,\n    \"reported_changed_entity_count\": 0,\n    \"session_event_count\": 2,\n    \"source_observation_count\": 0,\n    \"source_work_updated\": false,\n    \"through_revision\": 35,\n    \"warning\": \"Progress record only: context hash and caller identity are not independently verified. Saving a checkpoint does not update source-backed work or prove tests passed or work completed.\"\n  },\n  \"context_hash_basis\": \"caller_supplied_last_used_context\",\n  \"context_hash_verified\": false,\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": \"01M8KNARXG1PBVQB7J7K0QG8QS\",\n    \"created_at\": 1795956237233,\n    \"id\": \"01M8KNARXHKZ661E6W2DX7KEVR\",\n    \"importance\": \"normal\",\n    \"project_revision\": 37,\n    \"session_id\": \"01M8KM7679NJVB2PCN80YWCETW\",\n    \"source_id\": null,\n    \"summary\": \"Saved session checkpoint and observed delta\",\n    \"type\": \"checkpoint.created\",\n    \"work_item_id\": \"01M8K62RRPV05E3RR3MT9ZWMAQ\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 37,\n  \"save_status\": \"completed\",\n  \"source_refresh_performed\": true,\n  \"warning\": \"Progress record only: context hash and caller identity are not independently verified. Saving a checkpoint does not update source-backed work or prove tests passed or work completed.\"\n}\n",
+  "stderr": ""
+}

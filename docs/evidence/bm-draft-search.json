@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "tool",
+    "search",
+    "G0_UNIQUE_REFRESH_29",
+    "--mode",
+    "text",
+    "--project",
+    "g0",
+    "--json",
+    "--local"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 6.963,
+  "stdout": "{\n  \"results\": [\n    {\n      \"title\": \"SQL \\u5ba1\\u67e5\\u7684\\u57fa\\u672c\\u539f\\u5219\\uff08\\u5408\\u6210\\u793a\\u4f8b\\uff09\",\n      \"type\": \"entity\",\n      \"score\": -1.002226541791836e-06,\n      \"entity\": \"g0\",\n      \"external_id\": \"cf6f966b-c0ac-484b-adfc-1c49cb1ee595\",\n      \"permalink\": \"g0\",\n      \"content\": \"# SQL \\u5ba1\\u67e5\\u7684\\u57fa\\u672c\\u539f\\u5219\\r\\n\\r\\n## Quick Knowledge\\r\\n\\u5148\\u660e\\u786e\\u67e5\\u8be2\\u76ee\\u6807\\u4e0e\\u6570\\u636e\\u5e93\\u5f15\\u64ce\\uff1b\\u68c0\\u67e5\\u8bed\\u4e49\\u6b63\\u786e\\u6027\\uff0c\\u518d\\u8003\\u8651\\u6027\\u80fd\\u3002\\u4e0d\\u80fd\\u628a\\u9759\\u6001\\u5206\\u6790\\u5f53\\u6210\\u6267\\u884c\\u8ba1\\u5212\\u9a8c\\u8bc1\\u3002\\r\\n\\r\\n## Detailed Wiki\\r\\n\\u5408\\u6210\\u793a\\u4f8b\\uff1a\\u68c0\\u67e5\\u8fc7\\u6ee4\\u6761\\u4ef6\\u3001\\u5173\\u8054\\u952e\\u548c\\u805a\\u5408\\u53e3\\u5f84\\uff1b\\u5982\\u679c\\u6ca1\\u6709\\u6570\\u636e\\u53ca\\u6267\\u884c\\u8ba1\\u5212\\uff0c\\u53ea\\u63d0\\u51fa\\u5019\\u9009\\u5efa\\u8bae\\uff0c\\u4e0d\\u58f0\\u79f0\\u6027\\u80fd\\u5df2\\u63d0\\u5347\\u3002\\r\\n\\r\\n## Evidence\\r\\nSRC-DEMO-001\\uff08\\u5408\\u6210\\u5939\\u5177\\uff0c\\u975e\\u5916\\u90e8\\u4e8b\\u5b9e\\u8bc1\\u636e\\uff09\\u3002\\r\\n\\r\\n## Related\\r\\n\\u65e0\\u3002\\r\\nG0_UNIQUE_REFRESH_29\",\n      \"content_length\": 237,\n      \"content_truncated\": false,\n      \"file_path\": \"g0.md\",\n      \"updated_at\": \"2026-11-29T16:24:28.435352+08:00\",\n      \"metadata\": {\n        \"note_type\": \"concept\"\n      },\n      \"entity_id\": 1,\n      \"project_id\": 2,\n      \"project_external_id\": \"f1eeb7ec-ba23-412d-a68b-49f7b9e51792\"\n    }\n  ],\n  \"current_page\": 1,\n  \"page_size\": 10,\n  \"total\": 1,\n  \"total_is_exact\": true,\n  \"has_more\": false\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "project",
+    "--help"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 5.822,
+  "stdout": "                                                                               \n Usage: bm project [OPTIONS] COMMAND [ARGS]...                                 \n                                                                               \n Manage multiple Basic Memory projects                                         \n                                                                               \n┌─ Options ───────────────────────────────────────────────────────────────────┐\n│ --help        <bool>  Show this message and exit.                           │\n└─────────────────────────────────────────────────────────────────────────────┘\n┌─ Commands ──────────────────────────────────────────────────────────────────┐\n│ list       List Basic Memory projects from local and (when available)       │\n│            cloud.                                                           │\n│ add        Add a new project, indexing its existing files.                  │\n│ index      Index a project's files so its notes become searchable.          │\n│ remove     Remove a project.                                                │\n│ default    Set the default project used as fallback when no project is      │\n│            specified.                                                       │\n│ move       Move a local project to a new filesystem location.               │\n│ set-cloud  Set a project to cloud mode (route through cloud API).           │\n│ set-local  Revert a project to local mode (use in-process ASGI transport).  │\n│ ls         List files in a project.                                         │\n│ info       Display detailed information and statistics about the current    │\n│            project.                                                         │\n└─────────────────────────────────────────────────────────────────────────────┘\n\n",
+  "stderr": ""
+}

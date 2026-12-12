@@ -1,0 +1,152 @@
+{
+  "verified_at": "2026-11-30T14:49:08.702391+00:00",
+  "scope": "G0 deliverable/evidence consistency only, NOT G0/product acceptance",
+  "checks": [
+    {
+      "check": "22-design-documents",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "verification-scripts-parse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local-markdown-links",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "G0-local-bm.json",
+      "pass": true,
+      "detail": 7
+    },
+    {
+      "check": "G0-apm-adversarial.json",
+      "pass": true,
+      "detail": 5
+    },
+    {
+      "check": "schema-git-only-from-initial-report",
+      "pass": true,
+      "detail": 11
+    },
+    {
+      "check": "apm-dry-frozen-owner",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "real-stdio-bm-and-dummy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "proxy-negative-results",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "bm-existing-outside-files-denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "raw-bm-draft-visibility-recorded",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "mcp-bytes-not-token-claim",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "obsidian-bm-git-replay",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "obsidian-initial-failure-retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "actual-obsidian-ui-observation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sandbox-kernel-scoped-evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "apm-instruction-lifecycle-ownership",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "real-cli-request-schema-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "bm-sdk-legacy-and-auto",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "direct-bm-failure-retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "diagnostic-bm-request-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "model-timeout-not-passed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "new-harness-smoke-records",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "downloaded-release-artifact-hashes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "initial-blocked-report-retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "current-gate-is-development-only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "g0-snapshot-does-not-claim-product-acceptance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "awr-registration-connected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "awr-real-checkpoint",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "failed": 0
+}

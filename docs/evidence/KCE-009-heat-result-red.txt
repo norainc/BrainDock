@@ -1,0 +1,14 @@
+........F.
+======================================================================
+FAIL: test_unsuccessful_reads_and_applications_never_count_as_usage (test_heat.HeatTests.test_unsuccessful_reads_and_applications_never_count_as_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_heat.py", line 72, in test_unsuccessful_reads_and_applications_never_count_as_usage
+    self.assertFalse(result.known, (kind, code))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : ('knowledge.read', 'failed')
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=1)

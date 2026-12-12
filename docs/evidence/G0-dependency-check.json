@@ -1,0 +1,16 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "check",
+    "--python",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\python.exe",
+    "--cache-dir",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\uv-cache"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.205,
+  "stdout": "",
+  "stderr": "Using Python 3.13.14 environment at: runtime\\g0\\venv\nChecked 191 packages in 61ms\nAll installed packages are compatible\n"
+}

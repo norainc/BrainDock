@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "add",
+    "Source Demo.md"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop\\vault-a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.07,
+  "stdout": "",
+  "stderr": ""
+}

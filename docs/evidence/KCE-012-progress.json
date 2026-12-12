@@ -1,0 +1,24 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "work",
+    "progress",
+    "KCE-012",
+    "--session",
+    "01M8RH49HRSTR06GZJDREZYT9F",
+    "--reason",
+    "继续已授权KCE-012；先负测固定域受控MCP边界，不开放审批或执行。",
+    "--next-action",
+    "实现并亲验合成受控接入；保留A03/A13/A14外部模型未验边界。",
+    "--expected-revision",
+    "331",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.278,
+  "stdout": "{\n  \"apply_attempt\": {\n    \"event_id\": \"01M8RH5RXCRXV3RN9WJ1PFHJMX\",\n    \"plan\": {\n      \"after_fingerprint\": \"sha256:c76dd5fd7c519270d090f62498186cafb3c47e1ddc467418f3b9d4aee3350e59\",\n      \"after_size\": 20820,\n      \"before_fingerprint\": \"sha256:e23f7c3019a1a6480678ce2cab6999482875bd800b0a55371fb04c0124a52de8\",\n      \"before_size\": 20896,\n      \"id\": \"01M8RH5RX2QSZG159RNN9E4XM6\",\n      \"target_after_hash\": \"01863da6ad77af570ce253c0d6c6044b05f470ff001ed5ed7c093cd285a27dc6\"\n    },\n    \"project_revision\": 335,\n    \"proposal_id\": \"01M8RH5RV5VRNX86G7GR214E5N\",\n    \"resolved_event_id\": \"01M8RH5RZ374E4H0VVTG30C7V3\",\n    \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\"\n  },\n  \"code\": \"proposal_recorded\",\n  \"error\": null,\n  \"event\": {\n    \"branch_id\": null,\n    \"created_at\": 1796119651299,\n    \"event_type\": \"work.progressed\",\n    \"id\": \"01M8RH5RZ374E4H0VVTG30C7V3\",\n    \"importance\": \"normal\",\n    \"payload\": {\n      \"action_reason\": \"继续已授权KCE-012；先负测固定域受控MCP边界，不开放审批或执行。\",\n      \"actor\": \"codex-kce-harness\",\n      \"after_fingerprint\": \"sha256:c76dd5fd7c519270d090f62498186cafb3c47e1ddc467418f3b9d4aee3350e59\",\n      \"attempt_event_id\": \"01M8RH5RXCRXV3RN9WJ1PFHJMX\",\n      \"before_fingerprint\": \"sha256:e23f7c3019a1a6480678ce2cab6999482875bd800b0a55371fb04c0124a52de8\",\n      \"creating_session_id\": \"01M8RH49HRSTR06GZJDREZYT9F\",\n      \"proposal_id\": \"01M8RH5RV5VRNX86G7GR214E5N\",\n      \"reason\": \"继续已授权KCE-012；先负测固定域受控MCP边界，不开放审批或执行。\",\n      \"released_claim_ids\": [],\n      \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n      \"source_revision\": 35,\n      \"target_after_hash\": \"01863da6ad77af570ce253c0d6c6044b05f470ff001ed5ed7c093cd285a27dc6\",\n      \"target_revision\": 2,\n      \"work_action\": {\n        \"action\": \"progress\",\n        \"from\": \"planned\",\n        \"to\": \"in_progress\"\n      },\n      \"write_plan_id\": \"01M8RH5RX2QSZG159RNN9E4XM6\"\n    },\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"project_revision\": 338,\n    \"session_id\": null,\n    \"summary\": \"Verified source work action Progress\",\n    \"work_item_id\": \"01M8RBJQ5N1ZFHEYCDK9C19F1K\"\n  },\n  \"ok\": true,\n  \"project_revision\": 338,\n  \"proposal\": {\n    \"base_fingerprint\": \"sha256:e23f7c3019a1a6480678ce2cab6999482875bd800b0a55371fb04c0124a52de8\",\n    \"created_by_session\": \"01M8RH49HRSTR06GZJDREZYT9F\",\n    \"expected_revision\": 331,\n    \"id\": \"01M8RH5RV5VRNX86G7GR214E5N\",\n    \"mutation_type\": \"work.progress\",\n    \"patch\": {\n      \"changes\": {\n        \"next_action\": \"实现并亲验合成受控接入；保留A03/A13/A14外部模型未验边界。\",\n        \"status\": \"in_progress\"\n      },\n      \"intent\": \"继续已授权KCE-012；先负测固定域受控MCP边界，不开放审批或执行。\",\n      \"source_config\": {\n        \"adapter_options\": {},\n        \"adapter_version\": 5,\n        \"context_profile\": \"minimal\",\n        \"mapping_key\": \"ledger|.awr/intake/work-ledger.yaml\"\n      },\n      \"target\": {\n        \"kind\": \"work_item\",\n        \"meta\": {\n          \"external_key\": \"KCE-012\",\n          \"id\": \"01M8RBJQ5N1ZFHEYCDK9C19F1K\",\n          \"revision\": 1,\n          \"source_ref\": {\n            \"end_line\": null,\n            \"locator\": \"file:///D:/CodeX/knowledge-capability-engine/.awr/intake/work-ledger.yaml\",\n            \"pointer\": \"/work_items/11\",\n            \"section_fingerprint\": \"sha256:51e1c8ce96128765112a013a07413359911b33bb1fc01ce3d117a3a5b8f6351b\",\n            \"source_fingerprint\": \"sha256:e23f7c3019a1a6480678ce2cab6999482875bd800b0a55371fb04c0124a52de8\",\n            \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n            \"source_revision\": 34,\n            \"start_line\": null\n          }\n        }\n      },\n      \"version\": 1,\n      \"work_action\": {\n        \"action\": \"progress\",\n        \"from\": \"planned\",\n        \"to\": \"in_progress\"\n      }\n    },\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"revision\": 5,\n    \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n    \"status\": \"applied\",\n    \"work_item_id\": \"01M8RBJQ5N1ZFHEYCDK9C19F1K\"\n  },\n  \"recovery_directory\": \".awr/mutations/01M8RH5RX2QSZG159RNN9E4XM6\",\n  \"source_check\": null,\n  \"source_refresh_performed\": true,\n  \"source_write_performed\": true,\n  \"write_outcome\": \"applied\"\n}\n",
+  "stderr": ""
+}

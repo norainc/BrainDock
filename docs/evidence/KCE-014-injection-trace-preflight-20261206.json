@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-06T10:28:45.537274+00:00",
+  "checks": {
+    "six_tools": true,
+    "no_gateway_call_trace": true
+  },
+  "failed": 0,
+  "tools": [
+    "kb_search",
+    "kb_read",
+    "kb_capture",
+    "cap_discover",
+    "cap_compose",
+    "cap_describe"
+  ],
+  "trace_driver_sha256": "f54709b463e6fc8c09d1187a69e6e34864f50d7d1c9b0ae79b9d9a1e0db995f1",
+  "scope": "Actual SDK stdio initialize/list-only preflight, not Codex model/injection acceptance"
+}

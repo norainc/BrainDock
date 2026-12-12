@@ -1,0 +1,7 @@
+test_real_stdio_child_closes_on_normal_exit_and_cancellation (test_basic_memory.PersistentConnectionTests.test_real_stdio_child_closes_on_normal_exit_and_cancellation) ... Executing <Task pending name='Task-2' coro=<PersistentConnectionTests.test_real_stdio_child_closes_on_normal_exit_and_cancellation() running at D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py:297> wait_for=<Future pending cb=[Task.task_wakeup()] created at D:\Program\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at D:\Program\Lib\asyncio\base_events.py:181] created at D:\Program\Lib\asyncio\runners.py:101> took 1.254 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.552s
+
+OK

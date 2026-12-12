@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 82, in <module>
+    main()
+    ~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 19, in main
+    assert hasattr(job_module, 'verify_native_runtime'), 'all native runtime components need pre-execution hash checks'
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: all native runtime components need pre-execution hash checks

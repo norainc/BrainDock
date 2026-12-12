@@ -1,0 +1,73 @@
+test_read_scope_reuses_only_whole_set_paths_and_resets (test_authority_read_scope.AuthorityReadScopeTests.test_read_scope_reuses_only_whole_set_paths_and_resets) ... Executing <Task finished name='Task-2' coro=<AuthorityReadScopeTests.test_read_scope_reuses_only_whole_set_paths_and_resets() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py:13> exception=AssertionError('unexpectedly None') created at D:\Program\Lib\asyncio\runners.py:101> took 0.191 seconds
+FAIL
+test_control_change_rejects_the_whole_scope (test_authority_read_scope.AuthorityReadScopeTests.test_control_change_rejects_the_whole_scope) ... Executing <Task finished name='Task-7' coro=<AuthorityReadScopeTests.test_control_change_rejects_the_whole_scope() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py:33> exception=AssertionError('unexpectedly None') created at D:\Program\Lib\asyncio\runners.py:101> took 0.186 seconds
+FAIL
+test_child_task_and_copied_thread_context_keep_full_checks (test_authority_read_scope.AuthorityReadScopeTests.test_child_task_and_copied_thread_context_keep_full_checks) ... Executing <Task finished name='Task-12' coro=<AuthorityReadScopeTests.test_child_task_and_copied_thread_context_keep_full_checks() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py:44> exception=AssertionError('unexpectedly None') created at D:\Program\Lib\asyncio\runners.py:101> took 0.188 seconds
+FAIL
+test_policy_byte_change_and_final_scope_change_are_refused (test_authority_read_scope.AuthorityReadScopeTests.test_policy_byte_change_and_final_scope_change_are_refused) ... Executing <Task finished name='Task-17' coro=<AuthorityReadScopeTests.test_policy_byte_change_and_final_scope_change_are_refused() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py:57> exception=AssertionError('unexpectedly None') created at D:\Program\Lib\asyncio\runners.py:101> took 0.184 seconds
+FAIL
+
+======================================================================
+FAIL: test_read_scope_reuses_only_whole_set_paths_and_resets (test_authority_read_scope.AuthorityReadScopeTests.test_read_scope_reuses_only_whole_set_paths_and_resets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py", line 17, in test_read_scope_reuses_only_whole_set_paths_and_resets
+    self.assertIsNotNone(scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_control_change_rejects_the_whole_scope (test_authority_read_scope.AuthorityReadScopeTests.test_control_change_rejects_the_whole_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py", line 36, in test_control_change_rejects_the_whole_scope
+    self.assertIsNotNone(scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_child_task_and_copied_thread_context_keep_full_checks (test_authority_read_scope.AuthorityReadScopeTests.test_child_task_and_copied_thread_context_keep_full_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py", line 47, in test_child_task_and_copied_thread_context_keep_full_checks
+    self.assertIsNotNone(scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_policy_byte_change_and_final_scope_change_are_refused (test_authority_read_scope.AuthorityReadScopeTests.test_policy_byte_change_and_final_scope_change_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py", line 60, in test_policy_byte_change_and_final_scope_change_are_refused
+    self.assertIsNotNone(scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.939s
+
+FAILED (failures=4)

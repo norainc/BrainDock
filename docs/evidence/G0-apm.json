@@ -1,0 +1,24 @@
+{
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405",
+  "dry_exit": 0,
+  "dry_no_target_writes": true,
+  "install_exit": 0,
+  "frozen_exit": 0,
+  "frozen_byte_identical": true,
+  "manual_agents_preserved": true,
+  "compile_exit": 0,
+  "files": {
+    ".gitignore": "298fbe34665fe165107cf5ee7de3c74cc7d883235f31c0e4b93768759e00e1ce",
+    "AGENTS.md": "abff449adea6ee17ed11b681c14fa14b184d924e652ca246fa9e2dc989ea06e5",
+    "apm.lock.yaml": "654f443710eaefc81c4e78da2365a5ebd3436baf618ac26efb483a18a91ce621",
+    "apm.yml": "6b129953d2bdf97b0226e0b81fe5cb8410235e698000210989074be92249d8f3",
+    "CLAUDE.md": "e2776b95d8163993b0e91bada8bc98af5b801be8cf4119ae89b9eb1303bb71a2",
+    ".apm-local\\.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+    ".apm-local\\installation": "6830783e28cdafb972f8a892495edd0a3571893ef864f4bba6fb77087af3844e",
+    "apm_modules\\_local\\source\\apm.yml": "1f4bcbc5cb5d1115c2180e93351a9dae02ef3ce2b395d2207631d7759b3b7ab7",
+    "apm_modules\\_local\\source\\LICENSE": "e7b6dd5b70bf0540d3f630d5807142c279aab10829569686854cca28e8b9ad17",
+    "apm_modules\\_local\\source\\.apm\\skills\\g0-synthetic\\SKILL.md": "61dcb581cfb83ed3eda85a4cab3e95c2b664bf4ab996719f4b530d09909172a2",
+    ".claude\\skills\\g0-synthetic\\SKILL.md": "61dcb581cfb83ed3eda85a4cab3e95c2b664bf4ab996719f4b530d09909172a2",
+    ".agents\\skills\\g0-synthetic\\SKILL.md": "61dcb581cfb83ed3eda85a4cab3e95c2b664bf4ab996719f4b530d09909172a2"
+  }
+}

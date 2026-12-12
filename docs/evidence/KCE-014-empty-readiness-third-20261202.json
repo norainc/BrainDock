@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-12-02T12:18:30.768693+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\empty-readiness-20261202T121801",
+  "checks": {
+    "empty_project_before_explicit_index_is_ready": true,
+    "indexed_empty_is_ready": true,
+    "no_markdown_created": true,
+    "nonempty_unindexed_guidance_observed": true,
+    "same_actual_guidance_reply_refused": true
+  },
+  "records": [
+    {
+      "phase": "before-index",
+      "fields": [
+        "has_more",
+        "page",
+        "page_size",
+        "results"
+      ],
+      "has_guidance": false,
+      "result_count": 0,
+      "ready": true
+    },
+    {
+      "phase": "after-index",
+      "fields": [
+        "has_more",
+        "page",
+        "page_size",
+        "results"
+      ],
+      "has_guidance": false,
+      "result_count": 0,
+      "ready": true
+    }
+  ],
+  "scope": "实际新空项目及显式官方index；非空项目透明包装同一次ready公开回执，不假设两次调用间索引状态不变。不自动初始化知识/批准，不是性能或生产隔离认证"
+}

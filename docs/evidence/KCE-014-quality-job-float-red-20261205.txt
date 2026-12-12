@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\docs\evidence\kce014_quality_model_job_checks.py", line 26, in main
+    raise AssertionError('strict JSON must reject')
+AssertionError: strict JSON must reject

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\apm.exe",
+    "install"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\target",
+  "exit_code": 0,
+  "elapsed_seconds": 1.852,
+  "stdout": "[>] Installing dependencies from apm.yml...\n[>] Resolving D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source...\n[i] Targets: claude, codex  (source: apm.yml)\n  [+] D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\apm-20261129T082405\\source (local)\n  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/\n[i] New locked content for 1 dependency (see apm.lock.yaml)\n\n[*] Installed 1 APM dependency in 0.6s.\n",
+  "stderr": ""
+}

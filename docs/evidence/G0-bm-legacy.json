@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "legacy",
+    "ok": true,
+    "tool_count": 12
+  },
+  {
+    "mode": "auto",
+    "ok": true,
+    "tool_count": 12
+  }
+]

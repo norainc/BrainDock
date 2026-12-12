@@ -1,0 +1,8 @@
+{
+  "status": "Fail",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce007\\host-20261201T024242",
+  "cause": "BM Windows candidate contains CRLF; input parser requires LF",
+  "bytes": 443,
+  "crlf": 24,
+  "lf": 24
+}

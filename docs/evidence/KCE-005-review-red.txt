@@ -1,0 +1,76 @@
+test_accepted_without_materialization_is_not_success (test_basic_memory.AdapterTests.test_accepted_without_materialization_is_not_success) ... ok
+test_actual_poison_even_with_forged_checksum_denied (test_basic_memory.AdapterTests.test_actual_poison_even_with_forged_checksum_denied) ... ok
+test_authority_change_and_deleted_file_denied_before_backend (test_basic_memory.AdapterTests.test_authority_change_and_deleted_file_denied_before_backend) ... ok
+test_authority_change_during_backend_read_denied (test_basic_memory.AdapterTests.test_authority_change_during_backend_read_denied) ... ok
+test_create_only_and_persisted_readback (test_basic_memory.AdapterTests.test_create_only_and_persisted_readback) ... ok
+test_epoch_change_during_read_denied (test_basic_memory.AdapterTests.test_epoch_change_during_read_denied) ... ok
+test_incomplete_directory_scan_fails_closed (test_basic_memory.AdapterTests.test_incomplete_directory_scan_fails_closed) ... FAIL
+test_linked_draft_directory_denied_before_backend (test_basic_memory.AdapterTests.test_linked_draft_directory_denied_before_backend) ... ok
+test_no_grant_or_wrong_domain_never_calls_backend (test_basic_memory.AdapterTests.test_no_grant_or_wrong_domain_never_calls_backend) ... ok
+test_normalized_inbox_path_cannot_be_published_grant (test_basic_memory.AdapterTests.test_normalized_inbox_path_cannot_be_published_grant) ... FAIL
+test_persisted_embedding_must_remain_disabled (test_basic_memory.AdapterTests.test_persisted_embedding_must_remain_disabled) ... FAIL
+test_persisted_metadata_and_body_must_match_submission (test_basic_memory.AdapterTests.test_persisted_metadata_and_body_must_match_submission) ... ok
+test_reconcile_preserves_and_reports_index_rewrite (test_basic_memory.AdapterTests.test_reconcile_preserves_and_reports_index_rewrite) ... ok
+test_reconcile_unchanged_files (test_basic_memory.AdapterTests.test_reconcile_unchanged_files) ... ok
+test_revocation_during_backend_read_denied (test_basic_memory.AdapterTests.test_revocation_during_backend_read_denied) ... ok
+test_valid_read_and_next_call_rechecks_review (test_basic_memory.AdapterTests.test_valid_read_and_next_call_rechecks_review) ... ok
+test_write_admission_precedes_any_backend_call (test_basic_memory.AdapterTests.test_write_admission_precedes_any_backend_call) ... ok
+test_non_repository_refused (test_basic_memory.GitTests.test_non_repository_refused) ... ok
+test_fixed_project_and_json_tool_mapping (test_basic_memory.TransportTests.test_fixed_project_and_json_tool_mapping) ... ok
+test_refused_malformed_or_exception_sanitized (test_basic_memory.TransportTests.test_refused_malformed_or_exception_sanitized) ... ok
+
+======================================================================
+FAIL: test_incomplete_directory_scan_fails_closed (test_basic_memory.AdapterTests.test_incomplete_directory_scan_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 161, in test_incomplete_directory_scan_fails_closed
+    await self.rejected("UNAVAILABLE", self.adapter.create_draft("inbox/new.md", document(note() | {"id": "KB-DRAFT"})))
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 71, in rejected
+    with self.assertRaises(KCEError) as error:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+======================================================================
+FAIL: test_normalized_inbox_path_cannot_be_published_grant (test_basic_memory.AdapterTests.test_normalized_inbox_path_cannot_be_published_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 175, in test_normalized_inbox_path_cannot_be_published_grant
+    await self.rejected("FORBIDDEN", self.adapter.read("KB-TEST-001"))
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 71, in rejected
+    with self.assertRaises(KCEError) as error:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+======================================================================
+FAIL: test_persisted_embedding_must_remain_disabled (test_basic_memory.AdapterTests.test_persisted_embedding_must_remain_disabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 169, in test_persisted_embedding_must_remain_disabled
+    await self.rejected("STALE_INDEX", self.adapter.create_draft("inbox/new.md", document(note() | {"id": "KB-DRAFT"})))
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 71, in rejected
+    with self.assertRaises(KCEError) as error:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.389s
+
+FAILED (failures=3)

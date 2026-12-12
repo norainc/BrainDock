@@ -1,0 +1,23 @@
+test_fixed_project_recent_probe_and_structured_refusals (test_readiness.ReadinessTests.test_fixed_project_recent_probe_and_structured_refusals) ... ERROR
+test_observatory_preflight_discards_heat_and_keeps_failure_rules (test_readiness.ReadinessTests.test_observatory_preflight_discards_heat_and_keeps_failure_rules) ... ok
+
+======================================================================
+ERROR: test_fixed_project_recent_probe_and_structured_refusals (test_readiness.ReadinessTests.test_fixed_project_recent_probe_and_structured_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_readiness.py", line 23, in test_fixed_project_recent_probe_and_structured_refusals
+    await ready()
+  File "D:\CodeX\knowledge-capability-engine\packages\kce_core\adapters\basic_memory.py", line 56, in ready
+    raise KCEError("UNAVAILABLE", "BM 项目未通过只读就绪检查")
+kce_core.errors.KCEError: BM 项目未通过只读就绪检查
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.014s
+
+FAILED (errors=1)

@@ -1,0 +1,98 @@
+{
+  "case": "full-readonly",
+  "command": [
+    "codex",
+    "--no-daemon",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "apps",
+    "--json",
+    "--cd",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\codex-live",
+    "-c",
+    "mcp_servers.kce={ \"command\" = \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\runtime\\\\g0\\\\venv\\\\Scripts\\\\python.exe\", \"args\" = [\"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\g0_dummy_mcp.py\", \"--read-only\"], \"required\" = true, \"startup_timeout_sec\" = 20 }",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "analytics.enabled=false",
+    "-c",
+    "otel.exporter=\"none\"",
+    "This is an authorized synthetic MCP integration test, not repository development. Compute 1+1 using only the kce MCP namespace. Do not use shell or any other tools. Call dummy_00 with value=1. Return only the resulting integer. Do not call the tool a second time after success."
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 11.847,
+  "events": [
+    {
+      "type": "thread.started",
+      "thread_id": "01a22761-8859-73f2-9c32-7a9871a7f3c4"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_0",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "dummy_00",
+        "arguments": {
+          "value": 1
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "mcp_tool_call",
+        "server": "kce",
+        "tool": "dummy_00",
+        "arguments": {
+          "value": 1
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "2"
+            }
+          ],
+          "structured_content": {
+            "result": 2
+          }
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_1",
+        "type": "agent_message",
+        "text": "2"
+      }
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 44110,
+        "cached_input_tokens": 33280,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 51,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "stderr": "Reading additional input from stdin...\n",
+  "scope": "Synthetic smoke test. Usage is total CLI task usage, not isolated schema tokens or A12 benchmark."
+}

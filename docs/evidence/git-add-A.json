@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "add",
+    "note.md"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\git-20261129T082256\\a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.074,
+  "stdout": "",
+  "stderr": ""
+}

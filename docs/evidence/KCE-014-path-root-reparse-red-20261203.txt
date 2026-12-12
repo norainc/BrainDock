@@ -1,0 +1,21 @@
+test_noncanonical_root_does_not_hide_observed_reparse (test_read_path_pass.ReadPathPassTests.test_noncanonical_root_does_not_hide_observed_reparse) ... FAIL
+
+======================================================================
+FAIL: test_noncanonical_root_does_not_hide_observed_reparse (test_read_path_pass.ReadPathPassTests.test_noncanonical_root_does_not_hide_observed_reparse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py", line 128, in test_noncanonical_root_does_not_hide_observed_reparse
+    with self.assertRaises(KCEError) as unsafe:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (failures=1)

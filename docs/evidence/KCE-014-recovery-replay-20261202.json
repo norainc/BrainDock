@@ -1,0 +1,183 @@
+{
+  "verified_at": "2026-12-02T06:49:55.333922+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738",
+  "checks": {
+    "authenticated_frozen_files": true,
+    "manifest_original_binding": true,
+    "original_payload_exact": true,
+    "audit_only": true,
+    "event_integrity_and_count": true,
+    "knowledge_git_head": true,
+    "capability_git_head": true,
+    "both_conflict_commits": true,
+    "actual_1k_reindex_exact": true,
+    "old_approval_not_active": true,
+    "source_revocation_unchanged": true,
+    "original_conflict_kept": true,
+    "valid_100_capabilities": true,
+    "capabilities_stay_draft_without_permissions": true,
+    "valid_cap_git_head": true
+  },
+  "failed": 0,
+  "source_cipher_sha256": "2a0d8519d7d968c9073e256f1f285d6dca98b05479709a1e2261880ab3a67ec1",
+  "trusted_manifest_sha256": "10978e2b67ae4e4484a1fdbfef3d4acaa8a6824cc2a56db11a363b25ef05bf3e",
+  "recovered": {
+    "state": "quarantined",
+    "domain_id": "synthetic-disaster",
+    "manifest_sha256": "10978e2b67ae4e4484a1fdbfef3d4acaa8a6824cc2a56db11a363b25ef05bf3e",
+    "approval_restored": false,
+    "index_state": "not_rebuilt",
+    "event_integrity": "ok",
+    "event_count": 1,
+    "elapsed_seconds": 14.525542100000166,
+    "encrypted": false,
+    "git_revision": null
+  },
+  "git_commands": [
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738",
+      "arguments": [
+        "clone",
+        "--bare",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\unsealed\\git\\knowledge.bundle",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\knowledge.git"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b3d260aebaebe3329e430f0d20e1671b105b36dc269165e9bfd6513b194d4e6a"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\knowledge.git",
+      "arguments": [
+        "fsck",
+        "--full",
+        "--no-reflogs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\knowledge.git",
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1dbcb61e85c179518d03f46bf4c52fc4fdf3d0f420f5730d2bc7dc7a6c5fe7f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738",
+      "arguments": [
+        "clone",
+        "--bare",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\unsealed\\git\\capability.bundle",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\capability.git"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ccc4452c9fd3cf0c3d247cbf849e34e7241987084d346df270c32a87c703ade0"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\capability.git",
+      "arguments": [
+        "fsck",
+        "--full",
+        "--no-reflogs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\capability.git",
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2252f544f230747e2b005c6b109bd7d333f927ae39394dd71e1a63d568076d26",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\knowledge.git",
+      "arguments": [
+        "rev-parse",
+        "device-a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6fa329cff418bb2f3aecf28b3a9dbca6d66186126d64eabcc7c18b9aafb696a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\knowledge.git",
+      "arguments": [
+        "rev-parse",
+        "device-b"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d258209e33fc528bc902636c19ce7dc2d23b605ef4240a21b2cc41fb575db4c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\knowledge.git",
+      "arguments": [
+        "show",
+        "HEAD:wiki/seed.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fb0b376d6c711eb3d8d9aa6ec6380800c84f119fe9e31358b44cdece46780d2d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\disaster-20261201T132926\\device-b",
+      "arguments": [
+        "ls-files",
+        "-u",
+        "--",
+        "wiki/seed.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "739bd548b9eb96488808c2be184972de4b98a8ac11b07e08cb4f3d04ac3dfac0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738",
+      "arguments": [
+        "clone",
+        "--bare",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\valid-cap-unsealed\\git\\capability.bundle",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\valid-cap.git"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b733c0594f25621095fa998648c376d01e683e57d86cc88092f97d18ceceb1b5"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\valid-cap.git",
+      "arguments": [
+        "fsck",
+        "--full",
+        "--no-reflogs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\kce014-replay-20261202T064738\\valid-cap.git",
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3bedeca212e6a6e989a06f4fec800936874aca56783fb01541acb711d9f60556",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "RTO_seconds": 130.4382014999992,
+  "RTO_scope": "当前解封/隔离快照/Git/1k实际索引读回；不含额外100有效能力复验",
+  "RPO": "Not remeasured: replay of frozen historical backup; original incident window70.610804s and loss1 event remain historical, not a new SLA",
+  "scope": "当前源码/已冻结本地合成密文到全新目录；不安装批准、不覆盖旧现场，不是第二硬件/真实远端/断电或长期灾备"
+}

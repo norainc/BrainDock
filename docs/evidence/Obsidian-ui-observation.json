@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-11-29T08:55:51.602Z",
+  "window_title": "G0 Obsidian Loop - vault-a - Obsidian 1.15.1",
+  "application": "Obsidian 1.15.1",
+  "fixture": "runtime/g0/obsidian-loop/vault-a/G0 Obsidian Loop.md",
+  "actions": [
+    "Opened local synthetic Vault through folder dialog",
+    "Selected source mode in note menu",
+    "Selected Markdown only and typed revision 2 + unique marker",
+    "Typed derived_from [[Source Demo]] at document end",
+    "Saved via Control+s"
+  ],
+  "observed_revision_2": true,
+  "observed_marker": true,
+  "observed_wikilink": true,
+  "scope": "UI observation only; disk/BM/Git verification is separate"
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "work",
+    "prepare-completion",
+    "KCE-008",
+    "--report",
+    "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-008-completion.json",
+    "--evidence-key",
+    "KCE-008-WIKI-20261201",
+    "--source-sha",
+    "5e1097e090dc7407febdddff7d500414f971e4473fc1aeb661ee0b0650f791b8",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.162,
+  "stdout": "{\n  \"completion\": {\n    \"acceptance\": [\n      {\n        \"criterion\": \"实现 quick/detail/evidence 分层读取及版本、hash、来源返回；未审、撤回、外部变更和依赖失效不得通过 section 出口绕过\",\n        \"evidence\": [\n          \"KCE-008-WIKI-20261201\"\n        ]\n      },\n      {\n        \"criterion\": \"capture/distill 仅生成保留来源与版本的 inbox draft；无隐式模型调用、自动批准或正式覆盖，失败及缺少章节有明确降级\",\n        \"evidence\": [\n          \"KCE-008-WIKI-20261201\"\n        ]\n      },\n      {\n        \"criterion\": \"A05 基础子项具备确定性正负测试、实际公开 BM 接口验证、文档及回滚证据；Router 全量检索和模型质量评测留后续任务\",\n        \"evidence\": [\n          \"KCE-008-WIKI-20261201\"\n        ]\n      }\n    ],\n    \"minimum_level\": \"locally_verified\",\n    \"required_evidence\": [],\n    \"source_sha\": \"5e1097e090dc7407febdddff7d500414f971e4473fc1aeb661ee0b0650f791b8\",\n    \"version\": 1\n  },\n  \"completion_claimed\": false,\n  \"evidence\": {\n    \"branch_id\": null,\n    \"command\": \"runtime/g0/venv/Scripts/python.exe docs/evidence/kce008_verify.py; runtime/g0/venv/Scripts/python.exe docs/evidence/kce008_live.py\",\n    \"evidence_type\": \"verification_report\",\n    \"external_key\": \"KCE-008-WIKI-20261201\",\n    \"level\": \"locally_verified\",\n    \"locator\": \"D:\\\\CodeX\\\\knowledge-capability-engine\\\\docs\\\\evidence\\\\KCE-008-completion.json\",\n    \"scope\": [\n      \"Wiki内部渐进读取、固定来源草稿的合成组件与实际BM CLI/MCP\",\n      \"不是完整A05/G1/G2、模型质量/Token、认证Harness或生产接入认证\"\n    ],\n    \"sha256\": \"96fc62c2b5f7c8cc2e81c4cf2c3811e319a8ffcc0f8427b683d095a22daf5d9e\",\n    \"source_sha\": \"5e1097e090dc7407febdddff7d500414f971e4473fc1aeb661ee0b0650f791b8\",\n    \"summary\": \"Completion report for KCE-008\",\n    \"verified_at\": 1796095732031,\n    \"work_item_key\": \"KCE-008\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"level_basis\": \"caller_assertion\",\n  \"next_action\": \"record_evidence_then_complete_with_current_revision_and_owned_session\",\n  \"ok\": true,\n  \"project_revision\": 239,\n  \"read_only\": false,\n  \"report_sha256\": \"96fc62c2b5f7c8cc2e81c4cf2c3811e319a8ffcc0f8427b683d095a22daf5d9e\",\n  \"snapshot\": {\n    \"coherent\": true,\n    \"project_revision\": 239,\n    \"source_currentness_verified\": true,\n    \"source_refresh_revision\": 239,\n    \"source_state_fingerprint\": \"sha256:2b7267388a6123b44fd1236f7a155b418a285f09cd0502f82548acb101df5f58\",\n    \"storage\": \"private_memory\",\n    \"version\": 1\n  },\n  \"source_issues\": [],\n  \"source_refresh_performed\": true,\n  \"source_warnings\": 0,\n  \"stage\": \"report_validated\",\n  \"verification_executed\": false,\n  \"version\": 1,\n  \"warning\": null\n}\n",
+  "stderr": ""
+}

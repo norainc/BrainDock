@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "fastmcp": {
+      "wrap_result": true
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"results\":[{\"title\":\"Synthetic router\",\"type\":\"entity\",\"score\":-1.375e-6,\"entity\":\"main/inbox/seed\",\"external_id\":\"98e560e8-1338-4aad-abd8-b5502fa925f2\",\"permalink\":\"main/inbox/seed\",\"file_path\":\"inbox/seed.md\",\"updated_at\":\"2026-12-01T08:37:14.210563Z\",\"metadata\":{\"note_type\":\"concept\"},\"entity_id\":1,\"project_id\":1,\"project_external_id\":\"4603108b-78b8-44b2-aad5-db20227c0167\"},{\"title\":\"Synthetic router\",\"type\":\"entity\",\"score\":-1.375e-6,\"entity\":\"main/wiki/seed\",\"external_id\":\"9bee9708-a677-4919-8463-f792274b2a6b\",\"permalink\":\"main/wiki/seed\",\"file_path\":\"wiki/seed.md\",\"updated_at\":\"2026-12-01T08:36:39.065742Z\",\"metadata\":{\"note_type\":\"concept\"},\"entity_id\":2,\"project_id\":1,\"project_external_id\":\"4603108b-78b8-44b2-aad5-db20227c0167\"}],\"current_page\":1,\"page_size\":30,\"total\":2,\"total_is_exact\":true,\"has_more\":false}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structured_content": {
+    "result": {
+      "results": [
+        {
+          "title": "Synthetic router",
+          "type": "entity",
+          "score": -1.375e-06,
+          "entity": "main/inbox/seed",
+          "external_id": "98e560e8-1338-4aad-abd8-b5502fa925f2",
+          "permalink": "main/inbox/seed",
+          "file_path": "inbox/seed.md",
+          "updated_at": "2026-12-01T08:37:14.210563Z",
+          "metadata": {
+            "note_type": "concept"
+          },
+          "entity_id": 1,
+          "project_id": 1,
+          "project_external_id": "4603108b-78b8-44b2-aad5-db20227c0167"
+        },
+        {
+          "title": "Synthetic router",
+          "type": "entity",
+          "score": -1.375e-06,
+          "entity": "main/wiki/seed",
+          "external_id": "9bee9708-a677-4919-8463-f792274b2a6b",
+          "permalink": "main/wiki/seed",
+          "file_path": "wiki/seed.md",
+          "updated_at": "2026-12-01T08:36:39.065742Z",
+          "metadata": {
+            "note_type": "concept"
+          },
+          "entity_id": 2,
+          "project_id": 1,
+          "project_external_id": "4603108b-78b8-44b2-aad5-db20227c0167"
+        }
+      ],
+      "current_page": 1,
+      "page_size": 30,
+      "total": 2,
+      "total_is_exact": true,
+      "has_more": false
+    }
+  },
+  "is_error": false,
+  "result_type": "complete"
+}

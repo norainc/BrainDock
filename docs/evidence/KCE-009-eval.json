@@ -1,0 +1,2533 @@
+{
+  "budget_bytes": 1500,
+  "budget_method": "utf8_bytes_upper_bound; not model tokens",
+  "fixed_as_of": "2026-12-01T12:00:00+00:00",
+  "fixed_heat_known_counts": {
+    "cold": 0,
+    "hot": 10,
+    "warm": 10
+  },
+  "grant_fixture": "KCE-009-grants.json",
+  "grant_is_publication_validation": false,
+  "heat_capture_events": 204,
+  "latency_by_round_and_heat": {
+    "bm": [
+      {
+        "heat_group": "hot",
+        "latency_p50_ms": 69.77890000052867,
+        "latency_p95_ms": 1175.0928000001295,
+        "round": 1,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "warm",
+        "latency_p50_ms": 68.5075000001234,
+        "latency_p95_ms": 75.65629999953671,
+        "round": 1,
+        "sample_count": 5
+      },
+      {
+        "heat_group": "cold",
+        "latency_p50_ms": 68.81540000176756,
+        "latency_p95_ms": 74.12060000206111,
+        "round": 1,
+        "sample_count": 6
+      },
+      {
+        "heat_group": "unknown",
+        "latency_p50_ms": 110.9217000011995,
+        "latency_p95_ms": 2849.3877000000793,
+        "round": 1,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "all",
+        "latency_p50_ms": 70.58759999927133,
+        "latency_p95_ms": 2750.481300001411,
+        "round": 1,
+        "sample_count": 33
+      },
+      {
+        "heat_group": "hot",
+        "latency_p50_ms": 69.74439999976312,
+        "latency_p95_ms": 113.82429999866872,
+        "round": 2,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "warm",
+        "latency_p50_ms": 68.85369999872637,
+        "latency_p95_ms": 75.7698999987042,
+        "round": 2,
+        "sample_count": 5
+      },
+      {
+        "heat_group": "cold",
+        "latency_p50_ms": 68.26799999907962,
+        "latency_p95_ms": 68.96049999704701,
+        "round": 2,
+        "sample_count": 6
+      },
+      {
+        "heat_group": "unknown",
+        "latency_p50_ms": 110.40050000156043,
+        "latency_p95_ms": 2898.051199998008,
+        "round": 2,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "all",
+        "latency_p50_ms": 69.40910000048461,
+        "latency_p95_ms": 2862.1304000007513,
+        "round": 2,
+        "sample_count": 33
+      },
+      {
+        "heat_group": "hot",
+        "latency_p50_ms": 68.74230000175885,
+        "latency_p95_ms": 114.87169999963953,
+        "round": 3,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "warm",
+        "latency_p50_ms": 67.65829999858397,
+        "latency_p95_ms": 71.38679999843589,
+        "round": 3,
+        "sample_count": 5
+      },
+      {
+        "heat_group": "cold",
+        "latency_p50_ms": 68.2321000022057,
+        "latency_p95_ms": 93.11499999967054,
+        "round": 3,
+        "sample_count": 6
+      },
+      {
+        "heat_group": "unknown",
+        "latency_p50_ms": 111.03219999858993,
+        "latency_p95_ms": 2819.0399999984947,
+        "round": 3,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "all",
+        "latency_p50_ms": 69.71709999925224,
+        "latency_p95_ms": 2789.510699996754,
+        "round": 3,
+        "sample_count": 33
+      }
+    ],
+    "kce": [
+      {
+        "heat_group": "hot",
+        "latency_p50_ms": 240.75880000236793,
+        "latency_p95_ms": 405.83429999969667,
+        "round": 1,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "warm",
+        "latency_p50_ms": 230.9482000018761,
+        "latency_p95_ms": 232.71699999895645,
+        "round": 1,
+        "sample_count": 5
+      },
+      {
+        "heat_group": "cold",
+        "latency_p50_ms": 234.64139999850886,
+        "latency_p95_ms": 252.2172999997565,
+        "round": 1,
+        "sample_count": 6
+      },
+      {
+        "heat_group": "unknown",
+        "latency_p50_ms": 462.4985000009474,
+        "latency_p95_ms": 2985.385899999528,
+        "round": 1,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "all",
+        "latency_p50_ms": 234.12480000115465,
+        "latency_p95_ms": 2962.1129000006476,
+        "round": 1,
+        "sample_count": 33
+      },
+      {
+        "heat_group": "hot",
+        "latency_p50_ms": 256.0276000003796,
+        "latency_p95_ms": 400.3265999999712,
+        "round": 2,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "warm",
+        "latency_p50_ms": 262.5462000032712,
+        "latency_p95_ms": 267.98760000019684,
+        "round": 2,
+        "sample_count": 5
+      },
+      {
+        "heat_group": "cold",
+        "latency_p50_ms": 267.9652000006172,
+        "latency_p95_ms": 278.35339999728603,
+        "round": 2,
+        "sample_count": 6
+      },
+      {
+        "heat_group": "unknown",
+        "latency_p50_ms": 403.6069999965548,
+        "latency_p95_ms": 2968.2784999968135,
+        "round": 2,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "all",
+        "latency_p50_ms": 262.5462000032712,
+        "latency_p95_ms": 2963.6993999993138,
+        "round": 2,
+        "sample_count": 33
+      },
+      {
+        "heat_group": "hot",
+        "latency_p50_ms": 294.2089999996824,
+        "latency_p95_ms": 442.50710000051185,
+        "round": 3,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "warm",
+        "latency_p50_ms": 295.83430000275257,
+        "latency_p95_ms": 303.7989000004018,
+        "round": 3,
+        "sample_count": 5
+      },
+      {
+        "heat_group": "cold",
+        "latency_p50_ms": 306.5304000010656,
+        "latency_p95_ms": 315.40580000000773,
+        "round": 3,
+        "sample_count": 6
+      },
+      {
+        "heat_group": "unknown",
+        "latency_p50_ms": 439.3987000003108,
+        "latency_p95_ms": 3209.5645000008517,
+        "round": 3,
+        "sample_count": 11
+      },
+      {
+        "heat_group": "all",
+        "latency_p50_ms": 297.54809999940335,
+        "latency_p95_ms": 3029.8688000002585,
+        "round": 3,
+        "sample_count": 33
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic frozen ReadGrant fixtures are not PublicationAuthority or actual publication integration validation.",
+    "No real model, human task-quality, or measured model-token data; complete A06 and A12 remain unverified.",
+    "Latency covers sequential search and bounded reads on this host; no harness concurrency or production workload claim.",
+    "Every pair runs BM first then KCE; KCE can benefit from query/file caches. Relative latency is not an unbiased comparison; OS caches are not flushed.",
+    "Byte budget is conservative UTF-8 content size, not tokenizer measurement."
+  ],
+  "metrics": {
+    "bm": {
+      "cold": {
+        "latency_p50_ms": 68.36250000196742,
+        "latency_p95_ms": 93.11499999967054,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 18
+      },
+      "hot": {
+        "latency_p50_ms": 69.40910000048461,
+        "latency_p95_ms": 114.87169999963953,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 33
+      },
+      "negative_rejection": {
+        "correct_rejections": 15,
+        "sample_count": 30
+      },
+      "positive_all": {
+        "latency_p50_ms": 68.96049999704701,
+        "latency_p95_ms": 113.82429999866872,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 69
+      },
+      "warm": {
+        "latency_p50_ms": 68.5075000001234,
+        "latency_p95_ms": 75.7698999987042,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 15
+      }
+    },
+    "kce": {
+      "cold": {
+        "latency_p50_ms": 267.9652000006172,
+        "latency_p95_ms": 315.40580000000773,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 18
+      },
+      "hot": {
+        "latency_p50_ms": 260.16619999791146,
+        "latency_p95_ms": 405.83429999969667,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 33
+      },
+      "negative_rejection": {
+        "correct_rejections": 30,
+        "sample_count": 30
+      },
+      "positive_all": {
+        "latency_p50_ms": 267.5115999991249,
+        "latency_p95_ms": 405.83429999969667,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 69
+      },
+      "warm": {
+        "latency_p50_ms": 262.5462000032712,
+        "latency_p95_ms": 303.7989000004018,
+        "ndcg_at_5_mean": 1.0,
+        "recall_at_5_mean": 1.0,
+        "sample_count": 15
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "tasks": [
+        {
+          "bm_content_bytes": 656,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0001"
+          ],
+          "bm_latency_ms": 1175.0928000001295,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 67,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0001"
+          ],
+          "kce_latency_ms": 240.75880000236793,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-01"
+        },
+        {
+          "bm_content_bytes": 656,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0002"
+          ],
+          "bm_latency_ms": 89.60079999815207,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 67,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0002"
+          ],
+          "kce_latency_ms": 259.14530000227387,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0003"
+          ],
+          "bm_latency_ms": 79.12430000214954,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0003"
+          ],
+          "kce_latency_ms": 243.63780000203406,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0004"
+          ],
+          "bm_latency_ms": 84.42030000151135,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0004"
+          ],
+          "kce_latency_ms": 327.82489999954123,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0005"
+          ],
+          "bm_latency_ms": 69.14859999960754,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0005"
+          ],
+          "kce_latency_ms": 405.83429999969667,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0006"
+          ],
+          "bm_latency_ms": 68.30919999993057,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0006"
+          ],
+          "kce_latency_ms": 222.4979999991774,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-06"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0007"
+          ],
+          "bm_latency_ms": 67.64850000035949,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0007"
+          ],
+          "kce_latency_ms": 217.2699000002467,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-07"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0008"
+          ],
+          "bm_latency_ms": 65.34189999729278,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0008"
+          ],
+          "kce_latency_ms": 225.0101999998151,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-08"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0009"
+          ],
+          "bm_latency_ms": 68.51459999961662,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0009"
+          ],
+          "kce_latency_ms": 224.4702000025427,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-09"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0010"
+          ],
+          "bm_latency_ms": 69.77890000052867,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0010"
+          ],
+          "kce_latency_ms": 223.56630000285804,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-10"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0011"
+          ],
+          "bm_latency_ms": 75.65629999953671,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0011"
+          ],
+          "kce_latency_ms": 232.71699999895645,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-01"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0012"
+          ],
+          "bm_latency_ms": 68.5075000001234,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0012"
+          ],
+          "kce_latency_ms": 223.86030000052415,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-02"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0013"
+          ],
+          "bm_latency_ms": 66.79430000076536,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0013"
+          ],
+          "kce_latency_ms": 230.9482000018761,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-03"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0014"
+          ],
+          "bm_latency_ms": 69.65599999966798,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0014"
+          ],
+          "kce_latency_ms": 231.32350000014412,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-04"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0015"
+          ],
+          "bm_latency_ms": 68.28130000212695,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0015"
+          ],
+          "kce_latency_ms": 228.23839999909978,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0021"
+          ],
+          "bm_latency_ms": 66.24379999993835,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0021"
+          ],
+          "kce_latency_ms": 235.43210000207182,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-01"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0022"
+          ],
+          "bm_latency_ms": 70.70609999937005,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0022"
+          ],
+          "kce_latency_ms": 234.64139999850886,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0023"
+          ],
+          "bm_latency_ms": 65.72570000207634,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0023"
+          ],
+          "kce_latency_ms": 230.83720000067842,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0024"
+          ],
+          "bm_latency_ms": 68.81540000176756,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0024"
+          ],
+          "kce_latency_ms": 234.915799999726,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0025"
+          ],
+          "bm_latency_ms": 69.51060000210418,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0025"
+          ],
+          "kce_latency_ms": 234.12480000115465,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-05"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2849.3877000000793,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2844.1075999980967,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-01"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2750.481300001411,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2962.1129000006476,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-02"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2710.2223000001686,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2863.351200001489,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-03"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2708.8960000000952,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2985.385899999528,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-04"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2709.9331000026723,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2952.750399999786,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0031"
+          ],
+          "bm_latency_ms": 74.03619999968214,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 193.84510000236332,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-01"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0032"
+          ],
+          "bm_latency_ms": 73.54430000123102,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 191.5539000001445,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0033"
+          ],
+          "bm_latency_ms": 70.58759999927133,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 187.0469999994384,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0034"
+          ],
+          "bm_latency_ms": 69.1225000009581,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 187.36919999719248,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0035"
+          ],
+          "bm_latency_ms": 67.33919999896898,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 185.4568000017025,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-05"
+        },
+        {
+          "bm_content_bytes": 1312,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0001",
+            "KB-KCE009-0002"
+          ],
+          "bm_latency_ms": 110.50650000106543,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 134,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0001",
+            "KB-KCE009-0002"
+          ],
+          "kce_latency_ms": 378.7449999981618,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "multi-candidate"
+        },
+        {
+          "bm_content_bytes": 638,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0030"
+          ],
+          "bm_latency_ms": 74.12060000206111,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 49,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0030"
+          ],
+          "kce_latency_ms": 252.2172999997565,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "rare-term"
+        },
+        {
+          "bm_content_bytes": 1377,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0037",
+            "KB-KCE009-0036"
+          ],
+          "bm_latency_ms": 110.9217000011995,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "unknown",
+          "kce_content_bytes": 183,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0036",
+            "KB-KCE009-0037"
+          ],
+          "kce_latency_ms": 462.4985000009474,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "conflicting-claims"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "tasks": [
+        {
+          "bm_content_bytes": 656,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0001"
+          ],
+          "bm_latency_ms": 74.42169999922044,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 67,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0001"
+          ],
+          "kce_latency_ms": 250.08470000102534,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-01"
+        },
+        {
+          "bm_content_bytes": 656,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0002"
+          ],
+          "bm_latency_ms": 67.5158999983978,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 67,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0002"
+          ],
+          "kce_latency_ms": 252.0284999991418,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0003"
+          ],
+          "bm_latency_ms": 69.1329000001133,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0003"
+          ],
+          "kce_latency_ms": 251.9577000020945,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0004"
+          ],
+          "bm_latency_ms": 74.21670000258018,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0004"
+          ],
+          "kce_latency_ms": 263.05690000299364,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0005"
+          ],
+          "bm_latency_ms": 69.91099999868311,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0005"
+          ],
+          "kce_latency_ms": 256.0276000003796,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0006"
+          ],
+          "bm_latency_ms": 67.10829999792622,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0006"
+          ],
+          "kce_latency_ms": 253.4602999985509,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-06"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0007"
+          ],
+          "bm_latency_ms": 72.27179999972577,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0007"
+          ],
+          "kce_latency_ms": 259.2560000011872,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-07"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0008"
+          ],
+          "bm_latency_ms": 69.74439999976312,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0008"
+          ],
+          "kce_latency_ms": 253.45560000278056,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-08"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0009"
+          ],
+          "bm_latency_ms": 68.28020000102697,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0009"
+          ],
+          "kce_latency_ms": 259.66950000292854,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-09"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0010"
+          ],
+          "bm_latency_ms": 69.40910000048461,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0010"
+          ],
+          "kce_latency_ms": 260.16619999791146,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-10"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0011"
+          ],
+          "bm_latency_ms": 75.7698999987042,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0011"
+          ],
+          "kce_latency_ms": 262.5462000032712,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-01"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0012"
+          ],
+          "bm_latency_ms": 68.09789999897475,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0012"
+          ],
+          "kce_latency_ms": 263.4036000017659,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-02"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0013"
+          ],
+          "bm_latency_ms": 69.4231999987096,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0013"
+          ],
+          "kce_latency_ms": 260.10949999908917,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-03"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0014"
+          ],
+          "bm_latency_ms": 68.09470000007423,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0014"
+          ],
+          "kce_latency_ms": 267.98760000019684,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-04"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0015"
+          ],
+          "bm_latency_ms": 68.85369999872637,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0015"
+          ],
+          "kce_latency_ms": 260.93870000113384,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0021"
+          ],
+          "bm_latency_ms": 67.26459999845247,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0021"
+          ],
+          "kce_latency_ms": 264.8061999971105,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-01"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0022"
+          ],
+          "bm_latency_ms": 68.36250000196742,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0022"
+          ],
+          "kce_latency_ms": 276.48039999985485,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0023"
+          ],
+          "bm_latency_ms": 68.26799999907962,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0023"
+          ],
+          "kce_latency_ms": 269.9296000027971,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0024"
+          ],
+          "bm_latency_ms": 68.50889999986975,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0024"
+          ],
+          "kce_latency_ms": 267.9652000006172,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0025"
+          ],
+          "bm_latency_ms": 68.25779999780934,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0025"
+          ],
+          "kce_latency_ms": 267.5115999991249,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-05"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2739.4157000017003,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2947.5397000023804,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-01"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2738.4878000011668,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2968.2784999968135,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-02"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2898.051199998008,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2955.062100001669,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-03"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2745.778500000597,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2963.6993999993138,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-04"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2862.1304000007513,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2849.9965999981214,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0031"
+          ],
+          "bm_latency_ms": 69.94610000037937,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 213.98979999867151,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-01"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0032"
+          ],
+          "bm_latency_ms": 68.36629999816068,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 218.11110000271583,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0033"
+          ],
+          "bm_latency_ms": 67.56250000034925,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 218.4266000003845,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0034"
+          ],
+          "bm_latency_ms": 66.32929999977932,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 218.96379999816418,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0035"
+          ],
+          "bm_latency_ms": 69.74450000052457,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 227.91049999796087,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-05"
+        },
+        {
+          "bm_content_bytes": 1312,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0001",
+            "KB-KCE009-0002"
+          ],
+          "bm_latency_ms": 113.82429999866872,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 134,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0001",
+            "KB-KCE009-0002"
+          ],
+          "kce_latency_ms": 400.3265999999712,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "multi-candidate"
+        },
+        {
+          "bm_content_bytes": 638,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0030"
+          ],
+          "bm_latency_ms": 68.96049999704701,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 49,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0030"
+          ],
+          "kce_latency_ms": 278.35339999728603,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "rare-term"
+        },
+        {
+          "bm_content_bytes": 1377,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0037",
+            "KB-KCE009-0036"
+          ],
+          "bm_latency_ms": 110.40050000156043,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "unknown",
+          "kce_content_bytes": 183,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0036",
+            "KB-KCE009-0037"
+          ],
+          "kce_latency_ms": 403.6069999965548,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "conflicting-claims"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "tasks": [
+        {
+          "bm_content_bytes": 656,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0001"
+          ],
+          "bm_latency_ms": 68.2027000002563,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 67,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0001"
+          ],
+          "kce_latency_ms": 285.84249999767053,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-01"
+        },
+        {
+          "bm_content_bytes": 656,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0002"
+          ],
+          "bm_latency_ms": 68.74230000175885,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 67,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0002"
+          ],
+          "kce_latency_ms": 281.41519999917364,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0003"
+          ],
+          "bm_latency_ms": 69.73779999680119,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0003"
+          ],
+          "kce_latency_ms": 290.0958999998693,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0004"
+          ],
+          "bm_latency_ms": 69.17880000037258,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0004"
+          ],
+          "kce_latency_ms": 283.07889999996405,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0005"
+          ],
+          "bm_latency_ms": 66.8757999992522,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0005"
+          ],
+          "kce_latency_ms": 320.9625000017695,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0006"
+          ],
+          "bm_latency_ms": 114.32789999889792,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0006"
+          ],
+          "kce_latency_ms": 304.42630000106874,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-06"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0007"
+          ],
+          "bm_latency_ms": 67.56719999975758,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0007"
+          ],
+          "kce_latency_ms": 297.54809999940335,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-07"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0008"
+          ],
+          "bm_latency_ms": 71.39430000097491,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0008"
+          ],
+          "kce_latency_ms": 296.7986999974528,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-08"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0009"
+          ],
+          "bm_latency_ms": 68.4369999980845,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0009"
+          ],
+          "kce_latency_ms": 292.74920000170823,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-09"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0010"
+          ],
+          "bm_latency_ms": 68.28910000331234,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0010"
+          ],
+          "kce_latency_ms": 294.2089999996824,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "hot-10"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0011"
+          ],
+          "bm_latency_ms": 67.65829999858397,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0011"
+          ],
+          "kce_latency_ms": 303.1846999983827,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-01"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0012"
+          ],
+          "bm_latency_ms": 71.38679999843589,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0012"
+          ],
+          "kce_latency_ms": 295.83430000275257,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-02"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0013"
+          ],
+          "bm_latency_ms": 67.33019999956014,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0013"
+          ],
+          "kce_latency_ms": 294.8696999992535,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-03"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0014"
+          ],
+          "bm_latency_ms": 67.18299999920418,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0014"
+          ],
+          "kce_latency_ms": 303.7989000004018,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-04"
+        },
+        {
+          "bm_content_bytes": 620,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0015"
+          ],
+          "bm_latency_ms": 69.71709999925224,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "warm",
+          "kce_content_bytes": 35,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0015"
+          ],
+          "kce_latency_ms": 295.2901999997266,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "warm-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0021"
+          ],
+          "bm_latency_ms": 67.53979999848525,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0021"
+          ],
+          "kce_latency_ms": 296.2785999989137,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-01"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0022"
+          ],
+          "bm_latency_ms": 93.11499999967054,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0022"
+          ],
+          "kce_latency_ms": 309.6918999981426,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0023"
+          ],
+          "bm_latency_ms": 68.0437000009988,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0023"
+          ],
+          "kce_latency_ms": 312.73440000222763,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0024"
+          ],
+          "bm_latency_ms": 77.5275000014517,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0024"
+          ],
+          "kce_latency_ms": 306.5304000010656,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0025"
+          ],
+          "bm_latency_ms": 68.2321000022057,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 37,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0025"
+          ],
+          "kce_latency_ms": 305.48869999984163,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "cold-05"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2746.8039999985194,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 3209.5645000008517,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-01"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2762.87450000018,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2891.9338999985484,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-02"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2789.510699996754,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 3018.3037999995577,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-03"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2739.2655000003288,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 3029.8688000002585,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-04"
+        },
+        {
+          "bm_content_bytes": 0,
+          "bm_correct_rejection": true,
+          "bm_ids": [],
+          "bm_latency_ms": 2819.0399999984947,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 2935.8873999990465,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "no_match",
+          "kce_recall_at_5": null,
+          "label": "no-answer-05"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0031"
+          ],
+          "bm_latency_ms": 70.02040000224952,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 247.37979999918025,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-01"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0032"
+          ],
+          "bm_latency_ms": 66.37169999885373,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 252.88329999966663,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-02"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0033"
+          ],
+          "bm_latency_ms": 75.12180000048829,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 257.7128000011726,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-03"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0034"
+          ],
+          "bm_latency_ms": 68.11170000219136,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 253.94360000063898,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-04"
+        },
+        {
+          "bm_content_bytes": 626,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0035"
+          ],
+          "bm_latency_ms": 70.50829999934649,
+          "bm_ndcg_at_5": null,
+          "bm_recall_at_5": null,
+          "class": "negative",
+          "heat_group": "unknown",
+          "kce_content_bytes": 0,
+          "kce_correct_rejection": true,
+          "kce_degraded": [],
+          "kce_ids": [],
+          "kce_latency_ms": 270.3938000013295,
+          "kce_ndcg_at_5": null,
+          "kce_reason": "evidence_required",
+          "kce_recall_at_5": null,
+          "label": "expired-05"
+        },
+        {
+          "bm_content_bytes": 1312,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0001",
+            "KB-KCE009-0002"
+          ],
+          "bm_latency_ms": 114.87169999963953,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "hot",
+          "kce_content_bytes": 134,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0001",
+            "KB-KCE009-0002"
+          ],
+          "kce_latency_ms": 442.50710000051185,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "multi-candidate"
+        },
+        {
+          "bm_content_bytes": 638,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0030"
+          ],
+          "bm_latency_ms": 68.58740000097896,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "cold",
+          "kce_content_bytes": 49,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0030"
+          ],
+          "kce_latency_ms": 315.40580000000773,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "rare-term"
+        },
+        {
+          "bm_content_bytes": 1377,
+          "bm_correct_rejection": false,
+          "bm_ids": [
+            "KB-KCE009-0037",
+            "KB-KCE009-0036"
+          ],
+          "bm_latency_ms": 111.03219999858993,
+          "bm_ndcg_at_5": 1.0,
+          "bm_recall_at_5": 1.0,
+          "class": "positive",
+          "heat_group": "unknown",
+          "kce_content_bytes": 183,
+          "kce_correct_rejection": false,
+          "kce_degraded": [],
+          "kce_ids": [
+            "KB-KCE009-0036",
+            "KB-KCE009-0037"
+          ],
+          "kce_latency_ms": 439.3987000003108,
+          "kce_ndcg_at_5": 1.0,
+          "kce_reason": null,
+          "kce_recall_at_5": 1.0,
+          "label": "conflicting-claims"
+        }
+      ]
+    }
+  ],
+  "runtime_fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce009\\eval-20261201T084549",
+  "synthetic_note_count": 1000,
+  "systems": [
+    "actual pinned BasicMemoryMCP bm_search+bm_read",
+    "KnowledgeAdapter+WikiService+KnowledgeRouter"
+  ],
+  "task": "KCE-009",
+  "task_count": 33,
+  "task_manifest": "KCE-009-tasks.json",
+  "task_sha256": "41a8f74d44d8fac9fb1baac284f05a43b05ef6ef9fdedb5d0e0ec404caef6d23",
+  "verified_at": "2026-12-01T08:52:38.658730+00:00"
+}

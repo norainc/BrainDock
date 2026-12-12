@@ -1,0 +1,29 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "session",
+    "checkpoint",
+    "--session",
+    "01M8QPG7JQ8F4H66EG6A4ZCGKP",
+    "--work",
+    "KCE-007",
+    "--agent",
+    "codex-kce-publication",
+    "--context-hash",
+    "21e9d7eea6da5efb3236c1c934cc63dc826add7ad2dafeb033901878e0fc674e",
+    "--digest",
+    "受控候选、OS 身份、CAS、来源、两阶段发布、即时撤回及失败关闭已实测；文档 ADR-030 同步。未认证完整 Harness/Windows 多用户/真实资料。",
+    "--next-action",
+    "完成内容绑定并登记 KCE-008；不自动续跑，不提交。",
+    "--expected-revision",
+    "204",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.171,
+  "stdout": "{\n  \"actor\": {\n    \"agent_id\": \"codex-kce-publication\",\n    \"identity_verified\": false,\n    \"origin\": \"caller_supplied_agent\"\n  },\n  \"checkpoint\": {\n    \"changed_entities\": [\n      \"plans:01M8K60FHDBQ2KCMQF2FJ0765R\",\n      \"plans:01M8P9X0YBMKZ71Y193764NGSZ\",\n      \"plans:01M8QSCGN4H4Z6ZVKTD2NKCCE3\",\n      \"work_items:01M8PF02SR179048HN67JD1MV5\"\n    ],\n    \"context_hash\": \"21e9d7eea6da5efb3236c1c934cc63dc826add7ad2dafeb033901878e0fc674e\",\n    \"created_at\": 1796094784070,\n    \"digest\": \"受控候选、OS 身份、CAS、来源、两阶段发布、即时撤回及失败关闭已实测；文档 ADR-030 同步。未认证完整 Harness/Windows 多用户/真实资料。\",\n    \"id\": \"01M8QSEWJ67FZFGZ65N42CG8VW\",\n    \"next_action\": \"完成内容绑定并登记 KCE-008；不自动续跑，不提交。\",\n    \"open_loops\": [],\n    \"project_revision\": 204,\n    \"revision\": 1,\n    \"session_id\": \"01M8QPG7JQ8F4H66EG6A4ZCGKP\"\n  },\n  \"checkpoint_save\": {\n    \"actor\": {\n      \"agent_id\": \"codex-kce-publication\",\n      \"identity_verified\": false,\n      \"origin\": \"caller_supplied_agent\"\n    },\n    \"after_revision\": 185,\n    \"attempt_id\": \"01M8QSEWJ22GVP1BC02PCQ8M5R\",\n    \"context_hash_verified\": false,\n    \"delta_bytes\": 8246,\n    \"delta_recorded\": true,\n    \"event_id\": \"01M8QSEWJ77X5D4R49KSX8K9TB\",\n    \"observed_changed_entity_count\": 4,\n    \"reported_changed_entity_count\": 0,\n    \"session_event_count\": 3,\n    \"source_observation_count\": 6,\n    \"source_work_updated\": false,\n    \"through_revision\": 204,\n    \"warning\": \"Progress record only: context hash and caller identity are not independently verified. Saving a checkpoint does not update source-backed work or prove tests passed or work completed.\"\n  },\n  \"context_hash_basis\": \"caller_supplied_last_used_context\",\n  \"context_hash_verified\": false,\n  \"event\": {\n    \"artifact_id\": null,\n    \"branch_id\": null,\n    \"checkpoint_id\": \"01M8QSEWJ67FZFGZ65N42CG8VW\",\n    \"created_at\": 1796094784071,\n    \"id\": \"01M8QSEWJ77X5D4R49KSX8K9TB\",\n    \"importance\": \"normal\",\n    \"project_revision\": 206,\n    \"session_id\": \"01M8QPG7JQ8F4H66EG6A4ZCGKP\",\n    \"source_id\": null,\n    \"summary\": \"Saved session checkpoint and observed delta\",\n    \"type\": \"checkpoint.created\",\n    \"work_item_id\": \"01M8PF02SR179048HN67JD1MV5\"\n  },\n  \"freshness_basis\": \"source_refresh\",\n  \"ok\": true,\n  \"project_revision\": 206,\n  \"save_status\": \"completed\",\n  \"source_refresh_performed\": true,\n  \"warning\": \"Progress record only: context hash and caller identity are not independently verified. Saving a checkpoint does not update source-backed work or prove tests passed or work completed.\"\n}\n",
+  "stderr": ""
+}

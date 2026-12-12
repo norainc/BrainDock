@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-11-29T12:57:38.293538+00:00",
+  "cases": [
+    {
+      "case": "full-readonly",
+      "exit_code": 0,
+      "elapsed_seconds": 11.847
+    },
+    {
+      "case": "proxy-readonly",
+      "exit_code": 0,
+      "elapsed_seconds": 13.617
+    }
+  ],
+  "scope": "Real model smoke runs only; not 30-task A12 quality/efficiency acceptance."
+}

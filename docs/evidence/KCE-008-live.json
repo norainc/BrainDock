@@ -1,0 +1,55 @@
+{
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce008\\live-20261201T032444",
+  "checks": [
+    {
+      "name": "real-quick-excludes-detail",
+      "passed": true
+    },
+    {
+      "name": "real-detail-version-and-hash",
+      "passed": true
+    },
+    {
+      "name": "real-evidence-source",
+      "passed": true
+    },
+    {
+      "name": "real-budget-rejects-without-truncation",
+      "passed": true
+    },
+    {
+      "name": "real-capture-persisted-draft",
+      "passed": true
+    },
+    {
+      "name": "real-distill-versioned-evidence",
+      "passed": true
+    },
+    {
+      "name": "real-draft-not-formal-section",
+      "passed": true
+    },
+    {
+      "name": "real-capture-create-only",
+      "passed": true
+    },
+    {
+      "name": "formal-bytes-unchanged-after-drafts",
+      "passed": true
+    },
+    {
+      "name": "real-revoked-evidence-denied",
+      "passed": true
+    },
+    {
+      "name": "real-revoked-source-distill-denied",
+      "passed": true
+    },
+    {
+      "name": "revoked-source-draft-not-created",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "scope": "Actual public BM CLI/MCP and synthetic KCE Wiki/draft provenance only; not full A05, authenticated Harness or Token/quality acceptance."
+}

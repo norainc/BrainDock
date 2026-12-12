@@ -1,0 +1,25 @@
+[
+  {
+    "file": "runtime\\g0\\linux-bm\\wheels\\pybars3-0.9.7-py3-none-any.whl",
+    "sha256": "e5cd6f4e24622a6acab418d506c165a83e56aa07d1df083d4aa03dbb6aeb6cfd",
+    "source": "runtime\\g0\\uv-cache\\sdists-v10\\pypi\\pybars3\\0.9.7\\60X7i0aWwVea_P4h\\pybars3-0.9.7-py3-none-any.whl",
+    "metadata": [
+      "Name: pybars3",
+      "Version: 0.9.7",
+      "Classifier: License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+    ],
+    "wheel": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n"
+  },
+  {
+    "file": "runtime\\g0\\linux-bm\\wheels\\pymeta3-0.5.1-py3-none-any.whl",
+    "sha256": "17ee1f3544accdd89774ab86ea4aaf856ae8636117faffc6b3717334b2d695ea",
+    "source": "runtime\\g0\\uv-cache\\sdists-v10\\pypi\\pymeta3\\0.5.1\\qVMXg_aiVqmuJSRX\\pymeta3-0.5.1-py3-none-any.whl",
+    "metadata": [
+      "Name: PyMeta3",
+      "Version: 0.5.1",
+      "License: MIT License",
+      "Classifier: License :: OSI Approved :: MIT License"
+    ],
+    "wheel": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n"
+  }
+]

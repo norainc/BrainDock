@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-12-06T10:37:35.167193+00:00",
+  "finding": "Native Codex fresh CODEX_HOME started a curated plugin GitHub fetch outside intended loopback-only diagnostic",
+  "original_reports": [
+    "docs/evidence/KCE-014-mode-wire-0174-third-20261206.json",
+    "docs/evidence/KCE-014-mode-wire-0174-diag-20261206.json"
+  ],
+  "source_archive_sha256": "68cb2cc6e322e19e31668f84df3801cdbd26387766c21bcdbf7ef72044d57970",
+  "native_root_pid": 31296,
+  "owned_git_pid": 3796,
+  "owned_git_remote": "https://github.com/openai/plugins.git",
+  "owned_local_destination": "runtime/kce014/native-mode-wire-0174-diag-20261206/full/codex-home/.tmp/plugins-clone-yRhMkU",
+  "owned_fetch_tree_stopped_after_pid_parent_exe_creation_checks": true,
+  "process_receipt": "runtime/kce014-mode-owned-processes-before-stop-20261206.json",
+  "other_matching_owned_mode_processes_observed_after_stop": false,
+  "downloaded_or_executed_plugin_content_certified": false,
+  "earlier_loopback_only_scope": "Disproved for those native startup attempts; reports retained with this explicit correction",
+  "scope": "Actual unexpected native startup outbound attempt, not an authorized plugin install or a passed A10/A12 test. No real company data used. Preserve owned scratch artifacts without executing or deleting them."
+}

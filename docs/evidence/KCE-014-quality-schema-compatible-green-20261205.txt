@@ -1,0 +1,1 @@
+KCE-014 independent quality checks: PASS (synthetic only; no model or external command)

@@ -1,0 +1,99 @@
+test_policy_and_path_checks_still_run_after_warm_structure (test_schema_validation_cache.AuthorityFreshnessTests.test_policy_and_path_checks_still_run_after_warm_structure) ... Executing <Task finished name='Task-1' coro=<AuthorityFreshnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_schema_validation_cache.py:125> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.246 seconds
+ok
+test_warm_structure_does_not_cache_file_or_revocation (test_schema_validation_cache.AuthorityFreshnessTests.test_warm_structure_does_not_cache_file_or_revocation) ... Executing <Task finished name='Task-6' coro=<AuthorityFreshnessTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_schema_validation_cache.py:125> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.240 seconds
+ok
+test_cache_is_bounded_and_contains_only_digests (test_schema_validation_cache.SchemaValidationReuseTests.test_cache_is_bounded_and_contains_only_digests) ... ok
+test_event_batch_reads_schema_at_both_boundaries_and_refuses_change (test_schema_validation_cache.SchemaValidationReuseTests.test_event_batch_reads_schema_at_both_boundaries_and_refuses_change) ... ok
+test_identical_publication_structure_reuses_validation_not_mutable_value (test_schema_validation_cache.SchemaValidationReuseTests.test_identical_publication_structure_reuses_validation_not_mutable_value) ... ok
+test_repeated_event_structure_is_reused_but_domain_and_integer_checks_remain_live (test_schema_validation_cache.SchemaValidationReuseTests.test_repeated_event_structure_is_reused_but_domain_and_integer_checks_remain_live) ... ok
+test_schema_bytes_change_invalidates_previous_success (test_schema_validation_cache.SchemaValidationReuseTests.test_schema_bytes_change_invalidates_previous_success) ... ok
+test_tuple_or_nonstring_keys_cannot_be_coerced_to_valid_json (test_schema_validation_cache.SchemaValidationReuseTests.test_tuple_or_nonstring_keys_cannot_be_coerced_to_valid_json) ... ok
+test_unused_external_reference_is_never_memoized (test_schema_validation_cache.SchemaValidationReuseTests.test_unused_external_reference_is_never_memoized) ... ok
+test_cli_report_json_markdown_and_missing_no_creation (test_observatory.ObservatoryTests.test_cli_report_json_markdown_and_missing_no_creation) ... ok
+test_cross_domain_and_database_rebinding_refused (test_observatory.ObservatoryTests.test_cross_domain_and_database_rebinding_refused) ... ok
+test_database_and_backup_sidecar_links_refused (test_observatory.ObservatoryTests.test_database_and_backup_sidecar_links_refused) ... ok
+test_existing_non_wal_mode_not_silently_accepted (test_observatory.ObservatoryTests.test_existing_non_wal_mode_not_silently_accepted) ... ok
+test_explicit_retention_and_old_replay_denied (test_observatory.ObservatoryTests.test_explicit_retention_and_old_replay_denied) ... ok
+test_forbidden_payload_and_unsafe_values_never_persist (test_observatory.ObservatoryTests.test_forbidden_payload_and_unsafe_values_never_persist) ... ok
+test_future_timestamp_refused (test_observatory.ObservatoryTests.test_future_timestamp_refused) ... ok
+test_idempotency_conflict_and_utc_canonicalization (test_observatory.ObservatoryTests.test_idempotency_conflict_and_utc_canonicalization) ... ok
+test_locked_database_fails_without_raw_error_and_collector_counts_loss (test_observatory.ObservatoryTests.test_locked_database_fails_without_raw_error_and_collector_counts_loss) ... ok
+test_missing_corrupt_or_foreign_database_not_overwritten (test_observatory.ObservatoryTests.test_missing_corrupt_or_foreign_database_not_overwritten) ... ok
+test_report_deduplicates_feedback_and_keeps_self_report_separate (test_observatory.ObservatoryTests.test_report_deduplicates_feedback_and_keeps_self_report_separate) ... ok
+test_report_rejects_tampered_rows_without_leaking_text (test_observatory.ObservatoryTests.test_report_rejects_tampered_rows_without_leaking_text) ... ok
+test_report_unknown_tokens_feedback_and_retrieved_not_applied (test_observatory.ObservatoryTests.test_report_unknown_tokens_feedback_and_retrieved_not_applied) ... ok
+test_sqlite_backup_is_consistent_and_never_overwrites (test_observatory.ObservatoryTests.test_sqlite_backup_is_consistent_and_never_overwrites) ... ok
+test_utc_date_boundary_and_known_zero_usage (test_observatory.ObservatoryTests.test_utc_date_boundary_and_known_zero_usage) ... ok
+test_wal_schema_and_unknown_version_rejected (test_observatory.ObservatoryTests.test_wal_schema_and_unknown_version_rejected) ... ok
+test_storage_failure_does_not_weaken_read_authorization (test_observatory.ReadEventTests.test_storage_failure_does_not_weaken_read_authorization) ... ok
+test_wrong_domain_collector_drops_event_without_blocking_authorized_read (test_observatory.ReadEventTests.test_wrong_domain_collector_drops_event_without_blocking_authorized_read) ... ok
+test_event_time_revoke_remains_unknown_and_never_leaks (test_router.RouterTests.test_event_time_revoke_remains_unknown_and_never_leaks) ... Executing <Task finished name='Task-21' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+Executing <Task finished name='Task-22' coro=<RouterTests.test_event_time_revoke_remains_unknown_and_never_leaks() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:167> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.111 seconds
+ok
+test_heat_failure_degrades_but_wrong_domain_never_does (test_router.RouterTests.test_heat_failure_degrades_but_wrong_domain_never_does) ... Executing <Task finished name='Task-26' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+ok
+test_router_cold_exploration_and_event_failure (test_router.RouterTests.test_router_cold_exploration_and_event_failure) ... Executing <Task finished name='Task-31' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+ok
+test_router_expired_requires_explicit_evidence (test_router.RouterTests.test_router_expired_requires_explicit_evidence) ... Executing <Task finished name='Task-36' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.216 seconds
+Executing <Task finished name='Task-37' coro=<RouterTests.test_router_expired_requires_explicit_evidence() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:68> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.272 seconds
+ok
+test_router_exploration_slot_and_retrieved_does_not_heat (test_router.RouterTests.test_router_exploration_slot_and_retrieved_does_not_heat) ... Executing <Task finished name='Task-41' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.214 seconds
+Executing <Task finished name='Task-42' coro=<RouterTests.test_router_exploration_slot_and_retrieved_does_not_heat() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:101> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 2.216 seconds
+ok
+test_router_grant_failure_is_not_no_match (test_router.RouterTests.test_router_grant_failure_is_not_no_match) ... Executing <Task finished name='Task-46' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+ok
+test_router_late_revoke_discards_previously_read_hit (test_router.RouterTests.test_router_late_revoke_discards_previously_read_hit) ... Executing <Task finished name='Task-51' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.217 seconds
+Executing <Task finished name='Task-52' coro=<RouterTests.test_router_late_revoke_discards_previously_read_hit() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:77> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.349 seconds
+ok
+test_router_no_answer_and_invalid_budget (test_router.RouterTests.test_router_no_answer_and_invalid_budget) ... Executing <Task finished name='Task-56' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.223 seconds
+ok
+test_router_stale_and_unavailable_do_not_return_content (test_router.RouterTests.test_router_stale_and_unavailable_do_not_return_content) ... Executing <Task finished name='Task-61' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.214 seconds
+ok
+test_router_unapproved_revoked_and_pollution (test_router.RouterTests.test_router_unapproved_revoked_and_pollution) ... Executing <Task finished name='Task-66' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.216 seconds
+Executing <Task finished name='Task-67' coro=<RouterTests.test_router_unapproved_revoked_and_pollution() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:23> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.118 seconds
+ok
+test_search_contract_ignores_untrusted_content (test_router.RouterTests.test_search_contract_ignores_untrusted_content) ... Executing <Task finished name='Task-71' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+ok
+test_search_projects_the_current_read_without_second_backend_read (test_router.RouterTests.test_search_projects_the_current_read_without_second_backend_read) ... Executing <Task finished name='Task-76' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.215 seconds
+ok
+test_source_revocation_filters_derived_search_hit (test_router.RouterTests.test_source_revocation_filters_derived_search_hit) ... Executing <Task finished name='Task-81' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+Executing <Task finished name='Task-82' coro=<RouterTests.test_source_revocation_filters_derived_search_hit() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:160> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.328 seconds
+ok
+test_capture_and_distill_create_only_drafts_with_source_versions (test_wiki.WikiTests.test_capture_and_distill_create_only_drafts_with_source_versions) ... Executing <Task finished name='Task-86' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+Executing <Task finished name='Task-87' coro=<WikiTests.test_capture_and_distill_create_only_drafts_with_source_versions() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:113> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.195 seconds
+ok
+test_dependent_wiki_section_refuses_revoked_source (test_wiki.WikiTests.test_dependent_wiki_section_refuses_revoked_source) ... Executing <Task finished name='Task-91' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+Executing <Task finished name='Task-92' coro=<WikiTests.test_dependent_wiki_section_refuses_revoked_source() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:170> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.370 seconds
+ok
+test_external_change_and_backend_poison_are_refused (test_wiki.WikiTests.test_external_change_and_backend_poison_are_refused) ... Executing <Task finished name='Task-96' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.216 seconds
+ok
+test_fenced_headings_are_not_sections_and_duplicates_fail (test_wiki.WikiTests.test_fenced_headings_are_not_sections_and_duplicates_fail) ... Executing <Task finished name='Task-101' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.215 seconds
+ok
+test_invalid_revision_and_budget_are_refused (test_wiki.WikiTests.test_invalid_revision_and_budget_are_refused) ... Executing <Task finished name='Task-106' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.216 seconds
+ok
+test_invalid_target_and_generated_section_injection_refused (test_wiki.WikiTests.test_invalid_target_and_generated_section_injection_refused) ... Executing <Task finished name='Task-111' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.214 seconds
+ok
+test_missing_section_falls_back_to_approved_body (test_wiki.WikiTests.test_missing_section_falls_back_to_approved_body) ... Executing <Task finished name='Task-116' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.258 seconds
+Executing <Task finished name='Task-117' coro=<WikiTests.test_missing_section_falls_back_to_approved_body() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:82> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.254 seconds
+ok
+test_revocation_during_capture_preserves_unapproved_draft (test_wiki.WikiTests.test_revocation_during_capture_preserves_unapproved_draft) ... Executing <Task finished name='Task-121' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+Executing <Task finished name='Task-122' coro=<WikiTests.test_revocation_during_capture_preserves_unapproved_draft() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:139> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.129 seconds
+ok
+test_revoke_after_section_extraction_refuses_output (test_wiki.WikiTests.test_revoke_after_section_extraction_refuses_output) ... Executing <Task finished name='Task-126' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.214 seconds
+ok
+test_sections_have_distinct_hashes_and_provenance (test_wiki.WikiTests.test_sections_have_distinct_hashes_and_provenance) ... Executing <Task finished name='Task-131' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.217 seconds
+ok
+test_sensitive_source_cannot_be_downgraded (test_wiki.WikiTests.test_sensitive_source_cannot_be_downgraded) ... Executing <Task finished name='Task-136' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.217 seconds
+Executing <Task finished name='Task-137' coro=<WikiTests.test_sensitive_source_cannot_be_downgraded() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:150> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.233 seconds
+ok
+test_source_contract_and_versions_fail_before_create (test_wiki.WikiTests.test_source_contract_and_versions_fail_before_create) ... Executing <Task finished name='Task-141' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.218 seconds
+ok
+test_unapproved_and_revoked_never_return_sections (test_wiki.WikiTests.test_unapproved_and_revoked_never_return_sections) ... Executing <Task finished name='Task-146' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.215 seconds
+ok
+test_unhashable_public_inputs_are_structured_errors (test_wiki.WikiTests.test_unhashable_public_inputs_are_structured_errors) ... Executing <Task finished name='Task-151' coro=<WikiTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_wiki.py:19> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.215 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 14.217s
+
+OK

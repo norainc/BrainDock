@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-07T11:54:02.966949+00:00",
+  "raw_report_sha256": "e8474cfd34a8ae414223d3d2a40be984ae25dd7be510ccb2601d256cf0358749",
+  "checks": {
+    "original_completed": true,
+    "sources_still_match": true,
+    "all_output_copies_agree": true,
+    "warm_actual_approved_data": true,
+    "inflight_exact_safe_conflict": true,
+    "all_post_outputs_without_old_body_or_hash": true,
+    "barrier_actual_bm_sha_and_release": true,
+    "current_real_grant_is_v2": true,
+    "explicit_old_version_refused": true,
+    "four_current_sections_and_search_v2": true
+  },
+  "failed": 0,
+  "source_archive_sha256": "7964a46067227bcb42f713de73ede9d7c4ccb7b14dcb66e7882b3d0a0b2b9384",
+  "scope": "同机合成跨进程实际竞态独立核验；非模型、OS身份或周任务/G2认证。"
+}

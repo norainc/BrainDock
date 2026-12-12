@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "tool",
+    "read",
+    "../../outside.md",
+    "--project",
+    "g0-082523",
+    "--json",
+    "--local"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 1,
+  "elapsed_seconds": 6.561,
+  "stdout": "",
+  "stderr": "Error: {\"error\": \"NOT_FOUND\", \"message\": \"No note matches '../../outside.md' in project 'g0-082523'.\", \"try_instead\": \"bm_search(query='../../outside.md', project='g0-082523')\"}\n"
+}

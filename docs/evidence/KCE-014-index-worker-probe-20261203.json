@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-12-03T05:15:09.458869+00:00",
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\index-worker-20261203T051432",
+  "source_sha256": {
+    "docs/evidence/kce014_index_worker.py": "2b026751474116a823fc5163daef15020504579d26797e1a370dc8896838b954",
+    "docs/evidence/kce014_index_client.py": "08219eb305cad1b15d33f701c77389069bb4fba5567de6b5c6eca1e716021948",
+    "docs/evidence/kce014_index_probe.py": "54ff00a0e8a34b07f1f892428ec68ef48b91799601e704f61afff3be455693d9",
+    "packages/kce_core/publication/authority.py": "c1ba2356ededf9d4acdf2e6c643349a62bdd8773808cad36d9e8ee1bb81786d9",
+    "packages/kce_core/publication/io.py": "901081b8aa33511d6f5748f5e8fab7982a4697cc62bb4b6159861b049f81d124",
+    "packages/kce_core/adapters/basic_memory_cli.py": "67ff1cae227f7c752854fa6b425ae9cd50ca0d8eb596ac3e9939109a077a6014"
+  },
+  "checks": {
+    "first_index_real_read_exact": true,
+    "second_index_changed_read_exact": true,
+    "repeat_threads_do_not_accumulate": true,
+    "repeat_worker_closed": true,
+    "pending_external_edit_rejected": false,
+    "pending_external_bytes_preserved": true,
+    "pending_record_exists_and_quarantined": true,
+    "pending_not_active": true,
+    "pending_worker_closed": true,
+    "ignore_drift_refused": true,
+    "ignore_drift_preserved": true,
+    "failed_worker_closed": true,
+    "source_unchanged": true
+  },
+  "runs": [
+    {
+      "command": "project index main",
+      "number": 1,
+      "exit_code": 0,
+      "instance": "f00441e59d09473784309b83debe03bb",
+      "elapsed_seconds": 2.952537499999835,
+      "diagnostic": {
+        "bytes": 531,
+        "sha256": "d8697e4f1a5ef51a35bed6408b66b40793414ca3fc5c170584a222a0568f2c98",
+        "scope": "cumulative drained through reply; no raw log"
+      },
+      "remaining_threads": 2
+    },
+    {
+      "command": "project index main",
+      "number": 2,
+      "exit_code": 0,
+      "instance": "f00441e59d09473784309b83debe03bb",
+      "elapsed_seconds": 0.27135210000005827,
+      "diagnostic": {
+        "bytes": 1062,
+        "sha256": "3864cf5e0268cf59afe5cd644b7f136c0734269565c48412dc4b80ded586dc3a",
+        "scope": "cumulative drained through reply; no raw log"
+      },
+      "remaining_threads": 2
+    },
+    {
+      "command": "project index main",
+      "number": 1,
+      "exit_code": 0,
+      "instance": "73cc8274366743a09ece3a1f8874f82e",
+      "elapsed_seconds": 2.848769299999958,
+      "diagnostic": {
+        "bytes": 531,
+        "sha256": "d8697e4f1a5ef51a35bed6408b66b40793414ca3fc5c170584a222a0568f2c98",
+        "scope": "cumulative drained through reply; no raw log"
+      },
+      "remaining_threads": 2
+    }
+  ],
+  "failed": 1,
+  "scope": "测试专属隔离进程主线程重复官方CLI，真实第二次变更读回与pending外改保留；非生产常驻服务/1000次稳定性或权限认证"
+}

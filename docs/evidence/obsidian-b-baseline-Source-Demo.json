@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "show",
+    "HEAD:Source Demo.md"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop\\vault-b",
+  "exit_code": 0,
+  "elapsed_seconds": 0.069,
+  "stdout": "---\ntitle: Source Demo\nembed: false\n---\nSynthetic authorized source for G0.\n",
+  "stderr": ""
+}

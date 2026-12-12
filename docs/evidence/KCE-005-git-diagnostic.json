@@ -1,0 +1,23 @@
+{
+  "result": "KCEError",
+  "calls": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=nul",
+        "-C",
+        "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce005\\git-diagnostic-141813",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": " M .gitattributes\u0000 M .gitignore\u0000",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_exact_strict_byte_proof_skips_hooks_but_returns_fresh_object (test_publication_raw_validation.PublicationRawValidationTests.test_exact_strict_byte_proof_skips_hooks_but_returns_fresh_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CodeX\knowledge-capability-engine\tests\test_publication_raw_validation.py", line 63, in test_exact_strict_byte_proof_skips_hooks_but_returns_fresh_object
+    self.assertNotIn('object_pairs_hook', decoder.call_args_list[0].kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'object_pairs_hook' unexpectedly found in {'object_pairs_hook': <function validated_publication_json.<locals>.pairs at 0x0000024873F1CEA0>, 'parse_constant': <function validated_publication_json.<locals>.invalid_constant at 0x0000024873F1CF40>, 'parse_float': <function validated_publication_json.<locals>.finite_float at 0x0000024873F1CFE0>}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

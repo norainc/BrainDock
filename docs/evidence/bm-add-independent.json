@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "project",
+    "add",
+    "g0-082523",
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\vault-g0-082523",
+    "--local"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 7.194,
+  "stdout": "Project 'g0-082523' added successfully\n\nProject: g0-082523\n  Rebuilding full-text search index (project index)...\n  project index: 0 observed, 0 indexed, 0 failed, 0 deleted, 0 batches\n  0 stale search rows purged\n  done Full-text search index rebuilt\n  Building vector embeddings (incremental sync)...\n    Embedding entities... ----------------------------------------   0%\n  done Embeddings complete (index=sqlite-vec, \nmodel=FastEmbedEmbeddingProvider:bge-small-en-v1.5:384): 0 entities embedded, 0\nskipped, 0 errors, 0 with pending chunks\n\nReindex complete!\ng0-082523: indexed and settled — 0 notes from 0 files\n",
+  "stderr": ""
+}

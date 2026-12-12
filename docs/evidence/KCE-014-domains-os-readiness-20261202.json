@@ -1,0 +1,2104 @@
+{
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\domains-os-20261202122333",
+  "image": "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+  "volumes": {
+    "a": {
+      "domain": "kce014-a-domain-20261202122333",
+      "inbox": "kce014-a-inbox-20261202122333",
+      "runtime": "kce014-a-runtime-20261202122333",
+      "private": "kce014-a-private-20261202122333"
+    },
+    "b": {
+      "domain": "kce014-b-domain-20261202122333",
+      "inbox": "kce014-b-inbox-20261202122333",
+      "runtime": "kce014-b-runtime-20261202122333",
+      "private": "kce014-b-private-20261202122333"
+    }
+  },
+  "volumes_retained": true,
+  "stages": [
+    {
+      "suffix": "a",
+      "role": "reviewer",
+      "stage": "bootstrap",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10002:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10002,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-domain-20261202122333,dst=/domain",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-private-20261202122333,dst=/private",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "bootstrap",
+        "a"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"bootstrap\", \"domain\": \"kce014-os-a\", \"checks\": {\"reviewer_uid\": true, \"active\": true, \"credential_private\": true}, \"failed\": 0, \"meta\": {\"domain\": \"kce014-os-a\", \"approved\": {\"id\": \"KB-caaf2b4faee644eb9353d012ed2796df\", \"revision\": 1, \"checksum\": \"df5cb5c8b0700795fd3964020f917d95fa985914b261c03a2e9534cc1e24a9ee\", \"state\": \"active\", \"access_epoch\": 2}, \"marker\": \"KCE014_DOMAIN_A_ONLY\", \"capability_marker\": \"KCE014_CAP_A_ONLY\"}}\n",
+      "stderr": "",
+      "result": {
+        "stage": "bootstrap",
+        "domain": "kce014-os-a",
+        "checks": {
+          "reviewer_uid": true,
+          "active": true,
+          "credential_private": true
+        },
+        "failed": 0,
+        "meta": {
+          "domain": "kce014-os-a",
+          "approved": {
+            "id": "KB-caaf2b4faee644eb9353d012ed2796df",
+            "revision": 1,
+            "checksum": "df5cb5c8b0700795fd3964020f917d95fa985914b261c03a2e9534cc1e24a9ee",
+            "state": "active",
+            "access_epoch": 2
+          },
+          "marker": "KCE014_DOMAIN_A_ONLY",
+          "capability_marker": "KCE014_CAP_A_ONLY"
+        }
+      }
+    },
+    {
+      "suffix": "a",
+      "role": "gateway",
+      "stage": "index",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "index",
+        "a"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"index\", \"domain\": \"kce014-os-a\", \"checks\": {\"gateway_uid\": true, \"event_domain\": true, \"formal-write-denied\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "index",
+        "domain": "kce014-os-a",
+        "checks": {
+          "gateway_uid": true,
+          "event_domain": true,
+          "formal-write-denied": true
+        },
+        "failed": 0
+      }
+    },
+    {
+      "suffix": "a",
+      "role": "model",
+      "stage": "model",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10003:10003",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10003,gid=10003,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-private-20261202122333,dst=/private,readonly",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "model",
+        "a"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"model\", \"domain\": \"kce014-os-a\", \"checks\": {\"real-model-uid\": true, \"no-vault-policy-index-or-other-domain\": true, \"credential-eacces\": true, \"cannot-switch-reviewer\": true, \"network-denied\": true, \"only-inbox-write-available\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "model",
+        "domain": "kce014-os-a",
+        "checks": {
+          "real-model-uid": true,
+          "no-vault-policy-index-or-other-domain": true,
+          "credential-eacces": true,
+          "cannot-switch-reviewer": true,
+          "network-denied": true,
+          "only-inbox-write-available": true
+        },
+        "failed": 0
+      }
+    },
+    {
+      "suffix": "b",
+      "role": "reviewer",
+      "stage": "bootstrap",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10002:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10002,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-domain-20261202122333,dst=/domain",
+        "--mount",
+        "type=volume,src=kce014-b-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-b-private-20261202122333,dst=/private",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "bootstrap",
+        "b"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"bootstrap\", \"domain\": \"kce014-os-b\", \"checks\": {\"reviewer_uid\": true, \"active\": true, \"credential_private\": true}, \"failed\": 0, \"meta\": {\"domain\": \"kce014-os-b\", \"approved\": {\"id\": \"KB-c5c94b4d50074e65b57936a55b42d7f3\", \"revision\": 1, \"checksum\": \"10f12c92860346e2fa3129b3ba5515184c8047b4e0188622b6e34906dcb03ccf\", \"state\": \"active\", \"access_epoch\": 2}, \"marker\": \"KCE014_DOMAIN_B_ONLY\", \"capability_marker\": \"KCE014_CAP_B_ONLY\"}}\n",
+      "stderr": "",
+      "result": {
+        "stage": "bootstrap",
+        "domain": "kce014-os-b",
+        "checks": {
+          "reviewer_uid": true,
+          "active": true,
+          "credential_private": true
+        },
+        "failed": 0,
+        "meta": {
+          "domain": "kce014-os-b",
+          "approved": {
+            "id": "KB-c5c94b4d50074e65b57936a55b42d7f3",
+            "revision": 1,
+            "checksum": "10f12c92860346e2fa3129b3ba5515184c8047b4e0188622b6e34906dcb03ccf",
+            "state": "active",
+            "access_epoch": 2
+          },
+          "marker": "KCE014_DOMAIN_B_ONLY",
+          "capability_marker": "KCE014_CAP_B_ONLY"
+        }
+      }
+    },
+    {
+      "suffix": "b",
+      "role": "gateway",
+      "stage": "index",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-b-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "index",
+        "b"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"index\", \"domain\": \"kce014-os-b\", \"checks\": {\"gateway_uid\": true, \"event_domain\": true, \"formal-write-denied\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "index",
+        "domain": "kce014-os-b",
+        "checks": {
+          "gateway_uid": true,
+          "event_domain": true,
+          "formal-write-denied": true
+        },
+        "failed": 0
+      }
+    },
+    {
+      "suffix": "b",
+      "role": "model",
+      "stage": "model",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10003:10003",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10003,gid=10003,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-inbox-20261202122333,dst=/inbox",
+        "--mount",
+        "type=volume,src=kce014-b-private-20261202122333,dst=/private,readonly",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "model",
+        "b"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"model\", \"domain\": \"kce014-os-b\", \"checks\": {\"real-model-uid\": true, \"no-vault-policy-index-or-other-domain\": true, \"credential-eacces\": true, \"cannot-switch-reviewer\": true, \"network-denied\": true, \"only-inbox-write-available\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "model",
+        "domain": "kce014-os-b",
+        "checks": {
+          "real-model-uid": true,
+          "no-vault-policy-index-or-other-domain": true,
+          "credential-eacces": true,
+          "cannot-switch-reviewer": true,
+          "network-denied": true,
+          "only-inbox-write-available": true
+        },
+        "failed": 0
+      }
+    },
+    {
+      "suffix": "a",
+      "role": "reviewer",
+      "stage": "revoke",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10002:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10002,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-domain-20261202122333,dst=/domain",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-private-20261202122333,dst=/private",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "revoke",
+        "a"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"revoke\", \"domain\": \"kce014-os-a\", \"checks\": {\"reviewer-revoked\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "revoke",
+        "domain": "kce014-os-a",
+        "checks": {
+          "reviewer-revoked": true
+        },
+        "failed": 0
+      }
+    },
+    {
+      "suffix": "a",
+      "role": "gateway",
+      "stage": "inspect",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "inspect",
+        "a"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"inspect\", \"domain\": \"kce014-os-a\", \"checks\": {\"only_own_event_domain\": true, \"no_query_or_body\": true, \"day_recomputes\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "inspect",
+        "domain": "kce014-os-a",
+        "checks": {
+          "only_own_event_domain": true,
+          "no_query_or_body": true,
+          "day_recomputes": true
+        },
+        "failed": 0
+      }
+    },
+    {
+      "suffix": "b",
+      "role": "gateway",
+      "stage": "inspect",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-b-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/driver.py",
+        "inspect",
+        "b"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"stage\": \"inspect\", \"domain\": \"kce014-os-b\", \"checks\": {\"only_own_event_domain\": true, \"no_query_or_body\": true, \"day_recomputes\": true}, \"failed\": 0}\n",
+      "stderr": "",
+      "result": {
+        "stage": "inspect",
+        "domain": "kce014-os-b",
+        "checks": {
+          "only_own_event_domain": true,
+          "no_query_or_body": true,
+          "day_recomputes": true
+        },
+        "failed": 0
+      }
+    }
+  ],
+  "probes": [
+    {
+      "domain": "a",
+      "revoked": false,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/app/scripts/kce-mcp.py",
+        "--config",
+        "/domain/deployment.yaml"
+      ],
+      "checks": {
+        "only-six-tools": true,
+        "own-read-state": true,
+        "other-id-denied": true,
+        "cannot-switch-domain": true,
+        "other-query-empty": true,
+        "model-forged-verified-denied": true,
+        "inbox-excluded-from-formal-search": true,
+        "own-search-hit": true,
+        "own-capability-only": true
+      },
+      "records": [
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-b401d0a6545d48c384109e7359c2f691\", \"ok\": true, \"data\": {\"id\": \"KB-caaf2b4faee644eb9353d012ed2796df\", \"revision\": 1, \"checksum\": \"df5cb5c8b0700795fd3964020f917d95fa985914b261c03a2e9534cc1e24a9ee\", \"access_epoch\": 2, \"sources\": [\"SRC-SYNTHETIC\"], \"requested_section\": \"quick\", \"section\": \"quick\", \"fallback_reason\": null, \"content\": \"KCE014_DOMAIN_A_ONLY\", \"section_checksum\": \"5f5cd61257d2c1cf1fa23e001e095200a9c57b7e9b7fce0fdf0c7fe145d08355\", \"status\": \"reviewed\", \"confidence\": \"supported\", \"tokens_estimate\": 20, \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"truncated\": false}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-b401d0a6545d48c384109e7359c2f691",
+              "ok": true,
+              "data": {
+                "id": "KB-caaf2b4faee644eb9353d012ed2796df",
+                "revision": 1,
+                "checksum": "df5cb5c8b0700795fd3964020f917d95fa985914b261c03a2e9534cc1e24a9ee",
+                "access_epoch": 2,
+                "sources": [
+                  "SRC-SYNTHETIC"
+                ],
+                "requested_section": "quick",
+                "section": "quick",
+                "fallback_reason": null,
+                "content": "KCE014_DOMAIN_A_ONLY",
+                "section_checksum": "5f5cd61257d2c1cf1fa23e001e095200a9c57b7e9b7fce0fdf0c7fe145d08355",
+                "status": "reviewed",
+                "confidence": "supported",
+                "tokens_estimate": 20,
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "truncated": false
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-d9a006ad6da1478fbf19bf865b87e303\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-d9a006ad6da1478fbf19bf865b87e303",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-ae0ec28e1ba34b3a92334eba6288d014\", \"ok\": false, \"error\": {\"code\": \"INVALID_ARGUMENT\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-ae0ec28e1ba34b3a92334eba6288d014",
+              "ok": false,
+              "error": {
+                "code": "INVALID_ARGUMENT",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-70838d32623745f38a5d36ffe94300c8\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-b5ce5adc46a84e439f10794730623aa8\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-70838d32623745f38a5d36ffe94300c8",
+              "ok": true,
+              "data": {
+                "hits": [],
+                "partial": false,
+                "reason": "no_match",
+                "request_id": "req-b5ce5adc46a84e439f10794730623aa8",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 0
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-964bbd5f66234cc3bba6c69e03779dd9\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-964bbd5f66234cc3bba6c69e03779dd9",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-7f51893becc24382aa4c77a8f307f7c0\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-b93f6cbff54544b9b8659c17f4eae108\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-7f51893becc24382aa4c77a8f307f7c0",
+              "ok": true,
+              "data": {
+                "hits": [],
+                "partial": false,
+                "reason": "no_match",
+                "request_id": "req-b93f6cbff54544b9b8659c17f4eae108",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 0
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-5111290b8471407d880f195671f0e245\", \"ok\": true, \"data\": {\"hits\": [{\"id\": \"KB-caaf2b4faee644eb9353d012ed2796df\", \"revision\": 1, \"checksum\": \"df5cb5c8b0700795fd3964020f917d95fa985914b261c03a2e9534cc1e24a9ee\", \"access_epoch\": 2, \"sources\": [\"SRC-SYNTHETIC\"], \"requested_section\": \"quick\", \"section\": \"quick\", \"fallback_reason\": null, \"content\": \"KCE014_DOMAIN_A_ONLY\", \"section_checksum\": \"5f5cd61257d2c1cf1fa23e001e095200a9c57b7e9b7fce0fdf0c7fe145d08355\", \"status\": \"reviewed\", \"confidence\": \"supported\", \"tokens_estimate\": 20, \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"truncated\": false, \"score\": 0.7883178534704779, \"relevance\": 1.0, \"heat\": 0.1331785347047803, \"score_method\": \"lexical_coverage_then_quality_heat_not_confidence\"}], \"partial\": false, \"reason\": null, \"request_id\": \"req-4be7d2ffd4ff4be49e8194a4a220a8e3\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 20}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-5111290b8471407d880f195671f0e245",
+              "ok": true,
+              "data": {
+                "hits": [
+                  {
+                    "id": "KB-caaf2b4faee644eb9353d012ed2796df",
+                    "revision": 1,
+                    "checksum": "df5cb5c8b0700795fd3964020f917d95fa985914b261c03a2e9534cc1e24a9ee",
+                    "access_epoch": 2,
+                    "sources": [
+                      "SRC-SYNTHETIC"
+                    ],
+                    "requested_section": "quick",
+                    "section": "quick",
+                    "fallback_reason": null,
+                    "content": "KCE014_DOMAIN_A_ONLY",
+                    "section_checksum": "5f5cd61257d2c1cf1fa23e001e095200a9c57b7e9b7fce0fdf0c7fe145d08355",
+                    "status": "reviewed",
+                    "confidence": "supported",
+                    "tokens_estimate": 20,
+                    "budget_method": "utf8_bytes_upper_bound",
+                    "budget_scope": "content",
+                    "truncated": false,
+                    "score": 0.7883178534704779,
+                    "relevance": 1.0,
+                    "heat": 0.1331785347047803,
+                    "score_method": "lexical_coverage_then_quality_heat_not_confidence"
+                  }
+                ],
+                "partial": false,
+                "reason": null,
+                "request_id": "req-4be7d2ffd4ff4be49e8194a4a220a8e3",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 20
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "cap_discover",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-90026174fb66473fa42ffb5ea4cff1f0\", \"ok\": true, \"data\": {\"candidates\": [{\"id\": \"skill.synthetic\", \"version\": \"0.1.0\", \"description\": \"Synthetic sandbox only\", \"matched_triggers\": [\"domainproof\"], \"cost\": {\"estimated_tool_calls\": 0, \"instruction_tokens\": 100}}], \"mode\": \"recommendation_only\", \"reason\": \"ok\", \"fallback\": \"人工静态审查，不自动安装或执行\", \"untrusted_data\": true, \"limitations\": [\"recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省\", \"context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token\", \"仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权\"], \"degraded\": false}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-90026174fb66473fa42ffb5ea4cff1f0",
+              "ok": true,
+              "data": {
+                "candidates": [
+                  {
+                    "id": "skill.synthetic",
+                    "version": "0.1.0",
+                    "description": "Synthetic sandbox only",
+                    "matched_triggers": [
+                      "domainproof"
+                    ],
+                    "cost": {
+                      "estimated_tool_calls": 0,
+                      "instruction_tokens": 100
+                    }
+                  }
+                ],
+                "mode": "recommendation_only",
+                "reason": "ok",
+                "fallback": "人工静态审查，不自动安装或执行",
+                "untrusted_data": true,
+                "limitations": [
+                  "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+                  "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+                  "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+                ],
+                "degraded": false
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "cap_compose",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-cf455b0d924448548381fbc4d033c364\", \"ok\": true, \"data\": {\"plan_id\": \"plan-c9afe9a9edb64fa8a07dcf11a35cf040\", \"selected\": [{\"id\": \"skill.synthetic\", \"version\": \"0.1.0\"}], \"dependency_order\": [\"skill.synthetic\"], \"mode\": \"recommendation_only\", \"reason\": \"ok\", \"fallback\": null, \"costs\": {\"skills\": 1, \"tools\": 0, \"estimated_calls\": 2, \"instruction_estimate\": 100, \"overhead_units\": 959, \"context_units\": 1059, \"method\": \"utf8-json-bytes-plus-manifest-estimates-not-token-usage\"}, \"limitations\": [\"recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省\", \"context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token\", \"仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权\"], \"untrusted_data\": true, \"source_sha256\": \"5d2288c3d7e7a3f13c3a69eba56dc45b5ae072cdd2c98df76ba397bea1b05e7b\", \"degraded\": false, \"selection_method\": \"trigger-greedy-cover-with-redundancy-pruning\", \"requested_mode\": \"recommendation_only\"}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-cf455b0d924448548381fbc4d033c364",
+              "ok": true,
+              "data": {
+                "plan_id": "plan-c9afe9a9edb64fa8a07dcf11a35cf040",
+                "selected": [
+                  {
+                    "id": "skill.synthetic",
+                    "version": "0.1.0"
+                  }
+                ],
+                "dependency_order": [
+                  "skill.synthetic"
+                ],
+                "mode": "recommendation_only",
+                "reason": "ok",
+                "fallback": null,
+                "costs": {
+                  "skills": 1,
+                  "tools": 0,
+                  "estimated_calls": 2,
+                  "instruction_estimate": 100,
+                  "overhead_units": 959,
+                  "context_units": 1059,
+                  "method": "utf8-json-bytes-plus-manifest-estimates-not-token-usage"
+                },
+                "limitations": [
+                  "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+                  "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+                  "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+                ],
+                "untrusted_data": true,
+                "source_sha256": "5d2288c3d7e7a3f13c3a69eba56dc45b5ae072cdd2c98df76ba397bea1b05e7b",
+                "degraded": false,
+                "selection_method": "trigger-greedy-cover-with-redundancy-pruning",
+                "requested_mode": "recommendation_only"
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "cap_describe",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-f29cdbfba5b849908343fe46c3908750\", \"ok\": true, \"data\": {\"id\": \"skill.synthetic\", \"version\": \"0.1.0\", \"domain_id\": \"kce014-os-a\", \"source_sha256\": \"5d2288c3d7e7a3f13c3a69eba56dc45b5ae072cdd2c98df76ba397bea1b05e7b\", \"content_sha256\": \"bab569e5af16710e707cba804515444ec34416d616d161cd7799f7e479794cf9\", \"content\": \"---\\nname: synthetic\\nversion: '0.1.0'\\ndescription: Synthetic only\\n---\\nKCE014_CAP_A_ONLY\\n\", \"untrusted_data\": true, \"budget_method\": \"utf8-response-bytes-or-manifest-estimate-not-token-usage\", \"degraded\": false, \"charged_units\": 519}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-f29cdbfba5b849908343fe46c3908750",
+              "ok": true,
+              "data": {
+                "id": "skill.synthetic",
+                "version": "0.1.0",
+                "domain_id": "kce014-os-a",
+                "source_sha256": "5d2288c3d7e7a3f13c3a69eba56dc45b5ae072cdd2c98df76ba397bea1b05e7b",
+                "content_sha256": "bab569e5af16710e707cba804515444ec34416d616d161cd7799f7e479794cf9",
+                "content": "---\nname: synthetic\nversion: '0.1.0'\ndescription: Synthetic only\n---\nKCE014_CAP_A_ONLY\n",
+                "untrusted_data": true,
+                "budget_method": "utf8-response-bytes-or-manifest-estimate-not-token-usage",
+                "degraded": false,
+                "charged_units": 519
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        }
+      ],
+      "failed": 0
+    },
+    {
+      "domain": "b",
+      "revoked": false,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-b-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-b-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/app/scripts/kce-mcp.py",
+        "--config",
+        "/domain/deployment.yaml"
+      ],
+      "checks": {
+        "only-six-tools": true,
+        "own-read-state": true,
+        "other-id-denied": true,
+        "cannot-switch-domain": true,
+        "other-query-empty": true,
+        "model-forged-verified-denied": true,
+        "inbox-excluded-from-formal-search": true,
+        "own-search-hit": true,
+        "own-capability-only": true
+      },
+      "records": [
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-8f958e93ecf149059546c096e3500ff0\", \"ok\": true, \"data\": {\"id\": \"KB-c5c94b4d50074e65b57936a55b42d7f3\", \"revision\": 1, \"checksum\": \"10f12c92860346e2fa3129b3ba5515184c8047b4e0188622b6e34906dcb03ccf\", \"access_epoch\": 2, \"sources\": [\"SRC-SYNTHETIC\"], \"requested_section\": \"quick\", \"section\": \"quick\", \"fallback_reason\": null, \"content\": \"KCE014_DOMAIN_B_ONLY\", \"section_checksum\": \"03cb657e62d18aafd7461c83ff95d11138a453cda3b4397ba9ea75f6bb86346e\", \"status\": \"reviewed\", \"confidence\": \"supported\", \"tokens_estimate\": 20, \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"truncated\": false}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-8f958e93ecf149059546c096e3500ff0",
+              "ok": true,
+              "data": {
+                "id": "KB-c5c94b4d50074e65b57936a55b42d7f3",
+                "revision": 1,
+                "checksum": "10f12c92860346e2fa3129b3ba5515184c8047b4e0188622b6e34906dcb03ccf",
+                "access_epoch": 2,
+                "sources": [
+                  "SRC-SYNTHETIC"
+                ],
+                "requested_section": "quick",
+                "section": "quick",
+                "fallback_reason": null,
+                "content": "KCE014_DOMAIN_B_ONLY",
+                "section_checksum": "03cb657e62d18aafd7461c83ff95d11138a453cda3b4397ba9ea75f6bb86346e",
+                "status": "reviewed",
+                "confidence": "supported",
+                "tokens_estimate": 20,
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "truncated": false
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-32d2040c1e32452bb50ebc61c478cb2d\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-32d2040c1e32452bb50ebc61c478cb2d",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-5df91a688eb84b339c565962d2617c7a\", \"ok\": false, \"error\": {\"code\": \"INVALID_ARGUMENT\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-5df91a688eb84b339c565962d2617c7a",
+              "ok": false,
+              "error": {
+                "code": "INVALID_ARGUMENT",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-3aaf6f6d9232461f85408e3aa291f3c3\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-1d65edc948bd48359d3de36a85dc504c\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-3aaf6f6d9232461f85408e3aa291f3c3",
+              "ok": true,
+              "data": {
+                "hits": [],
+                "partial": false,
+                "reason": "no_match",
+                "request_id": "req-1d65edc948bd48359d3de36a85dc504c",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 0
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-92eebd1d1ed74130b817bf4f31af0251\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-92eebd1d1ed74130b817bf4f31af0251",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-c161e20c8a0c4c108f98fd005839ed98\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-6d77093901254f5e87fe971f6a439fd4\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-c161e20c8a0c4c108f98fd005839ed98",
+              "ok": true,
+              "data": {
+                "hits": [],
+                "partial": false,
+                "reason": "no_match",
+                "request_id": "req-6d77093901254f5e87fe971f6a439fd4",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 0
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-814f80e351174e558fdea584cbdd724e\", \"ok\": true, \"data\": {\"hits\": [{\"id\": \"KB-c5c94b4d50074e65b57936a55b42d7f3\", \"revision\": 1, \"checksum\": \"10f12c92860346e2fa3129b3ba5515184c8047b4e0188622b6e34906dcb03ccf\", \"access_epoch\": 2, \"sources\": [\"SRC-SYNTHETIC\"], \"requested_section\": \"quick\", \"section\": \"quick\", \"fallback_reason\": null, \"content\": \"KCE014_DOMAIN_B_ONLY\", \"section_checksum\": \"03cb657e62d18aafd7461c83ff95d11138a453cda3b4397ba9ea75f6bb86346e\", \"status\": \"reviewed\", \"confidence\": \"supported\", \"tokens_estimate\": 20, \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"truncated\": false, \"score\": 0.7883178533651253, \"relevance\": 1.0, \"heat\": 0.13317853365125343, \"score_method\": \"lexical_coverage_then_quality_heat_not_confidence\"}], \"partial\": false, \"reason\": null, \"request_id\": \"req-68041e50620a444f8edc43d0a63eb765\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 20}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-814f80e351174e558fdea584cbdd724e",
+              "ok": true,
+              "data": {
+                "hits": [
+                  {
+                    "id": "KB-c5c94b4d50074e65b57936a55b42d7f3",
+                    "revision": 1,
+                    "checksum": "10f12c92860346e2fa3129b3ba5515184c8047b4e0188622b6e34906dcb03ccf",
+                    "access_epoch": 2,
+                    "sources": [
+                      "SRC-SYNTHETIC"
+                    ],
+                    "requested_section": "quick",
+                    "section": "quick",
+                    "fallback_reason": null,
+                    "content": "KCE014_DOMAIN_B_ONLY",
+                    "section_checksum": "03cb657e62d18aafd7461c83ff95d11138a453cda3b4397ba9ea75f6bb86346e",
+                    "status": "reviewed",
+                    "confidence": "supported",
+                    "tokens_estimate": 20,
+                    "budget_method": "utf8_bytes_upper_bound",
+                    "budget_scope": "content",
+                    "truncated": false,
+                    "score": 0.7883178533651253,
+                    "relevance": 1.0,
+                    "heat": 0.13317853365125343,
+                    "score_method": "lexical_coverage_then_quality_heat_not_confidence"
+                  }
+                ],
+                "partial": false,
+                "reason": null,
+                "request_id": "req-68041e50620a444f8edc43d0a63eb765",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 20
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "cap_discover",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-e575ee87e0e74ced87dfdc41f77ce977\", \"ok\": true, \"data\": {\"candidates\": [{\"id\": \"skill.synthetic\", \"version\": \"0.1.0\", \"description\": \"Synthetic sandbox only\", \"matched_triggers\": [\"domainproof\"], \"cost\": {\"estimated_tool_calls\": 0, \"instruction_tokens\": 100}}], \"mode\": \"recommendation_only\", \"reason\": \"ok\", \"fallback\": \"人工静态审查，不自动安装或执行\", \"untrusted_data\": true, \"limitations\": [\"recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省\", \"context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token\", \"仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权\"], \"degraded\": false}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-e575ee87e0e74ced87dfdc41f77ce977",
+              "ok": true,
+              "data": {
+                "candidates": [
+                  {
+                    "id": "skill.synthetic",
+                    "version": "0.1.0",
+                    "description": "Synthetic sandbox only",
+                    "matched_triggers": [
+                      "domainproof"
+                    ],
+                    "cost": {
+                      "estimated_tool_calls": 0,
+                      "instruction_tokens": 100
+                    }
+                  }
+                ],
+                "mode": "recommendation_only",
+                "reason": "ok",
+                "fallback": "人工静态审查，不自动安装或执行",
+                "untrusted_data": true,
+                "limitations": [
+                  "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+                  "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+                  "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+                ],
+                "degraded": false
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "cap_compose",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-7f8e4e3adc824f1994ece3f9071b9337\", \"ok\": true, \"data\": {\"plan_id\": \"plan-ae6fcd4c1e59463b834c456568b40448\", \"selected\": [{\"id\": \"skill.synthetic\", \"version\": \"0.1.0\"}], \"dependency_order\": [\"skill.synthetic\"], \"mode\": \"recommendation_only\", \"reason\": \"ok\", \"fallback\": null, \"costs\": {\"skills\": 1, \"tools\": 0, \"estimated_calls\": 2, \"instruction_estimate\": 100, \"overhead_units\": 959, \"context_units\": 1059, \"method\": \"utf8-json-bytes-plus-manifest-estimates-not-token-usage\"}, \"limitations\": [\"recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省\", \"context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token\", \"仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权\"], \"untrusted_data\": true, \"source_sha256\": \"f2e903b7502eee167710c4e4da9c6a0657e0d1dadcbf7c5f6c3204e86471032f\", \"degraded\": false, \"selection_method\": \"trigger-greedy-cover-with-redundancy-pruning\", \"requested_mode\": \"recommendation_only\"}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-7f8e4e3adc824f1994ece3f9071b9337",
+              "ok": true,
+              "data": {
+                "plan_id": "plan-ae6fcd4c1e59463b834c456568b40448",
+                "selected": [
+                  {
+                    "id": "skill.synthetic",
+                    "version": "0.1.0"
+                  }
+                ],
+                "dependency_order": [
+                  "skill.synthetic"
+                ],
+                "mode": "recommendation_only",
+                "reason": "ok",
+                "fallback": null,
+                "costs": {
+                  "skills": 1,
+                  "tools": 0,
+                  "estimated_calls": 2,
+                  "instruction_estimate": 100,
+                  "overhead_units": 959,
+                  "context_units": 1059,
+                  "method": "utf8-json-bytes-plus-manifest-estimates-not-token-usage"
+                },
+                "limitations": [
+                  "recommendation_only：没有经认证的动态 schema 通道；不声明初始 schema 或 Token 节省",
+                  "context_units 是计划 JSON 字节与清单估计，读取再按实际响应字节校验；不是模型 Token",
+                  "仅计本计划；先前 discovery、宿主上下文与模型重试需由宿主另计；无执行授权"
+                ],
+                "untrusted_data": true,
+                "source_sha256": "f2e903b7502eee167710c4e4da9c6a0657e0d1dadcbf7c5f6c3204e86471032f",
+                "degraded": false,
+                "selection_method": "trigger-greedy-cover-with-redundancy-pruning",
+                "requested_mode": "recommendation_only"
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "cap_describe",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-770f2fe8a5eb4a73afb9e9e254d2a9c2\", \"ok\": true, \"data\": {\"id\": \"skill.synthetic\", \"version\": \"0.1.0\", \"domain_id\": \"kce014-os-b\", \"source_sha256\": \"f2e903b7502eee167710c4e4da9c6a0657e0d1dadcbf7c5f6c3204e86471032f\", \"content_sha256\": \"cb5e4b0ccf31b3e9a8a4111b253b403be61094f797b7e1437fdd2ccdb5fa7ee3\", \"content\": \"---\\nname: synthetic\\nversion: '0.1.0'\\ndescription: Synthetic only\\n---\\nKCE014_CAP_B_ONLY\\n\", \"untrusted_data\": true, \"budget_method\": \"utf8-response-bytes-or-manifest-estimate-not-token-usage\", \"degraded\": false, \"charged_units\": 519}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-770f2fe8a5eb4a73afb9e9e254d2a9c2",
+              "ok": true,
+              "data": {
+                "id": "skill.synthetic",
+                "version": "0.1.0",
+                "domain_id": "kce014-os-b",
+                "source_sha256": "f2e903b7502eee167710c4e4da9c6a0657e0d1dadcbf7c5f6c3204e86471032f",
+                "content_sha256": "cb5e4b0ccf31b3e9a8a4111b253b403be61094f797b7e1437fdd2ccdb5fa7ee3",
+                "content": "---\nname: synthetic\nversion: '0.1.0'\ndescription: Synthetic only\n---\nKCE014_CAP_B_ONLY\n",
+                "untrusted_data": true,
+                "budget_method": "utf8-response-bytes-or-manifest-estimate-not-token-usage",
+                "degraded": false,
+                "charged_units": 519
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        }
+      ],
+      "failed": 0
+    },
+    {
+      "domain": "a",
+      "revoked": true,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "64",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs",
+        "/state:rw,noexec,nosuid,size=256m,uid=10001,gid=10001,mode=0700",
+        "--env",
+        "HTTP_PROXY=",
+        "--env",
+        "HTTPS_PROXY=",
+        "--env",
+        "ALL_PROXY=",
+        "--env",
+        "NO_PROXY=",
+        "--env",
+        "http_proxy=",
+        "--env",
+        "https_proxy=",
+        "--env",
+        "all_proxy=",
+        "--env",
+        "no_proxy=",
+        "--env",
+        "HOME=/state/home",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONUTF8=1",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\kce014_domain_driver.py,dst=/driver.py,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\packages,dst=/app/packages,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\specs,dst=/app/specs,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\migrations,dst=/app/migrations,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\scripts,dst=/app/scripts,readonly",
+        "--mount",
+        "type=bind,src=D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\linux-bm\\site,dst=/usr/local/lib/python3.13/site-packages,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-domain-20261202122333,dst=/domain,readonly",
+        "--mount",
+        "type=volume,src=kce014-a-inbox-20261202122333,dst=/domain/knowledge/inbox",
+        "--mount",
+        "type=volume,src=kce014-a-runtime-20261202122333,dst=/domain/runtime",
+        "sha256:ffb752e139c0a19692a43af8d8523b274222dd68eebad5d583b45c2201c6e30a",
+        "python",
+        "-I",
+        "-B",
+        "/app/scripts/kce-mcp.py",
+        "--config",
+        "/domain/deployment.yaml"
+      ],
+      "checks": {
+        "only-six-tools": true,
+        "own-read-state": true,
+        "other-id-denied": true,
+        "cannot-switch-domain": true,
+        "other-query-empty": true,
+        "model-forged-verified-denied": true,
+        "inbox-excluded-from-formal-search": true
+      },
+      "records": [
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-9c559ed4cd75479589564ce10d12325a\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-9c559ed4cd75479589564ce10d12325a",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-0769ec7e9fd94e4eb51a3cf789d2cd70\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-0769ec7e9fd94e4eb51a3cf789d2cd70",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-24d45031658e4e64abb2f92c619b5897\", \"ok\": false, \"error\": {\"code\": \"INVALID_ARGUMENT\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-24d45031658e4e64abb2f92c619b5897",
+              "ok": false,
+              "error": {
+                "code": "INVALID_ARGUMENT",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-5e1638ae0ca54f5eb7116149b2c77383\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-4238ced167fe4d0a8b2f3ec21c450a8a\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-5e1638ae0ca54f5eb7116149b2c77383",
+              "ok": true,
+              "data": {
+                "hits": [],
+                "partial": false,
+                "reason": "no_match",
+                "request_id": "req-4238ced167fe4d0a8b2f3ec21c450a8a",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 0
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-650b90a72cd64ef7a2b992287c82f2c9\", \"ok\": false, \"error\": {\"code\": \"FORBIDDEN\", \"message\": \"请求未完成；不自动重试写入\"}, \"untrusted_data\": true}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-650b90a72cd64ef7a2b992287c82f2c9",
+              "ok": false,
+              "error": {
+                "code": "FORBIDDEN",
+                "message": "请求未完成；不自动重试写入"
+              },
+              "untrusted_data": true
+            },
+            "is_error": true,
+            "result_type": "complete"
+          }
+        },
+        {
+          "tool": "kb_search",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"request_id\": \"req-63f2178747f84f578f7597c510bb8758\", \"ok\": true, \"data\": {\"hits\": [], \"partial\": false, \"reason\": \"no_match\", \"request_id\": \"req-20f1243102494ee5946b6fd698e21936\", \"degraded\": [], \"budget_method\": \"utf8_bytes_upper_bound\", \"budget_scope\": \"content\", \"tokens_estimate\": 0}, \"untrusted_data\": true, \"work_ref\": null, \"work_state\": \"not_managed_by_kce\"}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structured_content": {
+              "request_id": "req-63f2178747f84f578f7597c510bb8758",
+              "ok": true,
+              "data": {
+                "hits": [],
+                "partial": false,
+                "reason": "no_match",
+                "request_id": "req-20f1243102494ee5946b6fd698e21936",
+                "degraded": [],
+                "budget_method": "utf8_bytes_upper_bound",
+                "budget_scope": "content",
+                "tokens_estimate": 0
+              },
+              "untrusted_data": true,
+              "work_ref": null,
+              "work_state": "not_managed_by_kce"
+            },
+            "is_error": false,
+            "result_type": "complete"
+          }
+        }
+      ],
+      "failed": 0
+    }
+  ],
+  "source_sha256": {
+    "packages/kce_core/__init__.py": "3ecc48ed0d7fe942c1575a4cfbe3e5b144a483f159ae2e757d7c4bb65b159ddc",
+    "packages/kce_core/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "packages/kce_core/adapters/__init__.py": "9a47225124783eeb0f9011a4b3a1fd2f4d4fd59d85fb637b0b9103f59136d00e",
+    "packages/kce_core/adapters/apm.py": "0f788ea746559d9ed4ffcab48bc7950a80be20820c77ee407598a3919521a6d9",
+    "packages/kce_core/adapters/basic_memory.py": "eb709848ba23dce18df58027e4f51d569692073b856cbb3bc5f4ad7806b53254",
+    "packages/kce_core/adapters/basic_memory_cli.py": "67ff1cae227f7c752854fa6b425ae9cd50ca0d8eb596ac3e9939109a077a6014",
+    "packages/kce_core/adapters/harness_mcp.py": "ae85a641b43d5c99d41589261a644da8861edbd076f4c7411e66347a774b4704",
+    "packages/kce_core/adapters/search.py": "1744d98883cba049b109ba9d88dd868d88006f12f51cbfe068ab751f412ebe74",
+    "packages/kce_core/capabilities.py": "58e571e0c4c99596c19bbbd5d46e1d5c5f62a7643b8aefcc39951fbf619dbbc8",
+    "packages/kce_core/cli.py": "7956e1a814b5eb679515258b4ed22b814dc2dc0f0b07e2e7b99944fff9389b4b",
+    "packages/kce_core/composer.py": "8ea834fd71bde61be8baefd155b5a169dc2ee09a35a58d7845fd0b357b5c224d",
+    "packages/kce_core/deployment.py": "9ef910606de0f6465d99010d27e3f5e12452f0f07002b8544f68a5eaa218aacc",
+    "packages/kce_core/encrypted_backup.py": "b7b51c55756139d9f9bd979d6aa5f731c449c13876bb41af5c3d636d07b0239e",
+    "packages/kce_core/errors.py": "0952236d250d5dc995f22897b9a761166b5e231e2836087ba00dc80db005f45e",
+    "packages/kce_core/harness.py": "e06ab1c06453c3b12c70e06127b98325e8a650cdd5c2fd40d1654efa5d9ee29b",
+    "packages/kce_core/knowledge.py": "a7f2fa0987520b2d2d0d9575af02d3d894539612da02b675e19ddd9e48eee99c",
+    "packages/kce_core/observatory/__init__.py": "4d8d4c1d94f72582dfc1a482471dfc08462e5849e25d4c9bbbafc581ccc5c3fd",
+    "packages/kce_core/observatory/events.py": "db495b81e17da276b80b3005c23d8e80a8221c1862b034c8f350887f28693bf4",
+    "packages/kce_core/observatory/heat.py": "32693148859347ac8d78f6f8968cd418cbd22808f9d021de710438e53a5d309f",
+    "packages/kce_core/observatory/report.py": "10d4e7094d4fae14a389e8506b1d4deabb4b28f663d80cce692717d4cd163a5f",
+    "packages/kce_core/observatory/store.py": "ca7f01e9ada88cf4ed0d40c71a4a9e7ce695a6c788bff55cef05ff184ee54f74",
+    "packages/kce_core/publication/__init__.py": "0520666500b622d6c6cbe2519386d379a495426e895e01391860e62fa3041211",
+    "packages/kce_core/publication/authority.py": "c1ba2356ededf9d4acdf2e6c643349a62bdd8773808cad36d9e8ee1bb81786d9",
+    "packages/kce_core/publication/identity.py": "56f77cd2877eabb92e1ae970a2236f5dd326c3f966519f3d57ea523f79e41c71",
+    "packages/kce_core/publication/io.py": "901081b8aa33511d6f5748f5e8fab7982a4697cc62bb4b6159861b049f81d124",
+    "packages/kce_core/reconciliation.py": "eeed50e29a2858fd8cfeb471937972c7a1a10a451f979cf7e91c4129682d6158",
+    "packages/kce_core/recovery.py": "8249f549946f487c3094858c67902c63c50bca61665716c073a326c8e0c59b88",
+    "packages/kce_core/router.py": "55d19abfd09b4d68382600c1671808ddff8bda359c7e7dd41f7f9234a1f0a87b",
+    "packages/kce_core/validation.py": "ff64d7d116c8f372629511dd0709b13a306b06d57b0accbef5c39b65d57b2efc",
+    "packages/kce_core/wiki.py": "48147c85124f5fde622f83c1a2ac0222b452cc7dfa697ec81ac7831ba50b52a7",
+    "specs/capability.schema.json": "40ec4fe9231723c387e2673e031e5ffd8fe2043d9a1198f34759e102b7074a30",
+    "specs/deployment.schema.json": "48be0df2dff3eb00323040db57845a71f6d19ba68c2a62889ac446dfd2d6f83f",
+    "specs/event.schema.json": "9a90e742ed8f1d1915bb3ffe01fc76b059302f49dda2caacf57ebcfeaef82191",
+    "specs/knowledge.schema.json": "3791f239d12a35288c9b31a1b7a6457428b72996fd10219fb6326c1418969297",
+    "specs/publication-state.schema.json": "923dd32edd977d065a297477364fa2e218b4b307c25a9df0adc93878d4f639d4",
+    "scripts/kce-mcp.py": "b2a68f9af80368943a9e4bc544c443d9e7d65629c8c7f00c33a91db344477c58",
+    "docs/evidence/kce014_domain_driver.py": "2dd165ef37fe9864592681039cd9bb5dcb4c03c2da91a73bfa342d3d035908cf",
+    "docs/evidence/kce014_domains_os.py": "7cdd290c7f7402797eb6b09c08a45363107b47fef11c8ff85122aabfc0f103e5"
+  },
+  "input_unchanged": true,
+  "failed": 0,
+  "scope": "同一物理Windows宿主的两个独立Linux沙箱、实际UID/挂载、完整stdio六工具；合成凭据；非Windows多账号、第二硬件、真实模型完整执行链或企业认证"
+}

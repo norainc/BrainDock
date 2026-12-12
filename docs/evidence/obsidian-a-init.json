@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "init"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop\\vault-a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.102,
+  "stdout": "Initialized empty Git repository in D:/CodeX/knowledge-capability-engine/runtime/g0/obsidian-loop/vault-a/.git/\n",
+  "stderr": ""
+}

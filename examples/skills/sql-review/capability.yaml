@@ -1,0 +1,28 @@
+id: skill.sql-review
+name: sql-review
+version: '0.1.0'
+kind: skill
+domain: data-engineering
+status: draft
+description: 静态 SQL 审查合成能力
+triggers: [SQL review, SQL 审查]
+inputs: [sql, engine]
+outputs: [review_report, validation_steps]
+knowledge_refs: []
+required_dependencies: []
+optional_dependencies: []
+permissions:
+  filesystem: none
+  network: false
+  database: none
+cost:
+  instruction_tokens: 400
+  estimated_tool_calls: 0
+compatibility:
+  claude-code: untested
+  codex: untested
+  deepseek: untested
+source_ref: local-authored-synthetic:kce010
+license: MIT
+content_sha256: d15e944a1a21b5815d9779c5b47a56f7f76e68552682f54c78e0aa2fe4a372c1
+resources: {}

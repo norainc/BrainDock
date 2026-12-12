@@ -1,0 +1,398 @@
+{
+  "goals": [
+    {
+      "id": "kce-v01",
+      "status": "active",
+      "title": "Knowledge & Capability Engine V0.1",
+      "summary": "用户明确要求遵循 README、docs/00–21，先完成 G0 验证再按 G1–G3 推进。ZIP 为设计基线，不是实现证据。",
+      "success_criteria": [
+        "G0 真实版本、接口、安全及兼容性证据满足 docs/16 和 docs/18",
+        "G1–G3 按 docs/17 验收，不豁免安全与质量"
+      ]
+    }
+  ],
+  "work_items": [
+    {
+      "id": "KCE-001",
+      "title": "G0 环境、版本与架构可行性审核",
+      "acceptance": [
+        "完整阅读 README/AGENTS/CODEX-START/docs，核验 V01–V09 的来源与状态",
+        "输出 docs/evidence/G0-REPORT.md，更新 ADR 和可执行后续任务，不把文档依据当运行通过"
+      ],
+      "next_action": "完成 BM/APM/MCP 合成实验，形成 G0 报告与 ADR；真实 Harness 兼容和 Token 收益不得以代理 PoC 代替。",
+      "status": "completed",
+      "depends_on": [],
+      "goal": "kce-v01",
+      "priority": "P0",
+      "summary": "范围和依赖来自 docs/16；验收边界来自 docs/17–18。当前无功能实现。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-001-G0-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-002",
+      "title": "G0 BM Obsidian Git APM 合成闭环",
+      "acceptance": [
+        "V02–V04 在隔离目录执行，保留命令、结果、锁定依赖、冲突及回滚证据"
+      ],
+      "next_action": "登记完成报告及精确验收映射，保留真实远端和完整产品验收限制。",
+      "status": "completed",
+      "depends_on": [
+        "KCE-001"
+      ],
+      "goal": "kce-v01",
+      "priority": "P0",
+      "summary": "合成Vault10项、APM分发冻结/漂移回滚/所有权/lifecycle及真实Skill发现已有证据，当前仅G0前置。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-002-G0-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-003",
+      "title": "G0 Harness Composer AWR 及隔离验证",
+      "acceptance": [
+        "V05–V09 记录真实工具暴露、跨 Harness 恢复和权限负向测试",
+        "无法实测标 Blocked，不宣称 A12/A14 已通过"
+      ],
+      "next_action": "按固定输入内容版本登记报告并核验完成映射。",
+      "status": "completed",
+      "depends_on": [
+        "KCE-001"
+      ],
+      "goal": "kce-v01",
+      "priority": "P0",
+      "summary": "17项admission、7项真实草稿检查、原始BM污染Fail与安全降级已记录；A12/A14未声明通过。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-003-G0-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-004",
+      "title": "KCE-004 基础配置与校验",
+      "status": "completed",
+      "summary": "按已批准计划完成单包、知识 Schema、域路径及默认拒绝策略的离线校验。",
+      "goal": "kce-v01",
+      "acceptance": [
+        "离线基础包与 CLI 可运行，知识元数据和合成域配置的正负向测试通过",
+        "A01/A10 基础子项有可复现证据、独立评审及限制说明，不宣称完整产品验收"
+      ],
+      "next_action": "实现计划中的离线校验核心并运行负向测试",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-001",
+        "KCE-002",
+        "KCE-003"
+      ],
+      "paths": [
+        "packages/kce_core",
+        "specs/deployment.schema.json",
+        "tests/test_foundation.py"
+      ],
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-004-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-005",
+      "title": "受控 Basic Memory Adapter 与同 Vault 同步",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-004"
+      ],
+      "acceptance": [
+        "使用固定版公开接口完成合成 Vault 读写及同步协调，保留冲突与索引重建证据",
+        "先拒绝非草稿写入，实际返回内容与受控权威版本不一致时拒绝；不直接修改 BM 内部 DB",
+        "A02/A03 子项有可复现正负向测试、降级路径和明确未验兼容范围"
+      ],
+      "summary": "路线图 KCE-005；不将 G0 两固定地址 PoC 直接作为产品网关，不接真实资料。",
+      "next_action": "登记本轮证据；下一任务 KCE-006 脱敏事件基础，真实发布仍留 KCE-007。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-005-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-006",
+      "title": "Observatory 脱敏事件基础",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-004"
+      ],
+      "acceptance": [
+        "event_log 及采集 API 按既有 Schema 实现，不记录正文、完整查询、参数输出或凭据",
+        "合成域分离、失败降级、保留期限与基础 report 有确定性测试，记录 A07/A10 子项证据"
+      ],
+      "summary": "路线图 KCE-006；事件状态不复制 AWR 工作台账，SQLite 为派生观测存储。",
+      "next_action": "登记本轮证据；下一任务 KCE-007 的受控审批、版本与即时失效。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-006-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-007",
+      "title": "受控草稿、审核版本与即时失效",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-005",
+        "KCE-006"
+      ],
+      "acceptance": [
+        "AI 仅创建候选；可信审核记录、来源血缘、publication revision 与 CAS 实现并通过负向测试，不接受模型自选 reviewer",
+        "正式输出复核批准版本与 access_epoch，发布、外部变更、撤销和删除使旧输出失效；并发及失败关闭测试通过",
+        "实现、接口、ADR 与 A04/A11 验收证据一致，未满足完整执行边界时不接真实资料或声称生产通过"
+      ],
+      "summary": "路线图 KCE-007；Knowledge Git 的受控审核元数据是权威，SQLite 只能派生索引，不用事件库替代权限。",
+      "next_action": "绑定完成证据并结束会话；后续 KCE-008 Wiki 渐进读取与草稿证据链。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-007-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-008",
+      "title": "Wiki 渐进读取与草稿证据链",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-007"
+      ],
+      "acceptance": [
+        "实现 quick/detail/evidence 分层读取及版本、hash、来源返回；未审、撤回、外部变更和依赖失效不得通过 section 出口绕过",
+        "capture/distill 仅生成保留来源与版本的 inbox draft；无隐式模型调用、自动批准或正式覆盖，失败及缺少章节有明确降级",
+        "A05 基础子项具备确定性正负测试、实际公开 BM 接口验证、文档及回滚证据；Router 全量检索和模型质量评测留后续任务"
+      ],
+      "summary": "路线图 KCE-008；复用 KCE-007 批准权威及 KCE-005 Adapter，不重复建设知识编辑器或任务引擎。",
+      "next_action": "绑定完成证据并结束会话；后续KCE-009 Router、heat、fallback与检索Eval。",
+      "evidence": [
+        "D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-008-completion.json"
+      ],
+      "verification": {
+        "evidence_level": "locally_verified"
+      }
+    },
+    {
+      "id": "KCE-009",
+      "title": "Knowledge Router、热度与检索评测",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-006",
+        "KCE-008"
+      ],
+      "acceptance": [
+        "通过已验证 BM 公开接口实现确定性检索、受控排序与 Wiki 渐进返回；候选/摘要/正文均复核批准，撤权、原文和依赖变化不得泄露",
+        "热度只作派生加权，保留冷知识与全量 fallback；事件缺失、过期、坏库及索引故障有明确降级，预算/权限/无答案先测试",
+        "按 A05/A06/A07 范围记录标注任务与真实接口检索 Eval，报告 Recall@5/nDCG、注入预算及实际延迟；质量/性能未达原标准不得宣称完整验收，文档与证据绑定一致"
+      ],
+      "summary": "路线图KCE-009；复用BM检索、KCE-007批准、KCE-008章节与KCE-006事件，不重建全文索引或任务系统；真实模型/完整产品门禁保留。",
+      "next_action": "先负测Router并核真实search返回；再实现和基准。"
+    , "evidence": ["D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-009-completion.json"], "verification": {"evidence_level":"locally_verified"}},
+    {
+      "id": "KCE-010",
+      "title": "能力清单、Registry 与 APM 分发回滚",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-004"
+      ],
+      "acceptance": [
+        "能力 manifest/registry 使用 Capability Git 权威，固定版本、来源/hash/权限声明；拒绝重复ID、未知字段和不兼容依赖，不重建包管理器",
+        "通过已审 APM 公开接口完成合成包分发、锁定、漂移检测及回滚；不覆盖手工 AGENTS.md，不自动信任 hooks/lifecycle",
+        "按 A08 记录实际客户端发现、权限隔离及正负向证据；Claude 模型交互按 ADR-019 后置，不把文件生成当模型兼容"
+      ],
+      "summary": "按docs/16登记；验收A08。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先负测清单依赖漂移和所有权，后实现并亲验。"
+    , "evidence": ["D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-010-completion.json"], "verification": {"evidence_level":"locally_verified"}},
+    {
+      "id": "KCE-011",
+      "title": "Capability Composer 发现、依赖与预算",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-006",
+        "KCE-010"
+      ],
+      "acceptance": [
+        "实现确定性 discovery/compose、依赖闭包、权限/预算及模式选择；环、缺依赖、越权、超预算拒绝，相同输入稳定选择最少合理集合",
+        "优先复用已验 Harness 原生延迟加载；不能缩减真实模型可见 schema 时明确 recommendation_only，失败有安全降级，不额外调用模型",
+        "按 A09 验证选择及失败场景，记录 A12 真实工具暴露和成本测量路径；真实30+任务Token中位数下降≥30%、质量下降≤5pp未过不得宣称效率通过"
+      ],
+      "summary": "按docs/16登记；验收A09,A12。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先负测，再最小实现与亲验。"
+    , "evidence": ["D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-011-completion.json"], "verification": {"evidence_level":"locally_verified"}},
+    {
+      "id": "KCE-012",
+      "title": "多 Harness 接入、DeepSeek 与 AWR 边界",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-009",
+        "KCE-011"
+      ],
+      "acceptance": [
+        "Codex/Claude适配同域知识draft、人审、跨读，保留id/revision/source；权限和输出网关不可绕过，不共享原始会话",
+        "明确DeepSeek Harness实际版本与能力，支持接口须实际跨读；未验明示Blocked/Not tested，不推定模型名等于客户端支持",
+        "实际AWR合成任务交接/恢复及不可用降级，KCE不保存任务状态副本；Claude模型相关A03/A14按ADR-019最后在另一设备验收，未验不称完整多Harness通过"
+      ],
+      "summary": "按docs/16登记；验收A03,A13,A14。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "实现并亲验合成受控接入；保留A03/A13/A14外部模型未验边界。"
+    , "evidence": ["D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-012-completion.json"], "verification": {"evidence_level":"locally_verified"}},
+    {
+      "id": "KCE-013",
+      "title": "Git 冲突、离线与备份恢复",
+      "status": "completed",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-005",
+        "KCE-007",
+        "KCE-010"
+      ],
+      "acceptance": [
+        "合成双设备Git冲突保留双方内容，不自动覆盖/force push；同步与索引协调核验已审revision/hash，离线读仍遵守撤权和有效性",
+        "备份分域且不含明文密钥，SQLite经一致性backup；隔离目录恢复Git/已审记录/索引/事件库，禁止覆盖原目录或自动恢复批准",
+        "按A17记录实际恢复步骤、版本/hash、ACL及实测RTO/RPO，先测损坏/缺失/冲突/备份不可用；未做加密或真实远端不得当完整灾备通过"
+      ],
+      "summary": "按docs/16登记；验收A17。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "认领并消费新上下文，核cryptography来源和接口；做新本地双clone冲突、独立合成密钥加密恢复及负测。"
+    , "blocker": null, "evidence": ["D:\\CodeX\\knowledge-capability-engine\\docs\\evidence\\KCE-013-completion.json"], "verification": {"evidence_level":"locally_verified"}},
+    {
+      "id": "KCE-014",
+      "title": "真实基线评测、安全回归与 MVP 验收",
+      "status": "in_progress",
+      "goal": "kce-v01",
+      "priority": "P0",
+      "depends_on": [
+        "KCE-009",
+        "KCE-011",
+        "KCE-012",
+        "KCE-013"
+      ],
+      "acceptance": [
+        "逐项执行docs/17的A01–A14/A17并冻结环境、标注样本、命令、原始结果和版本证据；安全/质量不得豁免，失败/未验不标Pass",
+        "A06使用30+任务和1k合成笔记固定环境，命中≥baseline、质量下降≤5pp、热p95≤500ms/全量≤1500ms；A12同30+任务真实Token中位数下降≥30%、质量下降≤5pp，至少三轮并记录延迟/overhead",
+        "核验G1/G2门禁、真实兼容/恢复及全输出面失效；Claude模型按ADR-019另一设备最后补验。无lazy实测只可功能预览，未过G2不放行P1；本任务不授权实际发布/部署/推送"
+      ],
+      "summary": "按docs/16登记；验收A01–A14,A17 / G2。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "冻结原33任务/1k样本与A01-A14/A17缺口；分层计时定位A06超限，再最小修复和实际三轮复验"
+    },
+    {
+      "id": "KCE-015",
+      "title": "Lineage 周报与变更影响分析",
+      "status": "planned",
+      "goal": "kce-v01",
+      "priority": "P1",
+      "depends_on": [
+        "KCE-014"
+      ],
+      "acceptance": [
+        "启动前核验docs/16 G2真实通过证据，KCE-014的状态字段不能单独替代门禁；缺少门禁不得执行P1业务接入",
+        "固定知识/能力Git输入版本，来源revision变化准确报告受影响Wiki/Skill/Workflow，显式标记缺失、冲突和候选推断，不引入图数据库",
+        "按A15验证增量、缺失/冲突、重跑幂等及不自动发布；即时撤权仍同步执行，不等待周报"
+      ],
+      "summary": "按docs/16登记；验收A15 / G2前置。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先核G2门禁，再读docs/09与既有source_refs；制定固定快照的周报/影响分析及缺失冲突负测。"
+    },
+    {
+      "id": "KCE-016",
+      "title": "Skill Evolution 候选、评测与回滚",
+      "status": "planned",
+      "goal": "kce-v01",
+      "priority": "P1",
+      "depends_on": [
+        "KCE-014"
+      ],
+      "acceptance": [
+        "启动前核验G2真实验收；周报只提出候选能力版本和差异，不自动修改已审能力/锁或扩大权限",
+        "按A16运行确定性与模型Eval，拒绝权限提升和质量退化，人工审批前不发布；保留输入/输出、版本及评测证据",
+        "使用已验APM锁和受控审核流程验证回滚、失败及幂等；无授权模型/必要测试环境时保留未验，不虚构质量通过"
+      ],
+      "summary": "按docs/16登记；验收A16 / G2前置。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先核G2门禁，再读docs/10、04、08与能力锁；设计周候选、质量退化/权限升级拒绝及回滚验证。"
+    },
+    {
+      "id": "KCE-017",
+      "title": "周治理调度、幂等与增量维护",
+      "status": "planned",
+      "goal": "kce-v01",
+      "priority": "P1",
+      "depends_on": [
+        "KCE-015",
+        "KCE-016"
+      ],
+      "acceptance": [
+        "复用现有Task Scheduler/cron或明确受信调度入口，实现job锁、固定输入、幂等、有限重试与失败报告，不建第二任务引擎",
+        "增量Wiki/Lineage/Evolution只产候选与报告，失败保留有效结果；撤权/删除不受周调度延迟，不自动批准或覆盖冲突",
+        "按A15/A16验证重复/并发/断点/重试耗尽和补跑；可选AWR adapter仅走已验证公开接口，AWR不可用KCE独立工作且不复制工作状态"
+      ],
+      "summary": "按docs/16登记；验收A15,A16。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先读docs/09/10/12/20，核对两类周任务产物和锁；先测重复执行、并发、重试上限、断点与AWR不可用。"
+    },
+    {
+      "id": "KCE-018",
+      "title": "企业身份、ACL 与独立安全评审",
+      "status": "planned",
+      "goal": "kce-v01",
+      "priority": "P2",
+      "depends_on": [
+        "KCE-015",
+        "KCE-016"
+      ],
+      "acceptance": [
+        "启动前核验G3（A15/A16）真实通过和公司明确授权；不把登记或个人合成测试当公司接入授权，不连接真实企业资料",
+        "按A18设计并验证SSO、文档ACL、即时撤权、审计、备份恢复和模型出口独立安全边界，跨域访问默认拒绝",
+        "企业环境/远程服务上线须独立安全评审与公司授权；合成实现和真实认证分别记录，未验不称企业通过，不自动部署"
+      ],
+      "summary": "按docs/16登记；验收A18 / G3前置。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先核G3及公司授权边界，读docs/13/20与现有执行隔离；无企业授权时仅做合成设计和可独立验证准备，不连接企业系统。"
+    },
+    {
+      "id": "KCE-019",
+      "title": "Observatory UI 与聚合分析",
+      "status": "planned",
+      "goal": "kce-v01",
+      "priority": "P2",
+      "depends_on": [
+        "KCE-015",
+        "KCE-016"
+      ],
+      "acceptance": [
+        "启动前核验G3真实验收；UI复用既有事件及日/周报指标定义，不重建任务平台或复制正文/跨域事件",
+        "按A19核验UI与CLI同源指标一致、覆盖率/未知值明确，retrieved/applied分开，脱敏和跨域拒绝实际测试通过",
+        "聚合分析及可选中心同步必须独立授权、最小字段和域隔离，默认关闭；界面、故障降级和恢复有可复现证据，不自动部署或外发"
+      ],
+      "summary": "按docs/16登记；验收A19 / G3前置。G2映射KCE-014但仍需门禁真实证据，G3映射A15/A16；无自动部署、推送或真实资料接入授权。",
+      "next_action": "先核G3，读docs/07/13/14，核对已实现CLI指标和覆盖率；先做同源一致性及跨域/未知值/数据缺失负测。"
+    }
+  ]
+}

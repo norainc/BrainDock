@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\git-20261129T082256\\a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06,
+  "stdout": "04283b4204323808a6539be6823880ab3d839e0a\n",
+  "stderr": ""
+}

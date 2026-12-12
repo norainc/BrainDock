@@ -1,0 +1,12 @@
+{"tool": "publish", "latency_ms": 2.7674000011757016, "is_error": true}
+{"tool": "kb_read", "latency_ms": 20.880699998087948, "is_error": true}
+{"tool": "kb_read", "latency_ms": 139.77739999972982, "is_error": true}
+{"tool": "kb_read", "latency_ms": 121.89130000115256, "is_error": false}
+{"tool": "kb_search", "latency_ms": 230.47790000055102, "is_error": false}
+{"tool": "kb_capture", "latency_ms": 798.6057000016444, "is_error": false}
+{"tool": "kb_read", "latency_ms": 22.475300000223797, "is_error": true}
+{"tool": "cap_discover", "latency_ms": 34.31139999884181, "is_error": false}
+{"tool": "cap_compose", "latency_ms": 31.306999997468665, "is_error": false}
+{"tool": "cap_describe", "latency_ms": 35.66770000179531, "is_error": false}
+{"tool": "kb_read", "latency_ms": 28.671500000200467, "is_error": true}
+{"tool": "kb_search", "latency_ms": 62.026999999943655, "is_error": false}

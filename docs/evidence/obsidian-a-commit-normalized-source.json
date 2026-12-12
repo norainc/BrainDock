@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "commit",
+    "-m",
+    "Record BM canonical metadata for synthetic source"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop\\vault-a",
+  "exit_code": 0,
+  "elapsed_seconds": 0.134,
+  "stdout": "[master ea1b535] Record BM canonical metadata for synthetic source\n 1 file changed, 3 insertions(+), 1 deletion(-)\n",
+  "stderr": ""
+}

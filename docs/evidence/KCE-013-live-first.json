@@ -1,0 +1,42 @@
+{
+  "fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce013\\live-20261201T104018",
+  "checks": {
+    "approved-original-real-bm": true,
+    "original-revoked-before-restore": true,
+    "event-row-backup-restore": true,
+    "no-approval-installed": true,
+    "restored-read-unavailable-without-reapproval": true,
+    "original-revocation-unchanged": true,
+    "fresh-index-rebuild-source-identical": true,
+    "old-id-remains-unapproved": true,
+    "local-read-without-git-command": true,
+    "offline-revocation-fails-closed": true,
+    "receipt-preserved-exactly": true
+  },
+  "failed": 0,
+  "snapshot": {
+    "state": "staged",
+    "manifest_sha256": "49f3d7ad471db3c7e2fd528ac5551b1b09423a2d3fd7aa74984e21b0da470d06",
+    "elapsed_seconds": 0.05643860000054701,
+    "encrypted": false,
+    "git_revision": null
+  },
+  "recovery": {
+    "state": "quarantined",
+    "domain_id": "synthetic-recovery",
+    "manifest_sha256": "49f3d7ad471db3c7e2fd528ac5551b1b09423a2d3fd7aa74984e21b0da470d06",
+    "approval_restored": false,
+    "index_state": "not_rebuilt",
+    "event_integrity": "ok",
+    "event_count": 1,
+    "elapsed_seconds": 0.06070299999919371,
+    "encrypted": false,
+    "git_revision": null
+  },
+  "restore_and_fresh_index_seconds": 8.246573500000522,
+  "snapshot_age_at_restore_seconds": 24.5687997341156,
+  "scope": "one synthetic note, one inert skill, one event; plaintext staging; no Git writes, encryption, full RTO/RPO, multi-device ACL or network egress certification",
+  "source_sha256": "7420e346703f0de5764f75c5713b969f0eafd3de82370b874eab6250af73614b",
+  "original_asset": "KB-68ab93f581e94b7b92c7ec538952d13a",
+  "newly_reviewed_asset": "KB-7fe0ea3e2e3347d49a55746fcdd379dc"
+}

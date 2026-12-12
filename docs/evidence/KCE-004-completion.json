@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "work_item": "KCE-004",
+  "source_sha": "27d8fd89e276c3824c84de0b6b6c99f680f626d52e74664384755120b44c5de5",
+  "command": "runtime/g0/venv/Scripts/python.exe docs/evidence/kce004_verify.py",
+  "scope": [
+    "离线合成域基础校验",
+    "不代表完整 A01/A10、OS 隔离或产品验收"
+  ],
+  "verified_at": 1796044916625,
+  "checks": [
+    {
+      "name": "离线检查实际通过",
+      "passed": true,
+      "details": "15 项 unittest、源码语法和现有部署/知识示例通过，见 KCE-004-tests.json。",
+      "criteria": [
+        "离线基础包与 CLI 可运行，知识元数据和合成域配置的正负向测试通过"
+      ]
+    },
+    {
+      "name": "评审与边界文档",
+      "passed": true,
+      "details": "KCE-004-review.md、KCE-004.md、ADR-027 及 docs/15/21 一致；无剩余必须修。",
+      "criteria": [
+        "A01/A10 基础子项有可复现证据、独立评审及限制说明，不宣称完整产品验收"
+      ]
+    }
+  ]
+}

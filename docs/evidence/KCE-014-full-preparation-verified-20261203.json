@@ -1,0 +1,45 @@
+{
+  "work_item": "KCE-014",
+  "stage": "partial preparation verified; not acceptance completion",
+  "verified_at": 1796301450787,
+  "source_sha": "56f0bd2e34537d70a93177929b6d83e9159d74538c7f1ef951c6f56d5f70b666",
+  "source_kind": "actual executable-source ZIP, not Git commit",
+  "source_archive": "KCE-014-full-baseline-input-20261203.zip",
+  "command": "python docs/evidence/kce014_full_authority_host.py; python docs/evidence/kce014_full_authority_import.py D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\full-authority-linux-20261203T061143",
+  "scope": [
+    "1000 synthetic notes all officially prepared/approved/indexed/read back in fixed no-network Linux container",
+    "Explicit same-domain synthetic import into fresh Windows directory with original Linux review policy; two new official BM indices and all 1000 grants verified",
+    "No benchmark, model quality, real Token, A12, Windows reviewer identity, product recovery activation or G1/G2 completion claim"
+  ],
+  "checks": {
+    "all_1000_official_approval_receipts": true,
+    "unique_1000_ids": true,
+    "all_1000_formal_sha_bound": true,
+    "owned_container_exit0_and_pid0": true,
+    "source_hashes_current": true,
+    "windows_import_original_control_and_body_unchanged": true,
+    "windows_two_official_indices_and_1000_grants": true
+  },
+  "linux_fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\full-authority-linux-20261203T061143",
+  "windows_fixture": "D:\\CodeX\\knowledge-capability-engine\\runtime\\kce014\\authority-full-eval-20261203T123054",
+  "frozen_sha256": "b429df683c750be843a20ab3634a8f4a5183960517d88ceeffc51d6e601eeb24",
+  "original_tasks_sha256": "41a8f74d44d8fac9fb1baac284f05a43b05ef6ef9fdedb5d0e0ec404caef6d23",
+  "mapped_tasks_sha256": "7ca4a1bfcac6c09425c820c53eba0b55429520ccc6b1f8fea5eec3765ace2214",
+  "heat_seed_count": 100,
+  "capability_count": 100,
+  "versions": {
+    "python": "3.13.15 (main, Aug 10 2026, 21:10:14) [GCC 14.2.0]",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "basic_memory": "1.0.0",
+    "mcp": "2.3.0",
+    "fastmcp": "4.1.3",
+    "pyyaml": "6.0.4"
+  },
+  "preparation_seconds": 2208.195204,
+  "gates": {
+    "A06": "Not tested: full three-round run now in progress",
+    "A12": "Not tested",
+    "G1": "Not passed",
+    "G2": "Not passed"
+  }
+}

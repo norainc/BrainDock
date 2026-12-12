@@ -1,0 +1,42 @@
+test_accepted_without_materialization_is_not_success (test_basic_memory.AdapterTests.test_accepted_without_materialization_is_not_success) ... ok
+test_actual_poison_even_with_forged_checksum_denied (test_basic_memory.AdapterTests.test_actual_poison_even_with_forged_checksum_denied) ... ok
+test_authority_change_and_deleted_file_denied_before_backend (test_basic_memory.AdapterTests.test_authority_change_and_deleted_file_denied_before_backend) ... ok
+test_authority_change_during_backend_read_denied (test_basic_memory.AdapterTests.test_authority_change_during_backend_read_denied) ... ok
+test_create_only_and_persisted_readback (test_basic_memory.AdapterTests.test_create_only_and_persisted_readback) ... ERROR
+test_epoch_change_during_read_denied (test_basic_memory.AdapterTests.test_epoch_change_during_read_denied) ... ok
+test_incomplete_directory_scan_fails_closed (test_basic_memory.AdapterTests.test_incomplete_directory_scan_fails_closed) ... ok
+test_invalid_unicode_rejected_before_backend (test_basic_memory.AdapterTests.test_invalid_unicode_rejected_before_backend) ... ok
+test_linked_draft_directory_denied_before_backend (test_basic_memory.AdapterTests.test_linked_draft_directory_denied_before_backend) ... ok
+test_no_grant_or_wrong_domain_never_calls_backend (test_basic_memory.AdapterTests.test_no_grant_or_wrong_domain_never_calls_backend) ... ok
+test_normalized_inbox_path_cannot_be_published_grant (test_basic_memory.AdapterTests.test_normalized_inbox_path_cannot_be_published_grant) ... ok
+test_persisted_embedding_must_remain_disabled (test_basic_memory.AdapterTests.test_persisted_embedding_must_remain_disabled) ... ok
+test_persisted_metadata_and_body_must_match_submission (test_basic_memory.AdapterTests.test_persisted_metadata_and_body_must_match_submission) ... ok
+test_reconcile_preserves_and_reports_index_rewrite (test_basic_memory.AdapterTests.test_reconcile_preserves_and_reports_index_rewrite) ... ok
+test_reconcile_unchanged_files (test_basic_memory.AdapterTests.test_reconcile_unchanged_files) ... ok
+test_revocation_during_backend_read_denied (test_basic_memory.AdapterTests.test_revocation_during_backend_read_denied) ... ok
+test_valid_read_and_next_call_rechecks_review (test_basic_memory.AdapterTests.test_valid_read_and_next_call_rechecks_review) ... ok
+test_write_admission_precedes_any_backend_call (test_basic_memory.AdapterTests.test_write_admission_precedes_any_backend_call) ... ok
+test_non_repository_refused (test_basic_memory.GitTests.test_non_repository_refused) ... ok
+test_fixed_project_and_json_tool_mapping (test_basic_memory.TransportTests.test_fixed_project_and_json_tool_mapping) ... ok
+test_refused_malformed_or_exception_sanitized (test_basic_memory.TransportTests.test_refused_malformed_or_exception_sanitized) ... ok
+test_transport_exception_and_timeout_are_unavailable (test_basic_memory.TransportTests.test_transport_exception_and_timeout_are_unavailable) ... ok
+
+======================================================================
+ERROR: test_create_only_and_persisted_readback (test_basic_memory.AdapterTests.test_create_only_and_persisted_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py", line 134, in test_create_only_and_persisted_readback
+    self.assertTrue(result["normalized"])
+                    ~~~~~~^^^^^^^^^^^^^^
+KeyError: 'normalized'
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.405s
+
+FAILED (errors=1)

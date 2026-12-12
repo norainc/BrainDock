@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\venv\\Scripts\\bm.exe",
+    "tool",
+    "read",
+    "G0 Obsidian Loop.md",
+    "--json",
+    "--local"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine\\runtime\\g0\\obsidian-loop",
+  "exit_code": 0,
+  "elapsed_seconds": 7.387,
+  "stdout": "{\n  \"title\": \"SQL \\u5ba1\\u67e5\\u7684\\u57fa\\u672c\\u539f\\u5219\\uff08\\u5408\\u6210\\u793a\\u4f8b\\uff09\",\n  \"permalink\": \"main/g0-obsidian-loop\",\n  \"file_path\": \"G0 Obsidian Loop.md\",\n  \"content\": \"---\\nid: KB-G0-OBSIDIAN-001\\ntitle: SQL \\u5ba1\\u67e5\\u7684\\u57fa\\u672c\\u539f\\u5219\\uff08\\u5408\\u6210\\u793a\\u4f8b\\uff09\\ntype: concept\\ndomain: data-engineering\\ntopics:\\n- sql\\n- review\\nscope: personal\\nsensitivity: private\\nstatus: draft\\nconfidence: unverified\\nrevision: 2\\nembed: false\\ncreated_at: '2026-11-29'\\nupdated_at: '2026-11-29'\\nsummary: \\u5408\\u6210\\u793a\\u4f8b\\uff0c\\u7528\\u4e8e\\u9a8c\\u8bc1\\u77e5\\u8bc6\\u7ed3\\u6784\\uff1b\\u5c1a\\u672a\\u7ecf\\u5ba1\\u6838\\u3002\\nsources:\\n- SRC-DEMO-001\\nrelated: []\\nproject_refs: []\\npermalink: main/g0-obsidian-loop\\n---\\n\\n# SQL \\u5ba1\\u67e5\\u7684\\u57fa\\u672c\\u539f\\u5219\\n\\n## Quick Knowledge\\nG0_OBSIDIAN_UI_EDIT_20261129\\n\\u5148\\u660e\\u786e\\u67e5\\u8be2\\u76ee\\u6807\\u4e0e\\u6570\\u636e\\u5e93\\u5f15\\u64ce\\uff1b\\u68c0\\u67e5\\u8bed\\u4e49\\u6b63\\u786e\\u6027\\uff0c\\u518d\\u8003\\u8651\\u6027\\u80fd\\u3002\\u4e0d\\u80fd\\u628a\\u9759\\u6001\\u5206\\u6790\\u5f53\\u6210\\u6267\\u884c\\u8ba1\\u5212\\u9a8c\\u8bc1\\u3002\\n\\n## Detailed Wiki\\n\\u5408\\u6210\\u793a\\u4f8b\\uff1a\\u68c0\\u67e5\\u8fc7\\u6ee4\\u6761\\u4ef6\\u3001\\u5173\\u8054\\u952e\\u548c\\u805a\\u5408\\u53e3\\u5f84\\uff1b\\u5982\\u679c\\u6ca1\\u6709\\u6570\\u636e\\u53ca\\u6267\\u884c\\u8ba1\\u5212\\uff0c\\u53ea\\u63d0\\u51fa\\u5019\\u9009\\u5efa\\u8bae\\uff0c\\u4e0d\\u58f0\\u79f0\\u6027\\u80fd\\u5df2\\u63d0\\u5347\\u3002\\n\\n## Evidence\\nSRC-DEMO-001\\uff08\\u5408\\u6210\\u5939\\u5177\\uff0c\\u975e\\u5916\\u90e8\\u4e8b\\u5b9e\\u8bc1\\u636e\\uff09\\u3002\\n\\n## Related\\n\\u65e0\\u3002\\n- derived_from [[Source Demo]]\\n\",\n  \"frontmatter\": {\n    \"id\": \"KB-G0-OBSIDIAN-001\",\n    \"title\": \"SQL \\u5ba1\\u67e5\\u7684\\u57fa\\u672c\\u539f\\u5219\\uff08\\u5408\\u6210\\u793a\\u4f8b\\uff09\",\n    \"type\": \"concept\",\n    \"domain\": \"data-engineering\",\n    \"topics\": [\n      \"sql\",\n      \"review\"\n    ],\n    \"scope\": \"personal\",\n    \"sensitivity\": \"private\",\n    \"status\": \"draft\",\n    \"confidence\": \"unverified\",\n    \"revision\": 2,\n    \"embed\": false,\n    \"created_at\": \"2026-11-29\",\n    \"updated_at\": \"2026-11-29\",\n    \"summary\": \"\\u5408\\u6210\\u793a\\u4f8b\\uff0c\\u7528\\u4e8e\\u9a8c\\u8bc1\\u77e5\\u8bc6\\u7ed3\\u6784\\uff1b\\u5c1a\\u672a\\u7ecf\\u5ba1\\u6838\\u3002\",\n    \"sources\": [\n      \"SRC-DEMO-001\"\n    ],\n    \"related\": [],\n    \"project_refs\": [],\n    \"permalink\": \"main/g0-obsidian-loop\"\n  },\n  \"checksum\": \"0d2ed41ba826187f6a869ebef6a5d3dfa3f0055d3bdb81f38b6d88b0dd7771ca\"\n}\n",
+  "stderr": ""
+}

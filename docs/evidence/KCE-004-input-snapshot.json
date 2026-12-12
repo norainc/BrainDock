@@ -1,0 +1,115 @@
+{
+  "kind": "content-input-revision-not-git-commit",
+  "source_sha": "27d8fd89e276c3824c84de0b6b6c99f680f626d52e74664384755120b44c5de5",
+  "archive": "KCE-004-input-source.zip",
+  "files": [
+    {
+      "path": "ci/check.py",
+      "sha256": "881fdb9ac0d649fed5f76113560ab2e5aeb7666ed3466174bc4dd2ad89b39609"
+    },
+    {
+      "path": "docs/15-API-MCP-SPEC.md",
+      "sha256": "aa9d10bbf4d2b8efce582d13072594dd7874920c5527b8cb7a972ceb822f0d70"
+    },
+    {
+      "path": "docs/16-DEVELOPMENT-ROADMAP.md",
+      "sha256": "ee6e25e9cd37c2b008285125b75b235d3a457f5afe88be4a63dabe0f83747728"
+    },
+    {
+      "path": "docs/19-ADR.md",
+      "sha256": "8cc339ed1886ad565a3c69659df083a36066d3b818b6b76e03a4b4e8cdf20e73"
+    },
+    {
+      "path": "docs/21-TRACEABILITY.md",
+      "sha256": "aa85c467d46c8285e99d457d2fd1794cb0ab91be6a9152796fc6811dec02970c"
+    },
+    {
+      "path": "docs/evidence/G0-requirements.lock",
+      "sha256": "a8f14b969a92a2ec58d6ee5627f94838ccc2e14b5686ec0ebf0d8c3d722c9c96"
+    },
+    {
+      "path": "docs/evidence/KCE-004-review.md",
+      "sha256": "66af5faf87224c028723add7d78066ea461c1e836257a104789d24a62fb1c78d"
+    },
+    {
+      "path": "docs/evidence/KCE-004.md",
+      "sha256": "54e2b04752d4024680f223e2f787204082f70d2692d39aee1db77ad35b196452"
+    },
+    {
+      "path": "docs/evidence/kce004_close.py",
+      "sha256": "325f4afc86ff29d5f7877bdc1efbc4c98e93d86b8ebd75b407ba560f6a8e7fa9"
+    },
+    {
+      "path": "docs/evidence/kce004_verify.py",
+      "sha256": "e2ab69ede7ec0961d4a0cb9b3a3db964d47bdf61a47d3405b2e7339e30e2bf21"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-30-kce004-foundation.md",
+      "sha256": "9e8787f0d2c9fac206ae33d2ca9fc80bf62ca169a0fb866e8776a4284108ad7e"
+    },
+    {
+      "path": "examples/deployment.yaml",
+      "sha256": "aab210fa3d142493687c3e3e4fad14ed38270c7cd2a6d88898db4e413e810b21"
+    },
+    {
+      "path": "examples/knowledge-note.md",
+      "sha256": "51db6ba651dea643642ffa551655f2ad0168680b8c24685ac3f8ed40f6fcfd6a"
+    },
+    {
+      "path": "examples/source-note.md",
+      "sha256": "e7cba199d4b4b563ba304d77c77c2353f3f0ad356d95ba8d8a50cafb1cf9a686"
+    },
+    {
+      "path": "packages/kce_core/__init__.py",
+      "sha256": "3ecc48ed0d7fe942c1575a4cfbe3e5b144a483f159ae2e757d7c4bb65b159ddc"
+    },
+    {
+      "path": "packages/kce_core/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "packages/kce_core/cli.py",
+      "sha256": "ba43d71e78524fdc351922c7bfc6919cbc98bea4f318b29a8f8522ba617e6d4e"
+    },
+    {
+      "path": "packages/kce_core/deployment.py",
+      "sha256": "9ef910606de0f6465d99010d27e3f5e12452f0f07002b8544f68a5eaa218aacc"
+    },
+    {
+      "path": "packages/kce_core/errors.py",
+      "sha256": "0952236d250d5dc995f22897b9a761166b5e231e2836087ba00dc80db005f45e"
+    },
+    {
+      "path": "packages/kce_core/validation.py",
+      "sha256": "79cb5b3add12cb9e59cd5d448457989b748c65288b5627d3b322effcd8b8dce8"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "7d40736ef9c95bc2960c225d43bb1ba871a9ff6d9044ca2adfd254a9ae94c1e6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "12cbc1bf1b5f9f2ad5d5e2b121895e8782b6ac88c16ad6d69575ddd5dfb67f29"
+    },
+    {
+      "path": "specs/capability.schema.json",
+      "sha256": "b82b6a80488009ba89bbfa138fcfe743b91bca3da16cc723883c4db0353b8a5e"
+    },
+    {
+      "path": "specs/deployment.schema.json",
+      "sha256": "48be0df2dff3eb00323040db57845a71f6d19ba68c2a62889ac446dfd2d6f83f"
+    },
+    {
+      "path": "specs/event.schema.json",
+      "sha256": "cd0795cdc180367e16e3df08b46806c907d8f965e55a2a066b158e9d9c8645be"
+    },
+    {
+      "path": "specs/knowledge.schema.json",
+      "sha256": "3791f239d12a35288c9b31a1b7a6457428b72996fd10219fb6326c1418969297"
+    },
+    {
+      "path": "tests/test_foundation.py",
+      "sha256": "9c0ca0fc50ea7c2b6f7c29c47f89ae7e255f17c5e051bbf4216d175a46102d48"
+    }
+  ]
+}

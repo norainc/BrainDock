@@ -1,0 +1,24 @@
+{
+  "command": [
+    "awr",
+    "--project",
+    "D:\\CodeX\\knowledge-capability-engine",
+    "work",
+    "progress",
+    "KCE-006",
+    "--session",
+    "01M8PE5GJJT5ABTZEGCMNM5ABY",
+    "--reason",
+    "55 项测试、17 项持久合成实测和评审已核对，准备绑定证据。",
+    "--next-action",
+    "登记本轮证据；下一任务 KCE-007 的受控审批、版本与即时失效。",
+    "--expected-revision",
+    "164",
+    "--json"
+  ],
+  "cwd": "D:\\CodeX\\knowledge-capability-engine",
+  "exit_code": 0,
+  "elapsed_seconds": 0.22,
+  "stdout": "{\n  \"apply_attempt\": {\n    \"event_id\": \"01M8PEZCX6MDGPY3KFK13SZDXY\",\n    \"plan\": {\n      \"after_fingerprint\": \"sha256:baeb4be4b266d0c11ec0846e2f25283c8110e5e824fcfac6fff727de40dfabfa\",\n      \"after_size\": 5883,\n      \"before_fingerprint\": \"sha256:65f5268396ef47bd9b9140f444b85e5308f95df774e6d9bf6d2ee1b6b3f8df7b\",\n      \"before_size\": 5865,\n      \"id\": \"01M8PEZCWZ903BFQ2MD0KDP32J\",\n      \"target_after_hash\": \"fb2c654db700dfaf4cb1cce34f3e73612e5c38077fde94ef1a10db665f8a4fa4\"\n    },\n    \"project_revision\": 168,\n    \"proposal_id\": \"01M8PEZCVYR1016S70DQPJ5P1A\",\n    \"resolved_event_id\": \"01M8PEZCY6MBFJYHCRSQ7V1K4A\",\n    \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\"\n  },\n  \"code\": \"proposal_recorded\",\n  \"error\": null,\n  \"event\": {\n    \"branch_id\": null,\n    \"created_at\": 1796050236358,\n    \"event_type\": \"work.progressed\",\n    \"id\": \"01M8PEZCY6MBFJYHCRSQ7V1K4A\",\n    \"importance\": \"normal\",\n    \"payload\": {\n      \"action_reason\": \"55 项测试、17 项持久合成实测和评审已核对，准备绑定证据。\",\n      \"actor\": \"codex-kce-observatory\",\n      \"after_fingerprint\": \"sha256:baeb4be4b266d0c11ec0846e2f25283c8110e5e824fcfac6fff727de40dfabfa\",\n      \"attempt_event_id\": \"01M8PEZCX6MDGPY3KFK13SZDXY\",\n      \"before_fingerprint\": \"sha256:65f5268396ef47bd9b9140f444b85e5308f95df774e6d9bf6d2ee1b6b3f8df7b\",\n      \"creating_session_id\": \"01M8PE5GJJT5ABTZEGCMNM5ABY\",\n      \"proposal_id\": \"01M8PEZCVYR1016S70DQPJ5P1A\",\n      \"reason\": \"55 项测试、17 项持久合成实测和评审已核对，准备绑定证据。\",\n      \"released_claim_ids\": [],\n      \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n      \"source_revision\": 17,\n      \"target_after_hash\": \"fb2c654db700dfaf4cb1cce34f3e73612e5c38077fde94ef1a10db665f8a4fa4\",\n      \"target_revision\": 3,\n      \"work_action\": {\n        \"action\": \"progress\",\n        \"from\": \"in_progress\",\n        \"to\": \"in_progress\"\n      },\n      \"write_plan_id\": \"01M8PEZCWZ903BFQ2MD0KDP32J\"\n    },\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"project_revision\": 171,\n    \"session_id\": null,\n    \"summary\": \"Verified source work action Progress\",\n    \"work_item_id\": \"01M8P9YQTE924ZPGMQ4WJW0N1Y\"\n  },\n  \"ok\": true,\n  \"project_revision\": 171,\n  \"proposal\": {\n    \"base_fingerprint\": \"sha256:65f5268396ef47bd9b9140f444b85e5308f95df774e6d9bf6d2ee1b6b3f8df7b\",\n    \"created_by_session\": \"01M8PE5GJJT5ABTZEGCMNM5ABY\",\n    \"expected_revision\": 164,\n    \"id\": \"01M8PEZCVYR1016S70DQPJ5P1A\",\n    \"mutation_type\": \"work.progress\",\n    \"patch\": {\n      \"changes\": {\n        \"next_action\": \"登记本轮证据；下一任务 KCE-007 的受控审批、版本与即时失效。\",\n        \"status\": \"in_progress\"\n      },\n      \"intent\": \"55 项测试、17 项持久合成实测和评审已核对，准备绑定证据。\",\n      \"source_config\": {\n        \"adapter_options\": {},\n        \"adapter_version\": 5,\n        \"context_profile\": \"minimal\",\n        \"mapping_key\": \"ledger|.awr/intake/work-ledger.yaml\"\n      },\n      \"target\": {\n        \"kind\": \"work_item\",\n        \"meta\": {\n          \"external_key\": \"KCE-006\",\n          \"id\": \"01M8P9YQTE924ZPGMQ4WJW0N1Y\",\n          \"revision\": 2,\n          \"source_ref\": {\n            \"end_line\": null,\n            \"locator\": \"file:///D:/CodeX/knowledge-capability-engine/.awr/intake/work-ledger.yaml\",\n            \"pointer\": \"/work_items/5\",\n            \"section_fingerprint\": \"sha256:9deb59ee19ab40171848a6f340e22131e9efadaa75b3f53f5bf87831b5a454a7\",\n            \"source_fingerprint\": \"sha256:65f5268396ef47bd9b9140f444b85e5308f95df774e6d9bf6d2ee1b6b3f8df7b\",\n            \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n            \"source_revision\": 16,\n            \"start_line\": null\n          }\n        }\n      },\n      \"version\": 1,\n      \"work_action\": {\n        \"action\": \"progress\",\n        \"from\": \"in_progress\",\n        \"to\": \"in_progress\"\n      }\n    },\n    \"project_id\": \"01M8K60FH2NNEJ2GSC26PKEZ40\",\n    \"revision\": 5,\n    \"source_id\": \"01M8K60FH40AHZST10RQ05K7JM\",\n    \"status\": \"applied\",\n    \"work_item_id\": \"01M8P9YQTE924ZPGMQ4WJW0N1Y\"\n  },\n  \"recovery_directory\": \".awr/mutations/01M8PEZCWZ903BFQ2MD0KDP32J\",\n  \"source_check\": null,\n  \"source_refresh_performed\": true,\n  \"source_write_performed\": true,\n  \"write_outcome\": \"applied\"\n}\n",
+  "stderr": ""
+}

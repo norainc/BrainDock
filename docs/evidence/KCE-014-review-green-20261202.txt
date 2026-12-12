@@ -1,0 +1,12 @@
+test_connection_reuses_one_fixed_isolated_process_and_closes (test_basic_memory.PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes) ... Executing <Task finished name='Task-2' coro=<PersistentConnectionTests.test_connection_reuses_one_fixed_isolated_process_and_closes() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_basic_memory.py:309> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 1.260 seconds
+ok
+test_connection_start_failure_is_sanitized_and_never_retried (test_basic_memory.PersistentConnectionTests.test_connection_start_failure_is_sanitized_and_never_retried) ... ok
+test_real_failed_child_stderr_does_not_escape (test_basic_memory.PersistentConnectionTests.test_real_failed_child_stderr_does_not_escape) ... ok
+test_stdio_spawn_does_not_inherit_host_identity_values (test_basic_memory.PersistentConnectionTests.test_stdio_spawn_does_not_inherit_host_identity_values) ... ok
+test_recovery_index_budget_is_bounded_and_not_boolean (test_basic_memory.RecoveryIndexBudgetTests.test_recovery_index_budget_is_bounded_and_not_boolean) ... ok
+test_trusted_recovery_index_budget_does_not_extend_reads (test_basic_memory.RecoveryIndexBudgetTests.test_trusted_recovery_index_budget_does_not_extend_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.954s
+
+OK

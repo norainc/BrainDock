@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "work_item": "KCE-010",
+  "source_sha": "bc68c3aa9245a48031aa842a21ad994e09d3f7899ddee5514248ff77bd4b4274",
+  "verified_at": 1796116569017,
+  "command": "kce010_verify.py; kce010_apm.py; kce010_client.py; kce010_os.py KCE-010-os-final-2.json",
+  "scope": [
+    "本地合成能力清单/Registry及APM原生分发组件",
+    "完整A08/G1、真实Capability Git发布、Claude模型和认证Harness安全未验"
+  ],
+  "checks": [
+    {
+      "name": "固定来源的能力清单与目录",
+      "passed": true,
+      "details": "140CI含Registry14/APM8；strict schema、来源许可声明/正文资源hash、精确依赖DAG、闭包权限、draft及漂移失败关闭；五样例draft，内容快照非Gitcommit。",
+      "criteria": [
+        "能力 manifest/registry 使用 Capability Git 权威，固定版本、来源/hash/权限声明；拒绝重复ID、未知字段和不兼容依赖，不重建包管理器"
+      ]
+    },
+    {
+      "name": "原生APM分发、锁定与回滚",
+      "passed": true,
+      "details": "实际已审APM0.39.1合成16项，v4原生锁、双target20文件、重复frozen、漂移拒绝、旧审核源旧原生锁回滚、手工文件与未信任lifecycle保护；三处部署集合及未知分支拒绝已修后复审。",
+      "criteria": [
+        "通过已审 APM 公开接口完成合成包分发、锁定、漂移检测及回滚；不覆盖手工 AGENTS.md，不自动信任 hooks/lifecycle"
+      ]
+    },
+    {
+      "name": "客户端、权限证据及真实验收边界",
+      "passed": true,
+      "details": "真实Codex两项no-tools发现/静态拒绝；非root只读无网络容器10项+Linux22全过；独立评审三项必须修关闭，主agent亲核。Claude按ADR-019后置；完整A08/真实执行隔离/G1未验，docs/ADR-033同步。",
+      "criteria": [
+        "按 A08 记录实际客户端发现、权限隔离及正负向证据；Claude 模型交互按 ADR-019 后置，不把文件生成当模型兼容"
+      ]
+    }
+  ]
+}

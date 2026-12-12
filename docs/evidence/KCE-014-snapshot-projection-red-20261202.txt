@@ -1,0 +1,29 @@
+test_search_projects_the_current_read_without_second_backend_read (test_router.RouterTests.test_search_projects_the_current_read_without_second_backend_read) ... Executing <Task finished name='Task-1' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.239 seconds
+FAIL
+
+======================================================================
+FAIL: test_search_projects_the_current_read_without_second_backend_read (test_router.RouterTests.test_search_projects_the_current_read_without_second_backend_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_router.py", line 53, in test_search_projects_the_current_read_without_second_backend_read
+    self.assertEqual(reads, ["wiki/seed.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['wiki/seed.md', 'wiki/seed.md'] != ['wiki/seed.md']
+
+First list contains 1 additional elements.
+First extra element 1:
+'wiki/seed.md'
+
+- ['wiki/seed.md', 'wiki/seed.md']
++ ['wiki/seed.md']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.336s
+
+FAILED (failures=1)

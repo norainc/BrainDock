@@ -1,0 +1,39 @@
+Executing <Task finished name='Task-1' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.238 seconds
+.Executing <Task finished name='Task-6' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.230 seconds
+Executing <Task finished name='Task-7' coro=<RouterTests.test_router_expired_requires_explicit_evidence() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:54> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.287 seconds
+.Executing <Task finished name='Task-11' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.233 seconds
+Executing <Task finished name='Task-12' coro=<RouterTests.test_router_exploration_slot_and_retrieved_does_not_heat() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:87> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 2.223 seconds
+.Executing <Task finished name='Task-16' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.224 seconds
+.Executing <Task finished name='Task-21' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.226 seconds
+Executing <Task finished name='Task-22' coro=<RouterTests.test_router_late_revoke_discards_previously_read_hit() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:63> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.428 seconds
+.Executing <Task finished name='Task-26' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.230 seconds
+Executing <Task finished name='Task-27' coro=<RouterTests.test_router_no_answer_and_invalid_budget() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:33> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.103 seconds
+.Executing <Task finished name='Task-31' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.226 seconds
+.Executing <Task finished name='Task-36' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.227 seconds
+Executing <Task finished name='Task-37' coro=<RouterTests.test_router_unapproved_revoked_and_pollution() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:23> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.152 seconds
+.Executing <Task finished name='Task-41' coro=<RouterTests.asyncSetUp() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_router.py:13> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.230 seconds
+E
+======================================================================
+ERROR: test_search_contract_ignores_untrusted_content (test_router.RouterTests.test_search_contract_ignores_untrusted_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_router.py", line 136, in test_search_contract_ignores_untrusted_content
+    self.assertEqual(await BasicMemoryMCP(Session(), project="bound").search("cold"), dict(paths=[], has_more=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CodeX\knowledge-capability-engine\packages\kce_core\adapters\basic_memory.py", line 45, in search
+    return search_paths(await self._call("bm_search", dict(query=query, mode="text", items=["note"],
+        compact=True, page=1, page_size=30)))
+  File "D:\CodeX\knowledge-capability-engine\packages\kce_core\adapters\search.py", line 13, in search_paths
+    raise KCEError("UNAVAILABLE", "BM ������Ӧ������")
+kce_core.errors.KCEError: BM ������Ӧ������
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.471s
+
+FAILED (errors=1)

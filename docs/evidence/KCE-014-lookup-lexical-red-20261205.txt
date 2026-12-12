@@ -1,0 +1,21 @@
+Executing <Task finished name='Task-2' coro=<AuthorityReadScopeTests.test_lookup_snapshot_checks_lexical_root_before_resolution() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py:78> exception=AssertionError('KCEError not raised') created at D:\Program\Lib\asyncio\runners.py:101> took 0.215 seconds
+F
+======================================================================
+FAIL: test_lookup_snapshot_checks_lexical_root_before_resolution (test_authority_read_scope.AuthorityReadScopeTests.test_lookup_snapshot_checks_lexical_root_before_resolution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Program\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Program\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodeX\knowledge-capability-engine\tests\test_authority_read_scope.py", line 96, in test_lookup_snapshot_checks_lexical_root_before_resolution
+    with self.assertRaises(KCEError) as error:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: KCEError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.276s
+
+FAILED (failures=1)

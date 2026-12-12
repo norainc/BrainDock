@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "work_item": "KCE-002",
+  "source_sha": "5f485bcc3d1be532a38d761b8d685c3ff6a0f545bd28c801c5605778f6270b66",
+  "command": "依次实际执行 g0_harness_results.py、g0_restricted_verify.py、g0_verify.py，再核验 G0-input-source.zip 及全部输入 hash；模型原始事件另存，不重称为新模型运行。",
+  "scope": [
+    "G0 技术可行性与限定基础开发前置",
+    "source_sha 是明确标注的 G0 输入内容快照 SHA256，不是 Git commit",
+    "不包含真实库/生产授权/全 Harness 或效率产品验收"
+  ],
+  "verified_at": 1796044074741,
+  "checks": [
+    {
+      "name": "KCE-002-criterion-1",
+      "passed": true,
+      "details": "真实 Obsidian UI、BM/Git/reindex 10 项闭环、APM 分发/冻结/漂移/回滚/所有权/lifecycle 证据已核；真实远端策略与完整 A08/A17 未认证。 证据：G0-GATE-20261130.md、G0-delivery-verification.json、G0-restricted-verification.json、G0-harness-results.json；输入归档已逐项验 hash。",
+      "criteria": [
+        "V02–V04 在隔离目录执行，保留命令、结果、锁定依赖、冲突及回滚证据"
+      ]
+    }
+  ]
+}

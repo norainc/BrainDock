@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+runtime/
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+__pycache__/
+.venv/
+.pytest_cache/
+reports/
+
+# AWR local runtime state
+.awr/state.db
+.awr/state.db-*
+.awr/artifacts/
+.awr/mutations/
+.awr/cache/
+.awr/clients/
+.awr/executions/
