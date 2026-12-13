@@ -11,7 +11,7 @@ import argparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages"))
 from kce_core.harness import load_gateway
-from kce_core.adapters.harness_mcp import make_server
+from kce_core.adapters.harness_mcp import run_stdio
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--config", required=True)
@@ -24,7 +24,7 @@ async def serve():
         gateway.router.adapter.backend = backend
         await backend.ready()
         gateway.prepare_observatory()
-        await make_server(gateway).run_stdio_async()
+        await run_stdio(gateway)
 
 
 try:
