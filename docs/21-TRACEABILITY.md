@@ -250,3 +250,11 @@ Windows Python 3.12 与 Basic Memory 1.0.0 的官方索引和 MCP 查询在独�
 Windows Python 3.12 的早期 BM 生命周期与 Gateway 联测两轮均未完成七阶段。第二轮在未索引时实际 BM 会话未开放，`UNAVAILABLE` 发生在入口之前。健康阶段查询成功，但合成热题未返回预期 ID；关闭真实 BM stdio 会话以后，Gateway 对热题和无命中词均返 `UNAVAILABLE` 且无 `data`。重启阶段 BM 会话未打开，脚本处理该结果时中断，尚未执行这一轮的索引损坏与恢复。该版手工组装真实 Gateway，正式启动器另有 `backend.ready()`。原始回执 `runtime/kce014/a06-gateway-lifecycle-47b757d01e67/report.json`，SHA-256 `41cbbfc170564c19ed785c805547f81420ce967ba2f2207227b328fa099ccce4`。
 
 [Linux 冻结卷生命周期探针](evidence/kce014_a06_gateway_lifecycle.py)使用正式 `load_gateway`、实际 BM 1.0.0 和 `backend.ready()` 顺序。冻结的 1,000 篇 Markdown 和种子卷只读，故障注入限定在临时派生索引。单次复跑完成六个独立进程阶段，十项检查通过。派生库缺失在就绪检查拒绝，派生库损坏在建立连接时拒绝。重建前后各做两次启动，四个健康阶段均返回同一热题 ID、版本、章节摘要及正常空结果。关闭每个真实 BM stdio 会话后，两类查询均返回 `UNAVAILABLE` 且无 `data`。公开索引重建实际耗时 261.43 秒，超过首轮 180 秒上限。900 秒是隔离探针的恢复上限，正式查询预算沿用现有设置。复跑后源文件摘要不变，健康派生库和注入的损坏文件均保留。成功回执 `runtime/kce014/a06-gateway-lifecycle-linux-index900.log`，SHA-256 `e204e5b3ac0b097a894224a27adda385250baa62492bfc308b47955e8cd59037`。失败回执 `runtime/kce014/a06-gateway-lifecycle-linux-index180-failed.log`，SHA-256 `5de4ed3c7f62d315946fd43f4a86732c5841755345d6abd99f43353de1ffe598`。此试验沿用完整校验，正式代际快路和 A06 性能仍未验收。
+
+### 2026-12-17 跨进程协调锁与公开 SDK 有界提交接入
+
+将预置跨进程协调锁（`.knowledge/commit.lock`）与单槽有界提交输出流（`BoundedCommitStream`）正式接入核心发布写入与公开 MCP stdio 适配：
+- `PublicationAuthority.bootstrap` 预置 `.knowledge/commit.lock`，`PublicationAuthority._save` 在替换 `.knowledge/publications.json` 时同步获取 `commit_lock`；若协调文件被替换为目录或链接则拒绝（`FORBIDDEN`），`required=True` 时缺失则拒绝（`UNAVAILABLE`）。
+- `HarnessGateway.commit_guard()` 绑定部署策略摘要、控制面戳记（`PublicationAuthority.commit_stamp`）与跨进程 `commit_lock`；`harness_mcp.run_stdio_streams` / `run_stdio` 在响应进入单槽有界队列前于协调锁内复核戳记与队列容量，不持锁等待下游 I/O。
+- 在本机 `runtime/g0/venv`（Windows Python 3.13.14）运行定向回归 `tests/test_mcp_commit_stream.py` 5 项全部通过（覆盖缺失/目录拒绝、跨进程互斥与进程退出释放、入队前撤权 `CONFLICT` 且无 `data`、下游背压队列满 `UNAVAILABLE` 且不阻塞管理员撤权、任务取消清理），随后运行 `ci/check.py` 共 310 项测试（309 通过、1 项因卷无 8.3 短文件名跳过），`doctor` 与 `kb validate` 通过。
+- 剩余未验：Linux 双身份跨进程锁容器实测、真实 OS stdout 管道饱和与长连接订阅取消、当前环境 A06 三轮性能复验及 A12 真实 Token 对照；G2 仍未放行。

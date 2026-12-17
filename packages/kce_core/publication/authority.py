@@ -25,7 +25,7 @@ from ..wiki_projection import MAX_PROJECTION_BYTES, compile_projection, encode_p
 from .. import validation
 from .identity import current_principal
 from .read_paths import make_read_path_pass, _metadata
-from .io import atomic_json, checked, install_new, private_directory, publication_state_bytes, publication_state_snapshot, strict_json, strict_json_snapshot, write_new, writer_lock
+from .io import atomic_json, checked, commit_lock, install_new, private_directory, publication_state_bytes, publication_state_snapshot, strict_json, strict_json_snapshot, write_new, writer_lock
 
 NOTE_LIMIT = 1024 * 1024
 FORMAL = {"wiki", "memory", "sources", "experience", "principles"}
@@ -69,6 +69,7 @@ class PublicationAuthority:
         allowed = list(reviewers) if reviewers is not None else [current_principal(domain_id)]
         atomic_json(policy_path, dict(version=1, domain_id=domain_id, reviewers=allowed), initial=True)
         atomic_json(state_path, dict(version=1, domain_id=domain_id, access_epoch=0, records={}, reviews=[]), initial=True)
+        write_new(checked(root, ".knowledge/commit.lock"), b"0", mode=0o644)
         return cls(root, domain_id)
 
     def _policy(self, *, _snapshot=False):
@@ -222,9 +223,21 @@ class PublicationAuthority:
         check_schema()
         return state
 
+    def commit_stamp(self):
+        """返回提交临界区核验的控制面不可变摘要。"""
+        for name in (".knowledge/review-policy.json", ".knowledge/publications.json"):
+            lexical = self.root / name
+            for component in (lexical, *lexical.parents):
+                _metadata(component)
+        _, policy_sha = self._policy(_snapshot=True)
+        state_sha = digest(publication_state_bytes(checked(self.root, ".knowledge/publications.json")))
+        return (str(self.root), policy_sha, state_sha)
+
     def _save(self, state):
         validate_schema(state, "publication-state.schema.json")
-        atomic_json(checked(self.root, ".knowledge/publications.json"), state)
+        path = checked(self.root, ".knowledge/publications.json")
+        with commit_lock(self.root, required=False, timeout_seconds=0.5):
+            atomic_json(path, state)
 
     def _transition(self, state, record, action, actor):
         state["access_epoch"] += 1

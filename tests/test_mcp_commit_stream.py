@@ -1,0 +1,279 @@
+"""KCE-014/A06：预置跨进程协调锁与公开 MCP SDK 有界提交输出流测试。"""
+import asyncio
+from contextlib import suppress
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+import anyio
+from mcp import types
+from mcp.shared.message import SessionMessage
+
+from kce_core.adapters.harness_mcp import run_stdio_streams
+from kce_core.errors import KCEError
+from kce_core.publication.authority import PublicationAuthority
+from kce_core.publication.io import commit_lock
+import test_harness as harness_fixture
+
+
+class CommitLockAndStreamTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.harness = harness_fixture.HarnessTests()
+        await self.harness.asyncSetUp()
+        self.root = self.harness.root
+        self.authority = self.harness.authority
+        self.harness.gateway._commit_stamp = self.authority.commit_stamp
+        self.harness.gateway._commit_lock = lambda: commit_lock(self.root, required=False)
+
+    async def asyncTearDown(self):
+        await self.harness.asyncTearDown()
+
+    def test_bootstrap_provisions_commit_lock_and_rejects_missing_or_directory(self):
+        lock_file = self.root / ".knowledge" / "commit.lock"
+        self.assertTrue(lock_file.is_file())
+
+        # 替换为目录时，写入口与 commit_lock 均必须拒绝
+        lock_file.unlink()
+        with self.assertRaises(KCEError) as missing_err:
+            with commit_lock(self.root, required=True, timeout_seconds=0.05):
+                pass
+        self.assertEqual(missing_err.exception.code, "UNAVAILABLE")
+
+        lock_file.mkdir()
+        with self.assertRaises(KCEError) as dir_err:
+            with commit_lock(self.root, required=True, timeout_seconds=0.05):
+                pass
+        self.assertEqual(dir_err.exception.code, "FORBIDDEN")
+
+        with self.assertRaises(KCEError) as revoke_err:
+            self.authority.revoke(self.harness.identifier, expected_revision=1)
+        self.assertEqual(revoke_err.exception.code, "FORBIDDEN")
+
+    def test_commit_lock_cross_process_exclusion_and_release(self):
+        lock_file = self.root / ".knowledge" / "commit.lock"
+        packages_dir = str(Path(__file__).resolve().parents[1] / "packages")
+        holder_code = (
+            "import sys\n"
+            "from pathlib import Path\n"
+            f"sys.path.insert(0, {packages_dir!r})\n"
+            "from kce_core.publication.io import commit_lock\n"
+            "with commit_lock(Path(sys.argv[1]), required=True, timeout_seconds=1.0):\n"
+            "    print('held', flush=True)\n"
+            "    sys.stdin.read()\n"
+        )
+        proc = subprocess.Popen(
+            [sys.executable, "-I", "-c", holder_code, str(self.root)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            ready = proc.stdout.readline().strip()
+            if ready != "held":
+                self.fail(f"holder failed: {proc.stderr.read()}")
+            with self.assertRaises(KCEError) as busy_err:
+                with commit_lock(self.root, required=True, timeout_seconds=0.05):
+                    pass
+            self.assertEqual(busy_err.exception.code, "UNAVAILABLE")
+
+            # 持锁期间写入口也无法抢占修改
+            with self.assertRaises(KCEError) as write_busy:
+                self.authority.revoke(self.harness.identifier, expected_revision=1)
+            self.assertEqual(write_busy.exception.code, "UNAVAILABLE")
+        finally:
+            if proc.stdin:
+                proc.stdin.close()
+            if proc.stdout:
+                proc.stdout.close()
+            if proc.stderr:
+                proc.stderr.close()
+            proc.wait(timeout=10)
+
+        # 进程退出后锁自动释放，恢复可用
+        with commit_lock(self.root, required=True, timeout_seconds=0.2):
+            pass
+        self.assertEqual(lock_file.read_bytes(), b"0")
+
+    async def test_public_stdio_stream_rejects_revocation_before_commit(self):
+        client_to_server_send, server_read = anyio.create_memory_object_stream(16)
+        server_write, server_to_client_recv = anyio.create_memory_object_stream(16)
+
+        original_call = self.harness.gateway.call
+        revoked = False
+
+        async def revoke_after_gateway_call(name, arguments):
+            nonlocal revoked
+            res = await original_call(name, arguments)
+            if name == "kb_read" and res.get("ok") and not revoked:
+                revoked = True
+                self.authority.revoke(self.harness.identifier, expected_revision=1)
+            return res
+
+        self.harness.gateway.call = revoke_after_gateway_call
+
+        async def run_client():
+            async with client_to_server_send, server_to_client_recv:
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=1, method="initialize", params={
+                        "protocolVersion": "2025-11-25",
+                        "capabilities": {},
+                        "clientInfo": {"name": "test-client", "version": "1.0"},
+                    })
+                ))
+                init_resp = await server_to_client_recv.receive()
+                self.assertEqual(init_resp.message.id, 1)
+
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCNotification(jsonrpc="2.0", method="notifications/initialized")
+                ))
+
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=2, method="tools/call", params={
+                        "name": "kb_read",
+                        "arguments": {"id": self.harness.identifier, "section": "quick"},
+                    })
+                ))
+                call_resp = await server_to_client_recv.receive()
+                self.assertTrue(hasattr(call_resp.message, "result"), repr(call_resp.message))
+                result = call_resp.message.result
+                payload = result["structuredContent"]
+                self.assertFalse(payload["ok"])
+                self.assertEqual(payload["error"]["code"], "CONFLICT")
+                self.assertNotIn("data", payload)
+                self.assertTrue(result.get("isError"))
+
+        async with anyio.create_task_group() as tg:
+            tg.start_soon(run_stdio_streams, self.harness.gateway, server_read, server_write)
+            await run_client()
+            tg.cancel_scope.cancel()
+
+    async def test_public_stdio_stream_backpressure_and_cancellation(self):
+        client_to_server_send, server_read = anyio.create_memory_object_stream(16)
+        raw_write, server_to_client_recv = anyio.create_memory_object_stream(16)
+
+        gate = asyncio.Event()
+        first_blocked = asyncio.Event()
+        call_count = 0
+
+        class SlowWriteStream:
+            async def send(self, item):
+                nonlocal call_count
+                msg = getattr(item.message, "root", item.message)
+                if hasattr(msg, "result") and isinstance(msg.result, dict) and "structuredContent" in msg.result:
+                    call_count += 1
+                    if call_count == 1:
+                        first_blocked.set()
+                        await gate.wait()
+                await raw_write.send(item)
+
+            async def aclose(self):
+                await raw_write.aclose()
+
+        slow_write = SlowWriteStream()
+
+        async def run_client():
+            async with client_to_server_send, server_to_client_recv:
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=1, method="initialize", params={
+                        "protocolVersion": "2025-11-25",
+                        "capabilities": {},
+                        "clientInfo": {"name": "test-client", "version": "1.0"},
+                    })
+                ))
+                await server_to_client_recv.receive()
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCNotification(jsonrpc="2.0", method="notifications/initialized")
+                ))
+
+                # 第一个请求进入 pump 并阻塞在 SlowWriteStream
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=2, method="tools/call", params={
+                        "name": "kb_read",
+                        "arguments": {"id": self.harness.identifier, "section": "quick"},
+                    })
+                ))
+                await asyncio.wait_for(first_blocked.wait(), timeout=5)
+
+                # 第二个请求填满单槽队列，第三个请求触发队列满拒绝（UNAVAILABLE）
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=3, method="tools/call", params={
+                        "name": "kb_read",
+                        "arguments": {"id": self.harness.identifier, "section": "quick"},
+                    })
+                ))
+                await asyncio.sleep(0.1)
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=4, method="tools/call", params={
+                        "name": "kb_read",
+                        "arguments": {"id": self.harness.identifier, "section": "quick"},
+                    })
+                ))
+                # 等待第 3、4 个请求完成队列判断后再测撤权
+                await asyncio.sleep(0.2)
+
+                # 验证阻塞期间协调锁未被占用：管理员仍可正常撤权！
+                revoked = self.authority.revoke(self.harness.identifier, expected_revision=1)
+                self.assertEqual(revoked["state"], "revoked")
+
+                # 放行下游，检查已提交的第 2 个请求成功送达，第 4 个请求被队列满拒绝为 UNAVAILABLE 且无 data
+                gate.set()
+                responses = {}
+                for _ in range(3):
+                    resp = await asyncio.wait_for(server_to_client_recv.receive(), timeout=5)
+                    msg = getattr(resp.message, "root", resp.message)
+                    responses[msg.id] = msg.result["structuredContent"]
+                self.assertTrue(responses[2]["ok"])
+                self.assertFalse(responses[4]["ok"])
+                self.assertEqual(responses[4]["error"]["code"], "UNAVAILABLE")
+                self.assertNotIn("data", responses[4])
+
+        async with anyio.create_task_group() as tg:
+            tg.start_soon(run_stdio_streams, self.harness.gateway, server_read, slow_write)
+            await run_client()
+            tg.cancel_scope.cancel()
+
+    async def test_public_stdio_stream_cancellation_cleans_up_without_leak(self):
+        client_to_server_send, server_read = anyio.create_memory_object_stream(16)
+        raw_write, server_to_client_recv = anyio.create_memory_object_stream(16)
+        entered_downstream = asyncio.Event()
+
+        class BlockingWrite:
+            async def send(self, item):
+                msg = getattr(item.message, "root", item.message)
+                if hasattr(msg, "result") and isinstance(msg.result, dict) and "structuredContent" in msg.result:
+                    entered_downstream.set()
+                    await asyncio.Future()
+                await raw_write.send(item)
+
+            async def aclose(self):
+                await raw_write.aclose()
+
+        async with client_to_server_send, server_read, raw_write, server_to_client_recv:
+            async with anyio.create_task_group() as tg:
+                tg.start_soon(run_stdio_streams, self.harness.gateway, server_read, BlockingWrite())
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=1, method="initialize", params={
+                        "protocolVersion": "2025-11-25",
+                        "capabilities": {},
+                        "clientInfo": {"name": "test-client", "version": "1.0"},
+                    })
+                ))
+                await server_to_client_recv.receive()
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCNotification(jsonrpc="2.0", method="notifications/initialized")
+                ))
+                await client_to_server_send.send(SessionMessage(
+                    types.JSONRPCRequest(jsonrpc="2.0", id=2, method="tools/call", params={
+                        "name": "kb_read",
+                        "arguments": {"id": self.harness.identifier, "section": "quick"},
+                    })
+                ))
+                await asyncio.wait_for(entered_downstream.wait(), timeout=5)
+                tg.cancel_scope.cancel()
+
+        # 取消后协调锁必须未残留占用
+        with commit_lock(self.root, required=True, timeout_seconds=0.05):
+            pass

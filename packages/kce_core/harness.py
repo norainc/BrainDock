@@ -1,6 +1,7 @@
 """固定单域的模型工具白名单；不持有审核入口、任务状态或通用执行器。"""
 from copy import deepcopy
 from contextlib import nullcontext
+import hashlib
 import json
 import re
 from uuid import uuid4
@@ -37,13 +38,27 @@ POLICY_FIELDS = {"version", "domain_id", "harness", "harness_version", "model_pr
 
 class HarnessGateway:
     def __init__(self, router, *, policy_lookup, domain_id, harness, harness_version,
-                 model_provider, allowed_model_providers, composer=None, read_scope=None):
+                 model_provider, allowed_model_providers, composer=None, read_scope=None,
+                 commit_stamp=None, commit_lock=None):
         self.router, self.composer, self.policy_lookup = router, composer, policy_lookup
         self.identity = dict(domain_id=domain_id, harness=harness, harness_version=harness_version, model_provider=model_provider)
         self.allowed_model_providers = tuple(allowed_model_providers)
         self._read_scope = read_scope or nullcontext
+        self._commit_stamp = commit_stamp
+        self._commit_lock = commit_lock or nullcontext
         if router.adapter.domain_id != domain_id:
             raise KCEError("FORBIDDEN", "网关与知识域不一致")
+
+    def commit_guard(self):
+        """返回提交临界区所需的戳记函数和跨进程协调锁。"""
+        def stamp():
+            policy = self._policy()
+            policy_sha = hashlib.sha256(
+                json.dumps(policy, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            authority_stamp = self._commit_stamp() if self._commit_stamp is not None else None
+            return (policy_sha, authority_stamp)
+        return stamp, self._commit_lock
 
     def _policy(self):
         try:
@@ -175,7 +190,7 @@ def load_gateway(config):
     """仅受信 launcher 调用；config/源/策略/父目录必须由部署者保护。"""
     from pathlib import Path
     from .deployment import load_deployment
-    from .publication.io import checked, strict_json
+    from .publication.io import checked, commit_lock, strict_json
     from .publication.authority import PublicationAuthority
     from .adapters.basic_memory_cli import BasicMemoryCLI
     from .knowledge import KnowledgeAdapter
@@ -200,7 +215,8 @@ def load_gateway(config):
         checked(deployment.base, policy_name)), domain_id=deployment.domain_id,
         harness=initial.get("harness"), harness_version=initial.get("harness_version"),
         model_provider=initial.get("model_provider"), allowed_model_providers=deployment.allowed_model_providers,
-        read_scope=authority.read_scope)
+        read_scope=authority.read_scope, commit_stamp=authority.commit_stamp,
+        commit_lock=lambda: commit_lock(authority.root, required=False))
     policy = gateway._policy()
     collector = None
     try:

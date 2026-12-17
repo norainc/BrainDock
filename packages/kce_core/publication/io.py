@@ -4,7 +4,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import stat
+import time
 from uuid import uuid4
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 from ..deployment import resolve_within
 from ..errors import KCEError
@@ -138,3 +145,54 @@ def install_new(path: Path, raw: bytes):
         raise KCEError("CONFLICT", "正文目标竞争出现，保留双方") from None
     except OSError:
         raise KCEError("UNAVAILABLE", "正文安装失败，保留候选与旧版本") from None
+
+
+def commit_lock_path(root: Path) -> Path:
+    return checked(root, ".knowledge/commit.lock")
+
+
+@contextmanager
+def commit_lock(root: Path, *, required: bool = False, timeout_seconds: float = 2.0):
+    """只读句柄跨进程协调锁；协调提交临界区与写入口状态切换。"""
+    path = commit_lock_path(root)
+    try:
+        info = os.lstat(path)
+    except FileNotFoundError:
+        if required:
+            raise KCEError("UNAVAILABLE", "跨进程协调锁未预置") from None
+        yield
+        return
+    except OSError:
+        raise KCEError("UNAVAILABLE", "跨进程协调锁不可访问") from None
+    if not stat.S_ISREG(info.st_mode):
+        raise KCEError("FORBIDDEN", "跨进程协调锁文件类型无效")
+    try:
+        stream = path.open("rb")
+    except OSError:
+        raise KCEError("UNAVAILABLE", "跨进程协调锁不可用") from None
+    acquired = False
+    try:
+        deadline = time.monotonic() + max(0.0, timeout_seconds)
+        while True:
+            try:
+                if os.name == "nt":
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired = True
+                break
+            except (PermissionError, BlockingIOError, OSError):
+                if time.monotonic() >= deadline:
+                    raise KCEError("UNAVAILABLE", "跨进程协调锁繁忙") from None
+                time.sleep(0.005)
+        yield
+    finally:
+        if acquired:
+            try:
+                if os.name == "nt":
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        stream.close()
