@@ -260,4 +260,5 @@ Windows Python 3.12 的早期 BM 生命周期与 Gateway 联测两轮均未完�
 - 公开低层 SDK 对照 `docs/evidence/kce014_a06_public_stdio.py` 复跑通过（12 项观测、8 项完整匹配、3 项错误码匹配、进程均退出 0）；修复无 `request_id` 合成 stub 响应的注册边界。
 - 在断网只读挂载的 `python:3.13-slim` 容器运行 `docs/evidence/kce014_a06_linux_commit_lock.py` 通过，验证双 UID（10002/10003）只读句柄互斥、不可改名替换与进程退出释放。
 - 最终全量 `ci/check.py` 共 311 项测试（310 通过、1 项因卷无 8.3 短文件名跳过），`doctor` 与 `kb validate` 通过。
-- 剩余未验：真实长连接订阅取消、当前设备 A06 三轮性能复验及 A12 真实 Token 对照；G2 仍未放行。
+- 在冻结夹具 `runtime/kce014/authority-full-eval-20261205T142339`（Python 3.13.14、`BoundedCommitStream` 与 `commit_lock` 接入后）复跑 1,000 篇 / 33 任务三轮真实 stdio 基准（phase `full-commit-20261217`）：hot p95 为 `499.27 / 484.62 / 499.33 ms`（门槛 ≤500 ms），full p95 为 `738.82 / 764.25 / 750.37 ms`（门槛 ≤1500 ms），`ranking_not_lower=true`、`input_unchanged=true`、`code_unchanged=true`、`A06_performance_subcheck="Pass"`；报告 `runtime/kce014/authority-full-eval-20261205T142339/benchmark-full-commit-20261217.json` SHA-256 `849cbb72393910f995ba2f0426f0a9515aa78054d68354f69e5b1ee2fb63e5ee`。
+- 剩余未验：真实长连接订阅取消、A12 真实 Token 对照、跨 Harness 模型实测（Claude/DeepSeek/Gemini）；G2 仍未放行。
