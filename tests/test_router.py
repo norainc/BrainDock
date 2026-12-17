@@ -55,6 +55,29 @@ class RouterTests(unittest.IsolatedAsyncioTestCase):
         for key, value in direct.items():
             self.assertEqual(result["hits"][0][key], value)
 
+    async def test_search_reuses_current_snapshot_parse_for_wiki_projection(self):
+        from unittest.mock import patch
+        from kce_core.router import parse_note
+        from kce_core.wiki import split_sections
+        direct = await self.service.read(self.identifier)
+        with patch("kce_core.router.parse_note", wraps=parse_note) as parses, patch(
+                "kce_core.wiki.parse_note", side_effect=AssertionError("duplicate projection parse")):
+            result = await self.router.search("合成")
+        self.assertEqual(parses.call_count, 2)
+        self.assertEqual(set(result["hits"][0]), set(direct) | {"score", "relevance", "heat", "score_method"})
+        for key, value in direct.items():
+            self.assertEqual(result["hits"][0][key], value)
+
+        def revoke(body):
+            sections = split_sections(body)
+            self.authority.revoke(self.identifier, expected_revision=1)
+            return sections
+
+        with patch("kce_core.wiki.split_sections", side_effect=revoke):
+            result = await self.router.search("合成")
+        self.assertEqual(result["hits"], [])
+        self.assertEqual(result["reason"], "stale_index")
+
     async def test_router_stale_and_unavailable_do_not_return_content(self):
         self.backend.poison = dict(content="UNAPPROVED")
         result = await self.router.search("合成")
@@ -64,6 +87,34 @@ class RouterTests(unittest.IsolatedAsyncioTestCase):
             raise KCEError("UNAVAILABLE", "synthetic")
         self.backend.search = broken
         await self.reject("UNAVAILABLE", self.router.search("合成"))
+
+    async def test_search_uses_full_projection_terms_and_quick_without_resplitting(self):
+        from unittest.mock import patch
+        from kce_core.knowledge import parse_note
+        from kce_core.router import terms
+        from kce_core.wiki import split_sections
+        from kce_core.wiki_projection import compile_projection
+
+        published = await self.publish(
+            "## Quick Knowledge\n合成结论。\n\n## Detailed Wiki\nuniquedeepmarker\n", "deep")
+        self.rows = ["wiki/deep.md"]
+        expected = await self.router.search("uniquedeepmarker")
+        original = self.adapter.read_with_projection
+
+        async def compiled(identifier, **options):
+            snapshot, _ = await original(identifier, **options)
+            metadata, body = parse_note(snapshot["content"])
+            projection = compile_projection(metadata=metadata, body=body,
+                split_sections=split_sections, terms=terms)
+            return snapshot, projection
+
+        with patch.object(self.adapter, "read_with_projection", side_effect=compiled), patch(
+                "kce_core.wiki.split_sections", side_effect=AssertionError("duplicate section parse")):
+            result = await self.router.search("uniquedeepmarker")
+        self.assertEqual(result["hits"], expected["hits"])
+        self.assertEqual(len(result["hits"]), 1)
+        self.assertEqual(result["hits"][0]["id"], published["id"])
+        self.assertEqual(result["hits"][0]["relevance"], 1)
 
     async def test_router_expired_requires_explicit_evidence(self):
         published = await self.publish(fixture.BODY, "expired", id="KB-EXPIRED", review_after="2026-11-30")

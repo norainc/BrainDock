@@ -167,6 +167,77 @@ class WikiTests(unittest.IsolatedAsyncioTestCase):
         with patch("kce_core.wiki.split_sections", side_effect=extract):
             await self.reject("FORBIDDEN", self.service.read(self.identifier))
 
+    async def test_internal_projection_rejects_mismatched_parsed_snapshot(self):
+        snapshot = await self.adapter.read(self.identifier)
+        metadata, body = parse_note(snapshot["content"])
+        parsed = (snapshot, snapshot["content"], metadata, body)
+        with self.assertRaises(KCEError) as error:
+            self.service._project(dict(snapshot), _parsed=parsed)
+        self.assertEqual(error.exception.code, "STALE_INDEX")
+        snapshot["content"] += "\nchanged"
+        with self.assertRaises(KCEError) as error:
+            self.service._project(snapshot, _parsed=parsed)
+        self.assertEqual(error.exception.code, "STALE_INDEX")
+
+    async def test_compiled_quick_preserves_output_and_explicit_deep_reads(self):
+        from unittest.mock import patch
+        from kce_core.router import terms
+        from kce_core.wiki import split_sections
+        from kce_core.wiki_projection import compile_projection
+
+        expected = {section: await self.service.read(self.identifier, section=section)
+                    for section in ("quick", "detail", "evidence", "full")}
+        original = self.adapter.read_with_projection
+
+        async def compiled(identifier, **options):
+            snapshot, _ = await original(identifier, **options)
+            metadata, body = parse_note(snapshot["content"])
+            return snapshot, compile_projection(metadata=metadata, body=body,
+                split_sections=split_sections, terms=terms)
+
+        with patch.object(self.adapter, "read_with_projection", side_effect=compiled):
+            with patch("kce_core.wiki.split_sections", side_effect=AssertionError("duplicate section parse")):
+                self.assertEqual(await self.service.read(self.identifier), expected["quick"])
+            for section in ("detail", "evidence", "full"):
+                self.assertEqual(await self.service.read(self.identifier, section=section), expected[section])
+            await self.reject("BUDGET_EXCEEDED", self.service.read(self.identifier, max_tokens=1))
+            with patch.object(self.adapter, "read_with_projection", side_effect=AssertionError("unexpected projection read")):
+                for section in ("detail", "evidence", "full"):
+                    self.assertEqual(await self.service.read(self.identifier, section=section), expected[section])
+            self.authority.revoke(self.identifier, expected_revision=1)
+            await self.reject("FORBIDDEN", self.service.read(self.identifier))
+
+    async def test_missing_compiled_quick_preserves_full_body_fallback(self):
+        from unittest.mock import patch
+        from kce_core.router import terms
+        from kce_core.wiki import split_sections
+        from kce_core.wiki_projection import compile_projection
+
+        published = await self.publish("## Detailed Wiki\nSYNTHETIC_BODY", "detail-only")
+        expected = await self.service.read(published["id"])
+        original = self.adapter.read_with_projection
+
+        async def compiled(identifier, **options):
+            snapshot, _ = await original(identifier, **options)
+            metadata, body = parse_note(snapshot["content"])
+            return snapshot, compile_projection(metadata=metadata, body=body,
+                split_sections=split_sections, terms=terms)
+
+        with patch.object(self.adapter, "read_with_projection", side_effect=compiled):
+            self.assertEqual(await self.service.read(published["id"]), expected)
+        self.assertEqual(expected["section"], "full")
+        self.assertEqual(expected["fallback_reason"], "section_missing")
+
+    async def test_compiled_projection_is_bound_to_snapshot_object_and_content(self):
+        snapshot = await self.adapter.read(self.identifier)
+        projection = (snapshot, snapshot["content"], {"quick": "compiled"})
+        with self.assertRaises(KCEError) as error:
+            self.service._project(dict(snapshot), _projection=projection)
+        self.assertEqual(error.exception.code, "STALE_INDEX")
+        snapshot["content"] += "\nchanged"
+        with self.assertRaises(KCEError) as error:
+            self.service._project(snapshot, _projection=projection)
+        self.assertEqual(error.exception.code, "STALE_INDEX")
     async def test_dependent_wiki_section_refuses_revoked_source(self):
         derived = await self.service.distill("inbox/derived.md", note() | {"id": "KB-DEPENDENT"}, quick="A", detail="B", source_refs=self.refs)
         candidate = self.authority.prepare("inbox/derived.md", "wiki/derived.md", normalizer=lambda root: None)

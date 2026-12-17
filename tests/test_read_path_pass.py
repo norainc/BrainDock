@@ -72,7 +72,9 @@ class ReadPathPassTests(unittest.IsolatedAsyncioTestCase):
         def metadata(path, *args, **kwargs):
             value = original_stat(path, *args, **kwargs)
             if str(path) in (upper, lower):
-                fields = {name: getattr(value, name) for name in ("st_dev", "st_mode", "st_mtime_ns", "st_file_attributes")}
+                fields = {name: getattr(value, name) for name in (
+                    "st_dev", "st_mode", "st_mtime_ns", "st_file_attributes", "st_reparse_tag",
+                )}
                 return SimpleNamespace(**fields, st_ino=100 if str(path) == upper else 200)
             return value
         @contextmanager

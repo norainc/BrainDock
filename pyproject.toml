@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "knowledge-capability-engine"
 version = "0.1.0"
 description = "KCE 离线知识与能力基础校验"
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.12,<3.14"
 dependencies = ["jsonschema==4.26.0", "PyYAML==6.0.4"]
 
 [project.optional-dependencies]

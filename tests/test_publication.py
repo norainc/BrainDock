@@ -7,13 +7,16 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 from test_foundation import note
 from test_basic_memory import FileBackend, document
 from kce_core.errors import KCEError
 from kce_core.knowledge import KnowledgeAdapter
+from kce_core.publication import authority as publication_module
 from kce_core.publication.authority import PublicationAuthority
 from kce_core.publication.identity import current_principal
+from kce_core.wiki import WikiService
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -81,6 +84,128 @@ class PublicationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((self.root / ".knowledge/candidates/.gitignore").read_bytes(), b"*\n")
         frozen_draft = self.root / ".knowledge/candidates" / prepared["candidate_id"] / "draft.md"
         self.assertEqual(hashlib.sha256(frozen_draft.read_bytes()).hexdigest(), state["draft_sha256"])
+
+    async def test_wiki_projection_activates_with_matching_receipt_and_is_invalidated(self):
+        self.draft.write_bytes(document(note() | {"id": "KB-DRAFT-001", "embed": False},
+            "\n## Quick Knowledge\n\nshortfinding\n\n## Detailed Wiki\n\ndetailmarker\n").encode("utf-8"))
+        candidate = self.prepare()
+        bundle = self.root / ".knowledge/candidates" / candidate["candidate_id"]
+
+        async def index():
+            pending = self.authority.status(candidate["id"])
+            self.assertEqual(pending["state"], "pending_index")
+            self.assertNotIn("wiki_projection_sha256", pending)
+            self.assertFalse((bundle / "wiki-projection.json").exists())
+
+        result = await self.authority.approve(candidate["candidate_id"], candidate["sha256"],
+                                             indexer=index, backend=self.backend)
+        state = self.authority.status(candidate["id"])
+        checksum = state["wiki_projection_sha256"]
+        path = bundle / "wiki-projection.json"
+        raw = path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), checksum)
+        published = json.loads(raw)
+        self.assertEqual(published["binding"], dict(domain_id="demo", id=result["id"], revision=1,
+            checksum=result["checksum"], access_epoch=result["access_epoch"], source_refs=state["source_refs"]))
+        self.assertEqual(published["projection"]["quick"].strip(), "shortfinding")
+        self.assertIn("detailmarker", published["projection"]["terms"])
+        self.assertIn("detailmarker", published["projection"]["detail_only_terms"])
+        self.authority.revoke(result["id"], expected_revision=1)
+        revoked = self.authority.status(result["id"])
+        self.assertNotIn("wiki_projection_sha256", revoked)
+        self.assertIsNone(self.authority.lookup(result["id"]))
+        self.assertEqual(path.read_bytes(), raw)
+
+    async def test_wiki_projection_write_failure_cannot_activate_publication(self):
+        candidate = self.prepare()
+        install = publication_module.install_new
+
+        def fail_projection(path, raw):
+            if path.name == "wiki-projection.json":
+                raise KCEError("UNAVAILABLE", "合成派生写入故障")
+            return install(path, raw)
+
+        with patch.object(publication_module, "install_new", side_effect=fail_projection):
+            await self.rejects("UNAVAILABLE", self.publish(candidate))
+        state = self.authority.status(candidate["id"])
+        self.assertEqual(state["state"], "quarantined")
+        self.assertNotIn("wiki_projection_sha256", state)
+        self.assertIsNone(self.authority.lookup(candidate["id"]))
+
+    async def test_wiki_projection_preserves_conflicting_sidecar_without_activating(self):
+        candidate = self.prepare()
+        path = self.root / ".knowledge/candidates" / candidate["candidate_id"] / "wiki-projection.json"
+        original = b"different recorded content"
+        path.write_bytes(original)
+        await self.rejects("CONFLICT", self.publish(candidate))
+        state = self.authority.status(candidate["id"])
+        self.assertEqual(state["state"], "quarantined")
+        self.assertNotIn("wiki_projection_sha256", state)
+        self.assertEqual(path.read_bytes(), original)
+
+    async def test_wiki_projection_write_does_not_mask_late_content_change(self):
+        candidate = self.prepare()
+        install = publication_module.install_new
+
+        def change_after_projection(path, raw):
+            install(path, raw)
+            if path.name == "wiki-projection.json":
+                target = self.root / "wiki/published.md"
+                target.write_bytes(target.read_bytes() + b"\nCHANGED\n")
+
+        with patch.object(publication_module, "install_new", side_effect=change_after_projection):
+            await self.rejects("CONFLICT", self.publish(candidate))
+        state = self.authority.status(candidate["id"])
+        self.assertEqual(state["state"], "quarantined")
+        self.assertNotIn("wiki_projection_sha256", state)
+        self.assertIsNone(self.authority.lookup(candidate["id"]))
+
+    async def test_publish_and_revise_without_an_initial_wiki_projection(self):
+        metadata = note() | {"id": "KB-DRAFT-001", "embed": False}
+        self.draft.write_bytes(document(metadata,
+            "\n## Quick Knowledge\n\nfirst\n\n## Quick Knowledge\n\nsecond\n").encode("utf-8"))
+        first = await self.publish()
+        self.assertNotIn("wiki_projection_sha256", self.authority.status(first["id"]))
+        self.assertEqual((await self.adapter.read(first["id"]))["checksum"], first["checksum"])
+        reader = Mock(side_effect=AssertionError("legacy record tried to load a projection"))
+        experimental = KnowledgeAdapter(self.root, "demo", self.backend, self.authority.lookup,
+                                        projection_reader=reader)
+        snapshot, projection = await experimental.read_with_projection(first["id"])
+        self.assertEqual(snapshot["checksum"], first["checksum"])
+        self.assertIsNone(projection)
+        reader.assert_not_called()
+
+        self.draft.write_bytes(document(metadata, "\n## Quick Knowledge\n\nrevised\n").encode("utf-8"))
+        second = await self.publish(self.prepare(asset_id=first["id"], expected_revision=1,
+                                                 expected_checksum=first["checksum"]))
+        self.assertEqual(second["revision"], 2)
+        self.assertIn("wiki_projection_sha256", self.authority.status(second["id"]))
+
+    async def test_explicit_wiki_projection_reader_uses_existing_grants_and_checks_bytes(self):
+        self.draft.write_bytes(document(note() | {"id": "KB-DRAFT-001", "embed": False},
+            "\n## Quick Knowledge\n\ntrustedquick\n").encode("utf-8"))
+        candidate = self.prepare()
+        result = await self.publish(candidate)
+        lookup = Mock(wraps=self.authority.lookup)
+        adapter = KnowledgeAdapter(self.root, "demo", self.backend, lookup,
+                                   projection_reader=self.authority._read_wiki_projection)
+        snapshot, projection = await adapter.read_with_projection(result["id"])
+        self.assertEqual(lookup.call_count, 3)
+        self.assertEqual(snapshot, await self.adapter.read(result["id"]))
+        self.assertEqual(projection["quick"].strip(), "trustedquick")
+        self.assertEqual(await WikiService(adapter).read(result["id"]),
+                         await WikiService(self.adapter).read(result["id"]))
+
+        path = self.root / ".knowledge/candidates" / candidate["candidate_id"] / "wiki-projection.json"
+        original = path.read_bytes()
+        path.write_bytes(original.replace(b"trustedquick", b"untrustedalt"))
+        await self.rejects("UNAVAILABLE", adapter.read_with_projection(result["id"]))
+        self.assertEqual(await self.adapter.read(result["id"]), snapshot)
+        path.unlink()
+        await self.rejects("UNAVAILABLE", adapter.read_with_projection(result["id"]))
+        path.write_bytes(original)
+        self.authority.revoke(result["id"], expected_revision=1)
+        await self.rejects("FORBIDDEN", adapter.read_with_projection(result["id"]))
 
     async def test_candidate_and_original_draft_checksum_cas(self):
         prepared = self.prepare()
@@ -199,7 +324,8 @@ class PublicationTests(unittest.IsolatedAsyncioTestCase):
         from kce_core.publication.io import writer_lock
         code = "from pathlib import Path; from kce_core.publication.authority import PublicationAuthority; from kce_core.errors import KCEError; import sys\ntry:\n PublicationAuthority(Path(sys.argv[1]),'demo').prepare('inbox/proposal.md','wiki/published.md',normalizer=lambda root:None)\nexcept KCEError as error:\n print(error.code); sys.exit(error.exit_code)"
         with writer_lock(self.root):
-            result = subprocess.run([sys.executable, "-c", code, str(self.root)], capture_output=True, timeout=10)
+            # 进程启动和依赖导入也计入超时，在较慢的设备上留出余量。
+            result = subprocess.run([sys.executable, "-c", code, str(self.root)], capture_output=True, timeout=30)
         self.assertEqual(result.returncode, 4, result.stderr)
         self.assertEqual(result.stdout.strip(), b"CONFLICT")
 
@@ -235,6 +361,24 @@ class PublicationTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(self.authority.lookup(dependent["id"]))
         self.authority.revoke(source["id"], expected_revision=1)
         self.assertIsNone(self.authority.lookup(dependent["id"]))
+
+    async def test_projected_read_rechecks_sources_after_loading_projection(self):
+        source = await self.publish()
+        self.draft.write_bytes(document(note() | {"id": "KB-DRAFT-002", "sources": [source["id"]], "embed": False},
+            "\n## Quick Knowledge\n\ndependent quick\n").encode("utf-8"))
+        candidate = self.authority.prepare("inbox/proposal.md", "wiki/dependent.md", normalizer=lambda vault: None)
+        dependent = await self.publish(candidate)
+
+        def load_then_revoke(grant):
+            projection = self.authority._read_wiki_projection(grant)
+            self.authority.revoke(source["id"], expected_revision=1)
+            return projection
+
+        adapter = KnowledgeAdapter(self.root, "demo", self.backend, self.authority.lookup,
+                                   projection_reader=load_then_revoke)
+        with self.assertRaises(KCEError) as error:
+            await WikiService(adapter).read(dependent["id"])
+        self.assertEqual(error.exception.code, "FORBIDDEN")
 
     async def test_unresolved_source_later_registered_requires_new_review(self):
         source_path = self.root / "inbox/source.md"

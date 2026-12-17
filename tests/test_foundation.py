@@ -113,9 +113,14 @@ class FoundationTests(unittest.TestCase):
         self.reject(resolve_within, self.base, "linked/file.md", code="FORBIDDEN")
 
     def test_windows_ambiguous_components(self):
-        for value in (".. /file", "folder./file", "CON", "dir/NUL.txt", "x?/file", "file "):
+        for value in (".. /file", "folder./file", "CON", "dir/NUL.txt", "x?/file", "file ",
+                      "aux .md", "a/ConIn$.txt", "conout$", "folder/com¹.md",
+                      "folder/LPT³.txt", "dir\\lpt9.txt"):
             with self.subTest(value=value):
                 self.reject(resolve_within, self.base, value, code="FORBIDDEN")
+        for value in ("console.md", "com10.md", "lpt0.txt", ".config/notes.md"):
+            with self.subTest(value=value):
+                self.assertEqual(resolve_within(self.base, value), self.base / value)
 
     def test_existing_file_cannot_be_deployment_root(self):
         (self.base / "knowledge").write_text("synthetic", encoding="utf-8")

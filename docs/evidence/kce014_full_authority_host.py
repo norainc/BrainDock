@@ -1,7 +1,9 @@
 """仅调度本次1k合成准备；复用已负测的CID生命周期，未知结果不重试。"""
+import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -10,6 +12,12 @@ import kce014_public_index_host as host
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--linux-deps-volume")
+    options = parser.parse_args()
+    if options.linux_deps_volume is not None and not re.fullmatch(r"kce014-linux-deps-[0-9]{14}", options.linux_deps_volume):
+        parser.error("--linux-deps-volume must be kce014-linux-deps- followed by 14 digits")
+    linux_deps_volume = options.linux_deps_volume
     host.BASE = ROOT / "runtime/kce014" / ("full-authority-linux-"+host.STAMP)
     host.BASE.mkdir()
     volume = "kce014-full-authority-"+host.STAMP.lower()
@@ -22,7 +30,7 @@ def main():
     assert created.returncode == 0
     init_id = created.stdout.strip()
     assert len(init_id) == 64 and all(c in "0123456789abcdef" for c in init_id)
-    host.save(host.BASE / "ownership-init.json", dict(cid=init_id, volume=volume, command=init_args))
+    host.save(host.BASE / "ownership-init.json", dict(cid=init_id, volume=volume, linux_deps_volume=linux_deps_volume, command=init_args))
     result = host.start_owned(init_id, 30)
     assert result.returncode == 0 and host.stopped(init_id)["ExitCode"] == 0
     args = ["create", "--pull", "never", "--network", "none", "--read-only", "--cap-drop", "ALL",
@@ -39,6 +47,9 @@ def main():
               (original / "KCE-009-tasks.json", "/original/KCE-009-tasks.json"),
               (ROOT / "docs/evidence/KCE-014-frozen-input-20261202.json", "/frozen.json"),
               (ROOT / "runtime/kce014/authority-eval-20261202T070644/capabilities", "/capabilities-source")]
+    if linux_deps_volume is not None:
+        mounts = [(source, target) for source, target in mounts if target != "/usr/local/lib/python3.13/site-packages"]
+        args += ["--mount", f"type=volume,src={linux_deps_volume},dst=/usr/local/lib/python3.13/site-packages,readonly"]
     for name in ("kce014_public_index_probe.py", "kce014_full_authority_prepare.py"):
         mounts.append((ROOT / "docs/evidence" / name, "/evidence/"+name))
     for source, target in mounts:
@@ -54,7 +65,7 @@ def main():
     assert created.returncode == 0
     cid = created.stdout.strip()
     assert len(cid) == 64 and all(c in "0123456789abcdef" for c in cid)
-    host.save(host.BASE / "ownership.json", dict(cid=cid, volume=volume, command=args, source_sha256=before))
+    host.save(host.BASE / "ownership.json", dict(cid=cid, volume=volume, linux_deps_volume=linux_deps_volume, command=args, source_sha256=before))
     print(json.dumps(dict(stage="owned-container-created", cid=cid, fixture=str(host.BASE), volume=volume)), flush=True)
     result = host.start_owned(cid, 14400)
     state = host.stopped(cid)
@@ -66,7 +77,7 @@ def main():
     frozen = json.loads((host.BASE / "frozen.json").read_bytes())
     assert frozen["active_count"] == frozen["note_count"] == frozen["publication_count"] == 1000
     assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest() == value for p,value in before.items())
-    host.save(host.BASE / "host-verified.json", dict(cid=cid, volume=volume, source_sha256=before,
+    host.save(host.BASE / "host-verified.json", dict(cid=cid, volume=volume, linux_deps_volume=linux_deps_volume, source_sha256=before,
               source_unchanged=True, stopped=True, frozen_sha256=hashlib.sha256((host.BASE / "frozen.json").read_bytes()).hexdigest()))
     print(json.dumps(dict(stage="prepared", fixture=str(host.BASE), active=1000)), flush=True)
 

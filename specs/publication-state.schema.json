@@ -22,6 +22,7 @@
       "relative": {"type": "string", "minLength": 1},
       "revision": {"type": "integer", "minimum": 1},
       "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "wiki_projection_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
       "access_epoch": {"type": "integer", "minimum": 1},
       "state": {"enum": ["pending_index", "active", "quarantined", "revoked", "deleted"]},
       "reviewer_ref": {"type": "string", "pattern": "^os-[0-9a-f]{64}$"},

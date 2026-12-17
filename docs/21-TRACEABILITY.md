@@ -147,3 +147,106 @@ F07/A08 子项见 [KCE-010](evidence/KCE-010.md)：严格manifest、C0目录、�
 [新增实测](evidence/KCE-014-permission-binding-20261208.md)第二次父13/子19/主独立12项及实际AI复核通过：具体原生APM文件SHA→none策略→有效Docker配置与内核拒绝；旧现场不挂入，所有写探针只对新副本，draft仍不可加载，未执行Skill/模型。首次平铺目录夹具导致Registry契约冲突，原通用错误未记phase，失败/sourceZIP/退出容器保留，不推断其部分检查或唯一根因；新具名第二容器已实查停止exit0。来源绑定Must修为固定final ZIP+固定回执成员SHA+当前逐字一致，不依赖外部可变files字段。
 
 APM16项旧分发/锁/回滚与手工文件因哈希未变不重跑。该probe非获准stable执行或真实Harness发现/消费，不单凭此判完整A08。固定镜像无pull/安装，Engine29.6.2及kernel6.18.58.1另存实际版本；CLI/pipe有界不等于失败容器自动退出。G1/G2保持未通过。
+
+## 2026-12-12 A08 与 A11 既有证据复核
+
+- **A08 合成分发与权限关联。** 重核 [APM 原生回执](evidence/KCE-010-apm.json)的 16 项结果及其在 KCE-010 冻结归档中的原始字节。对照[权限关联回执](evidence/KCE-014-permission-binding-second-20261208.json)及[独立核验](evidence/KCE-014-permission-verified-20261208.json)，43 个输入均与归档逐字节一致，当前工作区同内容（含一处 CRLF 差异）。父 13 项、容器内 19 项、原独核 12 项均为通过。上述证据支持合成双目标分发、锁定、回滚、保留手工说明及具体 `none` 声明的实测隔离；真实客户端消费、模型执行和其他权限组合按其各自验收项保留。
+- **A11 周报并发子项。** [周报并发原回执](evidence/KCE-014-weekly-safety-second-20261208.json)23 项和[原独立核验](evidence/KCE-014-weekly-verified-20261208.json)13 项均通过。回执 SHA 在复原 CRLF 后吻合，源码 ZIP 与回执 SHA 一致；51 个输入在 ZIP 中逐字节吻合。工作区的 49 个共有输入内容吻合（含三处 CRLF 差异），另外 2 个运行时配置保存在归档内。历史现场覆盖实际周报运行期间撤权、四个章节拒绝、搜索返回空，且五个响应均发生在释放周报进程之前。此项补齐上文“周任务组合未验”中对现有 P0 周报的空缺；P1 周治理实现的联动仍由后续任务验收。
+
+本次是对已提交回执的核证。A06/A12、A02/A10 和涉及其他设备的验收缺口仍约束 G1/G2。
+
+## 2026-12-13 本机 A06 全量复验
+
+在当前 Windows Python 3.12.10 环境导入 1,000 篇实际批准的合成笔记，使用原 33 道任务跑完三轮。热检索 p95 为 2742.58、2136.91、1941.25 ms，全量 p95 为 5691.11、4403.47、3928.04 ms。排序维持不低于对照，A06 本机性能子项失败。12 月 5 日的通过记录继续对应当时冻结的软硬件环境。当前回执、输入 SHA、剖析与同机 Linux 诊断见[验收进度](evidence/KCE-014-progress-20261203.md#windows-312-全量检索复验)。人工质量、真实 lazy Token、剩余安全与跨设备证据仍待完成，G2 保持未放行。
+
+用户确认当前 Windows 3.12 主机就是 ADR-019 指定的另一台设备。A03/A14 的 Claude/Codex 验收可在该机准备；当前 Windows PATH 与常见安装路径未发现 Claude Code 可执行文件，获准的 Claude 模型入口也尚未核验。A17 的双设备 Git 冲突仍需原设备或一台可用的独立物理主机共同参与，并按验收要求保留双方现场证据。
+
+## 2026-12-13 A06 独立模型盲评
+
+用户决定跳过真人评审，改由 GPT-6-astra 独立盲评。评审模型仅收到匿名题面与证据，审读 33 种不同题面并将判断应用于完整内容一致的三轮记录。主 Agent 在读取分组映射前锁定 99 对的 198 项逐题评分，重核证据包散列、题号、评分完整性及每轮 33 对的组别归属。Basic Memory 全量组与 KCE Quick 组均为 99/99 通过，通过率差 0 个百分点。99 对的结构化回答逐对相同，结论适用于本批合成任务。验收机原始回执为 `runtime/kce014/independent-model-blind-review-20261213/review-summary.json`，SHA-256 `07471cc32c6ecd0dcbd4913e8262b3c30de4ea931d9ce1ee264a1f0954261326`。真人评审记为跳过，A06 性能失败与 A12 未完成的状态保持原记录，G2 未放行。
+
+## 2026-12-13 A06 同机复测与分段定位
+
+在同一 Windows 3.12.10 主机上复用 1,000 篇正式批准笔记及原 33 道题，使用同一 BM/KCE stdio 测试器跑三轮。热 p95 为 2361.80、1835.82、1440.94 ms，全量 p95 为 3320.87、2957.87、2976.41 ms。主 Agent 从独立保存的 99 行原始数据复算，排序维持不低于对照，冻结输入、代码、控制与能力文件前后一致。该轮复用的观测事件库除 100 条种子外已有 204 条事件。两项性能门槛均未达到。报告为 `runtime/kce014/authority-full-eval-20261212T192634/benchmark-windows312-volume-retry-20261213.json`，SHA-256 `054c10cb815873addffb0beb67f023c96957ebd467e86045dd6b18cfb2f38855`。
+
+正式复测结束后，另在同一真实 Gateway 与 BM MCP 会话给两个固定任务各热身一次、计时三次。`hot-01` 的批准作用域进入、返回前路径校验及退出合计 718–818 ms，BM 搜索约 53 ms。`no-answer-01` 的 BM 搜索耗时 1989–5477 ms。两类输入均返回预期结果，笔记、批准文件和产品源码字节不变。原始诊断为 `runtime/kce014/windows-search-timing-20261213.json`，范围限两个样本。方向是将全量路径和发布一致性证明移到受保护的发布或同步边界，检索围绕授权版本及候选证据校验，同时为 BM 无命中保留可靠的索引就绪判断。该方向仍需安全设计及撤权、路径异常、损坏索引等负例验证，本轮未改产品代码。
+
+## 2026-12-13 ADR-051 合成原型
+
+Basic Memory 1.0.0 已安装版本的公开接口只读核查发现，项目状态接口要遍历项目文件，搜索接口没有 KCE 发布版本证明。默认开启文件监听时，首次全新合成 profile 已能命中样本，因此这次启动无法作为未索引负例。用另一全新 profile 关闭该次测试的实时索引，再通过官方入口分阶段验证：从未索引时返回 `UNAVAILABLE`，显式建立索引后同时得到预期命中与正常空列表，停止进程并保留原数据库文件后，模拟派生索引缺失再次得到 `UNAVAILABLE`。原 Markdown 字节保持。三项断言通过，回执为 `runtime/kce014/adr051-bm-readiness-8e3370e576c4/report.json`。产品 BM 适配器继续使用现有空结果就绪检查。
+
+[LLM Wiki 设计](05-LLM-WIKI-DESIGN.md)与 [ADR-051](19-ADR.md)已明确拟实施的版本化 Quick、全文排序词项、按需证据读取及统一读取服务。A05/A11 覆盖章节回退、证据缺口、撤权和跨入口安全一致性，A06 仍使用原 1,000 篇、33 道任务和三轮门槛，A12 单独实测 Token。此条登记设计变更，未执行新产品路径或更新 G2 结论。
+
+### ADR-051 首批读取优化
+
+KnowledgeAdapter 复用首次批准校验时已经解析的来源字段，保留读前、BM 返回后与输出前的三次批准和正文复核。Router 把同一次授权读取的解析结果传给 Wiki 投影，Wiki 检查快照对象和内容一致后复用。直接章节读取继续自行解析。回归覆盖 CLI/MCP 共用的章节结果形状、对象或内容不一致拒绝、投影中途撤权、来源失效与旧笔记回退。
+
+Windows Python 3.12 `ci/check.py` 全套 285 项，284 项通过，1 项因该卷无实际 8.3 短文件名跳过。`doctor` 和两篇样例校验通过。独立评审无必须修，评审建议新增的完整返回键集合断言已单独复测通过。日志 `runtime/py312-wiki-read-20261213.log`。本次是请求内复用，尚未接入发布期持久化派生数据或缩减全库授权校验。正式 A06 性能和 A12 Token 验收状态沿用前次结论。
+
+主 Agent 用冻结 1,000 篇夹具在实际 KCE Gateway 与 BM MCP 会话复测一个热命中和一个无命中，各三次，均返回预期结果。热命中过程中 Wiki 投影阶段重复解析次数为零，Router 保留候选解析，KCE 仍执行批准复核。热样本耗时约 1.27–1.54 秒。输入与源码在诊断前后字节一致，回执 `runtime/kce014/windows-wiki-read-slice-20261213.json`。该双题诊断只验证执行路径和解析次数，不能推断整体加速或替代正式 p95。
+
+### ADR-051 首批发布预编译
+
+实际发布权威会从已审候选字节确定性编译 Quick、全文排序词项及 Detail/Evidence 独有词项。派生文件有大小上限，保存在现有私有审核候选目录。激活前回读文件，并再次核对当前正文和来源。批准记录原子激活时登记派生文件 SHA-256，撤权和删除时清除当前引用。派生写失败或期间正文变化时隔离该版本。章节异常或过大时仍可走原授权读取，经测试可在下一版本正常补入编译产物。原 1,000 条不含派生字段的冻结批准记录可由新 Schema 原字节验证。
+
+本次独立评审无必须修问题。发布和格式回归覆盖版本绑定、索引未完成时无引用、派生写失败、临界写入时正文变化、撤权、历史文件保留和兼容读取。线上检索入口尚未消费该派生文件，A06/A12 和 G2 状态沿用。
+
+真实 Basic Memory 1.0.0、Windows Python 3.12 合成发布首跑发现，含摘要的长文件名使原子安装临时路径达到 275 字符并触发写入失败，批准留在隔离状态。改用唯一候选目录内的 `wiki-projection.json` 后，临时路径缩至 210 字符，内容完整性仍由批准记录的 SHA-256 绑定。新独立夹具中，官方规范化、索引、批准回读及真实撤权均通过。同名不同字节也实测拒绝激活并保留现场。通过回执 `runtime/kce014/live-publish-wiki-6f0c901ee38f/report.json`，首次现场 `runtime/kce014/live-publish-wiki-f375a9927c94/` 保留。
+
+两次 Windows 全量回归原始日志均保留。首轮 293 项中，1 项目录重命名被系统拒绝、1 项缺 8.3 短名跳过，重命名单项复跑通过。第二次全量回归 295 项中 294 项通过、1 项跳过，`doctor` 和两篇样例通过。最终短文件名改动另跑发布及格式定向回归 10 项和同名冲突回归 1 项，全部通过。全量日志分别为 `runtime/py312-wiki-publish-ci-20261213.log` 和 `runtime/py312-wiki-publish-ci-rerun-20261213.log`。
+
+### ADR-051 隔离版派生读取
+
+同一次现有授权读取携带当前候选的派生引用。受控读取器验证有界文件、完整 SHA-256 和域、正文版本、授权 epoch 及固定来源。Router 用全文派生词项计算现有相关性，已审非空 Quick 跳过重复章节切片。旧批准无派生引用时沿用原读取，显式深读仍走正文。文件缺失、被替换或绑定校验失败时拒绝该派生读取，最终批准和正文复核保留。默认 Harness 未注入读取器，未改变正式部署安全边界。
+
+Windows Python 3.12 上，真实 Basic Memory 1.0.0 的新合成域经官方规范化、索引与回读后，普通与投影 Quick 结果逐字段一致。投影读取无需再次切片，替换字节后拒绝返回，撤权后原引用失效。回执 `runtime/kce014/live-read-wiki-47e957eed1b7/report.json`。主 Agent 定向回归 11 项通过，覆盖三次批准查询数量不增、来源在派生读取后撤回、失效派生拒绝及旧记录回退。独立评审无必须修问题。正式端到端性能、真实 lazy Token 和 Windows 保护边界仍待验证，G2 未放行。
+
+Windows 全量首轮 304 项中有 1 项准备阶段无法取得 OS 身份、1 项因卷无实际 8.3 短文件名跳过。身份失败项单独复跑通过，随后串行全量重跑 303 项通过、1 项跳过，`doctor` 和两篇样例校验通过。日志 `runtime/py312-wiki-projection-read-ci-20261213.log`、`runtime/py312-wiki-projection-read-ci-rerun-20261213.log`。
+
+### A06 受保护快照与路径枚举诊断
+
+同一知识读取中，对字节完全一致的 Markdown 复用首次解析的 YAML。每次仍检查真实路径、原始字节摘要、当前 Schema 和批准状态。定向测试证实解析一次、Schema 校验三次。BM 返回后收紧 Schema 时，即使正文未变亦拒绝输出。
+
+Windows 合成目录的独立对照用每档 12 次、每次两遍。1,000 条记录时，现有路径检查 p50 约 2,515 ms，新鲜目录枚举约 87 ms。实际新增、删除、改名、大小写变更和目录 junction 均能从新枚举观测。旧 `DirEntry` 会缓存，所得元数据也未提供可复用的文件身份。原地重解析变化及路径竞态尚未验证，批量枚举没有替换正式读路径。回执 `runtime/kce014/a06-windows-directory-3c8490e7dc37/report.json`。
+
+同一物理机的 Docker Linux 实验以非 root、断网、只读命名卷运行，实际写入拒绝。使用冻结 1,000 篇笔记，保留现有授权和正文复核，比较原路径与复用只读快照路径证明。源码和 Schema 放到容器本地临时卷后，`hot-01` 三次由约 1.24–2.01 秒到 0.60–1.14 秒，`no-answer-01` 由 2.06–4.61 秒到 1.18–1.77 秒，结果与标注一致。Windows 文件绑定上的首轮较慢，两个批次独立保留。实验只覆盖两题，Docker 只读卷及无并行写入条件限本试验，不能代替 Windows 正式安全或 A06 p95。回执 `runtime/kce014/a06-readonly-snapshot-local-source-20261213.log`。
+
+Windows Basic Memory 1.0.0 公开 API 实验复制并逐 SHA 校验 1,000 篇冻结合成笔记。已索引时，低层无命中搜索中位数 33.62 ms，全目录状态检查 2,716.18 ms。未索引、待更新两种场景也返回成功空列表，唯有项目状态分别返回 `never_indexed` 和 `pending`。官方完成增量索引后，新内容可命中。结论是低层搜索可用于受控快路，但不能独立证明空结果成立。正式适配器仍保留其索引检查。回执 `runtime/kce014/a06-bm-status-1cecf1915b8b/report.json`，SHA-256 `a6b3e90c4e39d702063857121c50f2b676b9fe126ebf21a8f6cd0eee1ba2865d`。
+
+Windows 原正式入口再次跑完 1,000 篇、33 道固定任务和三轮。热 p95 依次为 2540.67、1656.27、1759.62 ms，全量 p95 为 3550.07、3384.30、2487.42 ms。99 行独立复算一致，原排序保持，冻结文件、源码和控制未变，启动观测库有 100 条种子及 440 条既有事件。A06 性能仍失败。回执 `runtime/kce014/authority-full-eval-20261212T192634/benchmark-windows312-a06-path-20261213.json`，SHA-256 `ffcc5f3b0cea96baa6db3e10b59038a9f9ea38eec37ce30c9532fffc9bd2d58e`。
+
+在独立 Linux 只读快照上，叠加公开 BM 搜索和索引验证的两题试验启动、结束时均用官方状态接口核对 1,000 文件 SHA 集合、索引实体数、`idle` 和全部阶段无待索引项；两条查询的原始 BM 候选也与旧入口一致。`hot-01` 三次 310–593 ms，`no-answer-01` 三次 76–89 ms。只读卷与无写入假设依然限该隔离试验，正式路径未切换。回执 `runtime/kce014/a06-readonly-index-bound-20261213.log`。
+
+同一物理机扩展隔离试验到完整冻结 1,000 篇、33 道固定任务和三轮。先比对 33 道任务的公开 BM 原始候选，各轮的最终知识 ID、revision 和章节 SHA 共 99 条均与旧入口逐项一致。主 Agent 按冻结任务的 `heat_group` 复算，包含原试验输出按 `hot-` 命名漏计的 `multi-candidate`。热 p95 为 393.59、406.97、410.83 ms，全量 p95 为 393.59、405.45、406.38 ms。隔离试验三轮均低于既有数值门槛。实验依靠固定的只读知识卷、受控的临时 BM profile，以及开始和结束两次完整索引验证，仍缺正式发布代际切换、并发撤权、索引代际丢失与 Windows 权限边界验收。正式 Windows A06 保持失败。原始 99 行在 `runtime/kce014/a06-readonly-index-bound-full-20261213.log`，修正热分组后的独立回执 `runtime/kce014/a06-readonly-index-bound-full-verified-20261213.json`。
+
+### A06 快路代际交接负例
+
+在实际 Docker Linux 隔离环境由两种非 root 身份分别发布和查询。读身份针对当前指针、已发布正文、目录和文件模式的六个写入动作均被 OS 拒绝。发布身份在读请求的屏障内原子切换指针，查询复核拒绝旧代际并可读取新代际，旧文件留存。9 项通过。容器断网且根只读，root 仅用于合成夹具初始化；回执 `runtime/kce014/a06-protected-generation-two-uid-20261213.log`。这一试验只证明 Linux 角色和指针边界，不代表 Windows 启用条件。
+
+[合成代际门禁探针](evidence/kce014_a06_generation_gate.py)在真实 `PublicationAuthority` 与 `HarnessGateway.call` 中注入代际校验和异步屏障。主 Agent 独立重跑 24 项通过。在途换版、正文候选撤权、空结果索引失效及重启后旧证明均以预期 `CONFLICT` 在指定阶段拒绝，响应无 `data`。重新校验后读取的 ID、revision、正文摘要与授权 epoch 均属于当前版本，撤权内容继续排除。索引身份及 FileBackend 为合成实现，正式快路、真实发送边界和新的正式 p95 未验。回执 `runtime/kce014/a06-generation-gate-aeb50e767f18/report.json`，SHA-256 `f4813b19f722aeb4f3268c33ee49c691b0f0f6d83787868aedb3b519a11bbbb2`。
+
+Windows Python 3.12 与 Basic Memory 1.0.0 的官方索引和 MCP 查询在独立单笔记夹具完成 7 个真实新进程阶段，11 项通过。未索引、派生库缺失和无效派生库均返回 `UNAVAILABLE`。健康索引及重启后正常无命中返回空列表，官方重建与再次重启后命中恢复，原 Markdown 字节不变。主 Agent 核对 7 个进程原始回执并在另一合成目录独立复测无效派生库，启动阶段命中及无命中均拒绝。回执 `runtime/kce014/a06-index-lifecycle-e626ef228518/report.json`，SHA-256 `b5979431a19c114073b2afd3f415a441deff8cf8f956bce93b601477520c6d10`。实际 BM 故障和模拟 Gateway 票据是两组证据，仍需在受保护发布入口联测，G2 未放行。
+
+### A06 发布代际同链联测
+
+主 Agent 使用项目实际 MCP SDK 2.3.0 的 `CallToolResult` 包装，重跑合成代际门禁 24 项。逐条核对结构字段、文本内 JSON 与 `is_error`。在途失效被拒绝后，协议结果的两种表示均无 `data`。该试验认证到 MCP 响应对象序列化，stdio 写入与远端收到响应的时间边界尚未验证。回执 `runtime/kce014/a06-sdk-result-generation-5d20c93cc9c8/report.json`，SHA-256 `87cee54203295f3b3262ec740eddaba88a1b3b835eb316dac982b2312e51cfd1`。
+
+[真实依赖联测脚本](evidence/kce014_a06_live_generation.py)在断网、根只读的 Linux 容器内使用冻结的 1,000 篇笔记。发布身份 UID 10003 原子切换实验指针，查询身份 UID 10002 通过 Basic Memory 1.0.0 公开搜索和 MCP 正文读取进入实际 KCE Gateway。18 项通过。读取身份写指针遭 OS 拒绝；搜索完成后、Gateway 返回前发生换版或撤销时，拒绝在途结果且不返回 `data`。实际关闭 HTTP 客户端后，在途空结果被丢弃，新客户端也不能使用原证明。通过官方状态接口重新核对 1,000 篇索引文件、摘要和就绪状态后，热题 ID 和空结果恢复；实验共完成四次全量核验。控制撤销由实验门禁模拟，未改变冻结批准源。客户端重连、BM 服务重启和索引损坏是不同验证场景。该回执覆盖重连和 Gateway 返回，正式发布入口、对外发送边界及目标环境 A06 性能仍需验收。回执 `runtime/kce014/a06-live-generation-5e4da5708c8b/report.json`，SHA-256 `07ffa78186e57698b6e43e93e77c70b5abb1e61e8fec205555350d03ff8dd8fb`。
+
+### A06 MCP 响应发送边界
+
+[stdio 探针](evidence/kce014_a06_stdio_boundary.py)使用 Windows Python 3.12、MCP SDK 2.3.0 的真实 stdin/stdout 子进程、真实 `PublicationAuthority.revoke` 和合成正文后端。撤权在 Gateway 最终检查前完成时，外部客户端收到 `FORBIDDEN`，无 `data`。将相同撤权动作放在 Gateway 已生成成功结果、SDK 工具处理尚未返回的位置，客户端仍收到含 `data` 的旧响应，随后同一 ID 的新读取被拒绝。两次实验均检查撤权已持久化，且客户端收到的结构与文本一致。这证明 Gateway 返回为界的检查覆盖不了随后发生的撤权。回执 `runtime/kce014/a06-stdio-boundary-main.json`，SHA-256 `d1f8eecc08d66883a4e833257755b8a9052996b00e39ff3ecc2c3b5e4401b86f`。
+
+[有界提交探针](evidence/kce014_a06_stdio_commit.py)在相同 Windows Python 3.12 和 MCP SDK 2.3.0 上接入一槽实验队列，使用真实 Gateway、批准撤权和 JSON-RPC stdio 子进程，独立复跑六种串行场景通过。队列接收成功响应前撤权，热命中和空结果均拒绝且无 `data`。入队后撤权，先前已提交的响应可送达，后续读取拒绝。人为填满队列时，热命中和空结果都未进入队列，撤权在协调锁外完成。每个子进程退出 0，凭证和夹具均清理。该试验使用同进程协调锁、人工暂停队列消费，目标跨进程部署与实际 OS stdout 管道拥塞未验。回执 `runtime/kce014/a06-stdio-commit-main-20261214.log`，SHA-256 `12bb2c86f18606e52fa2406c157331853fdf9f567d26a56ead77851a764bb00c`。
+
+[Windows 协调锁探针](evidence/kce014_a06_windows_commit_lock.py)使用 Python 3.12 本地文件与 `msvcrt.locking`。两个进程用只读句柄对相同字节加非阻塞锁，持锁期间另一进程被拒绝。主动解锁或强制结束本次合成持锁进程后，另一进程均能重新取得锁，文件字节未改变。两个进程使用同一个 Windows 账号。部署时的独立身份、ACL、文件替换保护及文件系统边界仍需另验。回执 `runtime/kce014/a06-windows-commit-lock-20261214.json`，SHA-256 `6c4bec266c2c4467578ec6b89fc57f3797222c2b201e71761f6b4b4d7307c4ae`。
+
+[Linux 双身份协调锁探针](evidence/kce014_a06_linux_commit_lock.py)本次未启动容器。Docker Linux Engine 两次 `_ping` 返回 HTTP 500，Docker Desktop 的正常重启在停止阶段超时。引擎错误保存在 `runtime/kce014/a06-linux-commit-lock-20261214-engine-error.log`。Linux 双身份锁、禁止替换与进程退出释放仍无本轮通过证据。
+
+[正式启动器与 BM 联测](evidence/kce014_a06_public_launcher_live.py)使用 Windows Python 3.12.10、MCP SDK 2.3.0 和 BM 1.0.0，在冻结千篇夹具的独立副本上通过 8 项。实际 `python -I scripts/kce-mcp.py` 的工具 schema、热命中、正常空结果及批准 Quick 读取符合预期。额外参数和未公开发布工具返回预期拒绝且无 `data`。原始夹具和副本的冻结正文、批准记录、政策及部署配置均保持原哈希。无效部署启动返回 5，stdout 无协议数据。最终适配回执 `runtime/kce014/a06-public-launcher-final-20261214.log`，SHA-256 `6827ac332656db59ad2f517f20fa93cd50781502b0b74684f9d6fa3a8e04850c`。
+
+[公开低层 SDK 对照](evidence/kce014_a06_public_stdio.py)在最终版本独立复跑两种协议。Legacy 的 12 组中 8 组完整一致，3 组错误码一致，普通意外异常使用通用工具错误。Modern 的 8 组完整一致，覆盖能力发现、工具列表、成功调用、策略拒绝、显式 `MCPError`、两个空列表及缺少过滤条件的订阅拒绝。四个服务进程均退出 0。实际长连接订阅的取消及背压仍需验证。Legacy 回执 `runtime/kce014/a06-public-stdio-legacy-main-20261214.log`，SHA-256 `05687950ee171ff1aebd698ee1b374735262e665501faf4a3f4905c9ccb2f707`。Modern 回执 `runtime/kce014/a06-public-stdio-modern-main-20261214.log`，SHA-256 `4701e117b379a816a551155e345c84c9661fca8e3233182b918a87dca792176b`。
+
+Windows Python 3.12 的早期 BM 生命周期与 Gateway 联测两轮均未完成七阶段。第二轮在未索引时实际 BM 会话未开放，`UNAVAILABLE` 发生在入口之前。健康阶段查询成功，但合成热题未返回预期 ID；关闭真实 BM stdio 会话以后，Gateway 对热题和无命中词均返 `UNAVAILABLE` 且无 `data`。重启阶段 BM 会话未打开，脚本处理该结果时中断，尚未执行这一轮的索引损坏与恢复。该版手工组装真实 Gateway，正式启动器另有 `backend.ready()`。原始回执 `runtime/kce014/a06-gateway-lifecycle-47b757d01e67/report.json`，SHA-256 `41cbbfc170564c19ed785c805547f81420ce967ba2f2207227b328fa099ccce4`。
+
+[Linux 冻结卷生命周期探针](evidence/kce014_a06_gateway_lifecycle.py)使用正式 `load_gateway`、实际 BM 1.0.0 和 `backend.ready()` 顺序。冻结的 1,000 篇 Markdown 和种子卷只读，故障注入限定在临时派生索引。单次复跑完成六个独立进程阶段，十项检查通过。派生库缺失在就绪检查拒绝，派生库损坏在建立连接时拒绝。重建前后各做两次启动，四个健康阶段均返回同一热题 ID、版本、章节摘要及正常空结果。关闭每个真实 BM stdio 会话后，两类查询均返回 `UNAVAILABLE` 且无 `data`。公开索引重建实际耗时 261.43 秒，超过首轮 180 秒上限。900 秒是隔离探针的恢复上限，正式查询预算沿用现有设置。复跑后源文件摘要不变，健康派生库和注入的损坏文件均保留。成功回执 `runtime/kce014/a06-gateway-lifecycle-linux-index900.log`，SHA-256 `e204e5b3ac0b097a894224a27adda385250baa62492bfc308b47955e8cd59037`。失败回执 `runtime/kce014/a06-gateway-lifecycle-linux-index180-failed.log`，SHA-256 `5de4ed3c7f62d315946fd43f4a86732c5841755345d6abd99f43353de1ffe598`。此试验沿用完整校验，正式代际快路和 A06 性能仍未验收。

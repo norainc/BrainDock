@@ -2,6 +2,7 @@
 import asyncio
 from dataclasses import replace
 import hashlib
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
@@ -12,7 +13,7 @@ from test_foundation import note
 import yaml
 
 from kce_core.errors import KCEError
-from kce_core.knowledge import KnowledgeAdapter, ReadGrant
+from kce_core.knowledge import KnowledgeAdapter, ReadGrant, parse_note, validate_knowledge
 from kce_core.adapters.basic_memory import BasicMemoryMCP
 from kce_core.reconciliation import reconcile, require_clean_git
 
@@ -108,6 +109,32 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("SYNTHETIC_CONTENT", result["content"])
         self.grant = None
         await self.rejected("FORBIDDEN", self.adapter.read("KB-TEST-001"))
+
+    async def test_read_reuses_sources_from_validated_authority(self):
+        with (patch("kce_core.knowledge.parse_note", wraps=parse_note) as parse,
+              patch("kce_core.knowledge.validate_knowledge", wraps=validate_knowledge) as validate):
+            result = await self.adapter.read("KB-TEST-001")
+        self.assertEqual(result["sources"], note()["sources"])
+        self.assertEqual(parse.call_count, 1)
+        self.assertEqual(validate.call_count, 3)  # 读前、BM 后、输出前仍按当前 Schema 各核验一次。
+
+    async def test_read_revalidates_changed_schema_with_identical_markdown(self):
+        specs = self.root / "test-specs"
+        specs.mkdir()
+        target = specs / "knowledge.schema.json"
+        raw_schema = (ROOT / "specs/knowledge.schema.json").read_bytes()
+        target.write_bytes(raw_schema)
+        body_before = self.path.read_bytes()
+
+        def tighten_schema():
+            schema = json.loads(raw_schema)
+            schema["required"].append("new_required_field")
+            target.write_text(json.dumps(schema), encoding="utf-8")
+
+        self.backend.after_read = tighten_schema
+        with patch("kce_core.validation.SPEC_ROOT", specs):
+            await self.rejected("INVALID_ARGUMENT", self.adapter.read("KB-TEST-001"))
+        self.assertEqual(self.path.read_bytes(), body_before)
 
     async def test_write_admission_precedes_any_backend_call(self):
         cases = [("wiki/reviewed.md", note()), ("../escape.md", note()),
@@ -239,7 +266,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
 
 class GitTests(unittest.TestCase):
     def test_non_repository_refused(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / "runtime") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(KCEError) as error:
                 require_clean_git(Path(directory))
             self.assertEqual(error.exception.code, "UNAVAILABLE")

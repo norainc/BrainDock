@@ -8,6 +8,7 @@ import hashlib
 import os
 from pathlib import Path
 import re
+import stat
 from pathlib import PurePosixPath
 from threading import get_ident
 from types import MappingProxyType
@@ -16,8 +17,11 @@ from uuid import uuid4
 import yaml
 
 from ..errors import KCEError
-from ..knowledge import ReadGrant, parse_note, read_note_bytes, safe_note_path
+from ..knowledge import ReadGrant, WikiProjectionRef, parse_note, read_note_bytes, safe_note_path
+from ..router import terms
 from ..validation import validate_agent_draft, validate_knowledge, validate_schema
+from ..wiki import split_sections
+from ..wiki_projection import MAX_PROJECTION_BYTES, compile_projection, encode_projection, verify_published_projection
 from .. import validation
 from .identity import current_principal
 from .read_paths import make_read_path_pass, _metadata
@@ -229,6 +233,25 @@ class PublicationAuthority:
         state["reviews"].append(dict(action=action, actor=actor, record=copy.deepcopy(record)))
         self._save(state)
 
+    def _store_projection(self, record, epoch, projection):
+        if projection is None:
+            return None
+        binding = dict(
+            domain_id=self.domain_id, id=record["id"], revision=record["revision"],
+            checksum=record["sha256"], access_epoch=epoch, source_refs=record["source_refs"],
+        )
+        raw = encode_projection(dict(binding=binding, projection=projection))
+        if raw is None:
+            return None
+        checksum = digest(raw)
+        directory = ".knowledge/candidates/" + record["candidate_id"]
+        path = checked(self.root, directory + "/wiki-projection.json")
+        if not path.exists():
+            install_new(path, raw)
+        if publication_state_bytes(path) != raw:
+            raise KCEError("CONFLICT", "Wiki 派生文件正文冲突，保留现场")
+        return checksum
+
     def _cas(self, state, identifier, revision, checksum, relative):
         if type(revision) is not int or revision < 0:
             raise KCEError("INVALID_ARGUMENT", "expected_revision 必须为非负整数")
@@ -323,10 +346,11 @@ class PublicationAuthority:
             raise KCEError("CONFLICT", "冻结草稿快照已变化")
         if checksum != candidate["sha256"] or digest(raw) != checksum:
             raise KCEError("CONFLICT", "批准的候选 SHA 与实际内容不一致")
-        metadata, _ = parse_note(raw.decode("utf-8"))
+        metadata, body = parse_note(raw.decode("utf-8"))
         canonical = validate_knowledge(metadata)
         if canonical["id"] != candidate["id"] or canonical["revision"] != candidate["revision"] or canonical["status"] not in {"reviewed", "verified"} or metadata.get("embed") is not False or not canonical["sources"]:
             raise KCEError("CONFLICT", "候选身份、版本或审核状态不一致")
+        projection = compile_projection(metadata=metadata, body=body, split_sections=split_sections, terms=terms)
         with writer_lock(self.root):
             self._authorize()
             state = self._state()
@@ -401,12 +425,15 @@ class PublicationAuthority:
                 raise KCEError("STALE_INDEX", "激活前文件已改变")
             probe = state | {"records": state["records"] | {current["id"]: current | {"state": "active"}}}
             try:
+                projection_sha = self._store_projection(current, state["access_epoch"] + 1, projection)
                 if not self._valid(probe, current["id"], set()):
                     raise KCEError("CONFLICT", "来源在索引期间变化，必须重新审核")
             except KCEError:
                 current["state"] = "quarantined"
                 self._transition(state, current, "quarantine", actor)
                 raise
+            if projection_sha is not None:
+                current["wiki_projection_sha256"] = projection_sha
             current["state"] = "active"
             self._transition(state, current, "activate", actor)
             return dict(id=current["id"], revision=current["revision"], checksum=current["sha256"], state="active", access_epoch=current["access_epoch"])
@@ -416,7 +443,42 @@ class PublicationAuthority:
         if not self._valid(state, identifier, set()):
             return None
         record = state["records"].get(identifier)
-        return ReadGrant(self.domain_id, record["id"], record["relative"], record["revision"], record["sha256"], record["access_epoch"], record["reviewer_ref"])
+        projection = None
+        if "wiki_projection_sha256" in record:
+            sources = tuple((ref["id"], ref["state"], ref["revision"], ref["sha256"]) for ref in record["source_refs"])
+            projection = WikiProjectionRef(record["candidate_id"], record["wiki_projection_sha256"], sources)
+        return ReadGrant(self.domain_id, record["id"], record["relative"], record["revision"], record["sha256"],
+                         record["access_epoch"], record["reviewer_ref"], projection)
+
+    def _read_wiki_projection(self, grant):
+        """隔离读取器。接收同一次正常授权流程已核验的 grant。"""
+        reference = grant.wiki_projection
+        if (grant.domain_id != self.domain_id or not isinstance(reference, WikiProjectionRef)
+                or not re.fullmatch("[0-9a-f]{32}", reference.candidate_id)):
+            raise KCEError("FORBIDDEN", "Wiki 派生引用越界")
+        relative = ".knowledge/candidates/" + reference.candidate_id + "/wiki-projection.json"
+        lexical = self.root / relative
+        for part in (lexical, *lexical.parents):
+            info = _metadata(part)
+            if part == lexical and not stat.S_ISREG(info.st_mode):
+                raise KCEError("UNAVAILABLE", "Wiki 派生文件不可用")
+            if part == self.root:
+                break
+        path = checked(self.root, relative)
+        try:
+            with path.open("rb") as stream:
+                raw = stream.read(MAX_PROJECTION_BYTES + 1)
+        except OSError:
+            raise KCEError("UNAVAILABLE", "Wiki 派生文件不可读") from None
+        binding = dict(domain_id=self.domain_id, id=grant.id, revision=grant.revision, checksum=grant.sha256,
+                       access_epoch=grant.access_epoch, source_refs=[
+                           dict(id=id_, state=state, revision=revision, sha256=checksum)
+                           for id_, state, revision, checksum in reference.sources
+                       ])
+        value = verify_published_projection(raw, checksum=reference.sha256, binding=binding)
+        if value is None:
+            raise KCEError("UNAVAILABLE", "Wiki 派生文件与批准版本不一致")
+        return value
 
     def _valid(self, state, identifier, visited, memo=None, budget=None):
         memo = {} if memo is None else memo
@@ -482,6 +544,7 @@ class PublicationAuthority:
             if record["state"] == "deleted":
                 return dict(id=identifier, state="deleted", access_epoch=record["access_epoch"])
             record["state"] = "deleted" if delete else "revoked"
+            record.pop("wiki_projection_sha256", None)
             self._transition(state, record, "delete" if delete else "revoke", actor)
             if delete:
                 path = self._target(record["relative"])

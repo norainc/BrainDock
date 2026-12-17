@@ -83,10 +83,11 @@ class KnowledgeRouter:
                 grant = self.adapter._grant(identifier)
                 if grant.relative != path.relative_to(self.adapter.root).as_posix():
                     raise KCEError("FORBIDDEN", "候选路径与批准不同")
-                snapshot = await self.adapter.read(identifier, record_event=False)
+                snapshot, projection = await self.adapter.read_with_projection(identifier, record_event=False)
                 seen.add(identifier)
                 metadata, body = parse_note(snapshot["content"])
-                relevance = len(query_terms & terms(metadata["title"] + " " + body)) / len(query_terms)
+                candidate_terms = set(projection["terms"]) if projection is not None else terms(metadata["title"] + " " + body)
+                relevance = len(query_terms & candidate_terms) / len(query_terms)
                 if relevance < 0.5:
                     continue
                 if metadata.get("review_after", "9999-12-31") < now:
@@ -97,7 +98,9 @@ class KnowledgeRouter:
                 quality = {"unverified": 0, "supported": 0.5, "validated": 1}[metadata["confidence"]]
                 # 显式词项覆盖为首排序键；heat 不可覆盖最低相关性或更相关冷知识。
                 score = 0.70 * relevance + 0.15 * quality + 0.10 * (heat or 0)
-                ranked.append((relevance, score, identifier, snapshot, heat))
+                ranked.append((relevance, score, identifier, snapshot, heat,
+                    (snapshot, snapshot["content"], metadata, body),
+                    (snapshot, snapshot["content"], projection)))
             except KCEError as error:
                 if error.code == "UNAVAILABLE":
                     raise  # 批准不可用绝不能被解释成无答案。
@@ -115,7 +118,7 @@ class KnowledgeRouter:
             if explore not in ranked[:top_k]:
                 ranked.insert(top_k - 1, ranked.pop(ranked.index(explore)))
         selected, snapshots, used = [], [], 0
-        for relevance, score, identifier, snapshot, heat in ranked:
+        for relevance, score, identifier, snapshot, heat, parsed, projection in ranked:
             if len(selected) >= top_k:
                 break
             try:
@@ -123,7 +126,8 @@ class KnowledgeRouter:
                     partial = True
                     skipped.add("budget_exceeded")
                     break
-                hit = self.wiki._project(snapshot, max_tokens=budget_tokens - used)
+                hit = self.wiki._project(snapshot, max_tokens=budget_tokens - used,
+                                         _parsed=parsed, _projection=projection)
                 # 投影仅来自本请求已完整核验的候选，末尾批准复查不能省略。
                 if (hit["checksum"], hit["access_epoch"]) != (snapshot["checksum"], snapshot["access_epoch"]):
                     raise KCEError("STALE_INDEX", "排序期间版本变化")

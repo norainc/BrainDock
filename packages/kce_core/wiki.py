@@ -68,18 +68,36 @@ class WikiService:
                 or type(max_tokens) is not int or not 1 <= max_tokens <= 16000
                 or (revision is not None and (type(revision) is not int or revision < 1))):
             raise KCEError("INVALID_ARGUMENT", "Wiki 章节、版本或预算无效")
-        snapshot = await self.adapter.read(identifier, record_event=record_event)
+        if section == "quick":
+            snapshot, projection = await self.adapter.read_with_projection(identifier, record_event=record_event)
+        else:
+            snapshot = await self.adapter.read(identifier, record_event=record_event)
+            projection = None
         if revision is not None and snapshot["revision"] != revision:
             raise KCEError("CONFLICT", "Wiki 预期版本与当前批准不同")
-        return self._project(snapshot, section=section, max_tokens=max_tokens)
+        return self._project(snapshot, section=section, max_tokens=max_tokens,
+                             _projection=(snapshot, snapshot["content"], projection))
 
-    def _project(self, snapshot, *, section="quick", max_tokens=1500):
+    def _project(self, snapshot, *, section="quick", max_tokens=1500, _parsed=None, _projection=None):
         """仅供受信内部对本次Adapter完整读取结果投影；不是模型读入口。"""
         if (section not in {"quick", "detail", "evidence", "full"}
                 or type(max_tokens) is not int or not 1 <= max_tokens <= 16000):
             raise KCEError("INVALID_ARGUMENT", "Wiki 章节或预算无效")
-        metadata, body = parse_note(snapshot["content"])
-        sections = split_sections(body)
+        if _parsed is None:
+            metadata, body = parse_note(snapshot["content"])
+        else:
+            original, content, metadata, body = _parsed
+            if original is not snapshot or content != snapshot["content"]:
+                raise KCEError("STALE_INDEX", "章节解析与当前读取快照不一致")
+        projection = None
+        if _projection is not None:
+            original, content, projection = _projection
+            if original is not snapshot or content != snapshot["content"]:
+                raise KCEError("STALE_INDEX", "派生章节与当前读取快照不一致")
+        if section == "quick" and projection is not None and projection["quick"]:
+            sections = {"quick": projection["quick"]}
+        else:
+            sections = split_sections(body)
         actual, reason = section, None
         if section != "full" and not sections.get(section, "").strip():
             actual, reason = "full", "section_missing"

@@ -1,9 +1,11 @@
 """双合成域完整stdio/真实UID隔离；只用固定已审镜像，不拉取/删除卷。"""
+import argparse
 import asyncio
 from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -17,6 +19,7 @@ STAMP = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
 BASE = ROOT / "runtime/kce014" / ("domains-os-"+STAMP)
 VOLUMES = {suffix: {kind: f"kce014-{suffix}-{kind}-{STAMP}" for kind in ("domain", "inbox", "runtime", "private")} for suffix in ("a", "b")}
 records = []
+LINUX_DEPS_VOLUME = None
 
 
 def save(path, value):
@@ -36,11 +39,14 @@ def common(suffix, role):
     mounts = [(ROOT / "docs/evidence/kce014_domain_driver.py", "/driver.py")]
     if role != "model":
         mounts += [(ROOT / "packages", "/app/packages"), (ROOT / "specs", "/app/specs"),
-            (ROOT / "migrations", "/app/migrations"), (ROOT / "scripts", "/app/scripts"),
-            (ROOT / "runtime/g0/linux-bm/site", "/usr/local/lib/python3.13/site-packages")]
+            (ROOT / "migrations", "/app/migrations"), (ROOT / "scripts", "/app/scripts")]
+        if LINUX_DEPS_VOLUME is None:
+            mounts.append((ROOT / "runtime/g0/linux-bm/site", "/usr/local/lib/python3.13/site-packages"))
     for source, target in mounts:
         assert source.resolve().is_relative_to(ROOT.resolve())
         args += ["--mount", f"type=bind,src={source},dst={target},readonly"]
+    if role != "model" and LINUX_DEPS_VOLUME is not None:
+        args += ["--mount", f"type=volume,src={LINUX_DEPS_VOLUME},dst=/usr/local/lib/python3.13/site-packages,readonly"]
     volumes = VOLUMES[suffix]
     if role == "model":
         args += ["--mount", f"type=volume,src={volumes['inbox']},dst=/inbox", "--mount", f"type=volume,src={volumes['private']},dst=/private,readonly"]
@@ -70,6 +76,10 @@ def run_stage(suffix, role, stage):
 def prepare():
     BASE.mkdir(parents=True)
     save(BASE / "volumes.json", VOLUMES)
+    save(BASE / "input-selection.json", dict(linux_deps_volume=LINUX_DEPS_VOLUME,
+        linux_dependencies=dict(mount_type="volume" if LINUX_DEPS_VOLUME else "bind",
+            source=LINUX_DEPS_VOLUME or str(ROOT / "runtime/g0/linux-bm/site"),
+            target="/usr/local/lib/python3.13/site-packages", readonly=True)))
     for suffix, volumes in VOLUMES.items():
         for volume in volumes.values():
             result = subprocess.run(["docker", "volume", "create", volume], cwd=ROOT, env=ENV, capture_output=True, encoding="utf-8", timeout=30)
@@ -130,7 +140,15 @@ async def probe(suffix, meta, other, *, revoked=False):
 
 
 def main():
-    phase = sys.argv[1] if len(sys.argv) > 1 else "initial"
+    global LINUX_DEPS_VOLUME
+    parser = argparse.ArgumentParser()
+    parser.add_argument("phase", nargs="?", default="initial")
+    parser.add_argument("--linux-deps-volume")
+    options = parser.parse_args()
+    if options.linux_deps_volume is not None and not re.fullmatch(r"kce014-linux-deps-[0-9]{14}", options.linux_deps_volume):
+        parser.error("--linux-deps-volume must be kce014-linux-deps- followed by 14 digits")
+    LINUX_DEPS_VOLUME = options.linux_deps_volume
+    phase = options.phase
     assert phase.replace("-", "").isalnum()
     destination = ROOT / ("docs/evidence/KCE-014-domains-os-20261202.json" if phase == "initial"
         else "docs/evidence/KCE-014-domains-os-"+phase+"-20261202.json")
@@ -150,7 +168,9 @@ def main():
     # A撤权不改变B，B先前回复和后续事件/批准域仍独立；不重新激活A。
     for suffix in ("a", "b"):
         run_stage(suffix, "gateway", "inspect")
-    report = dict(fixture=str(BASE), image=IMAGE, volumes=VOLUMES, volumes_retained=True, stages=records, probes=probes,
+    report = dict(fixture=str(BASE), image=IMAGE, volumes=VOLUMES, volumes_retained=True,
+        linux_deps_volume=LINUX_DEPS_VOLUME, input_selection=json.loads((BASE / "input-selection.json").read_text(encoding="utf-8")),
+        stages=records, probes=probes,
         source_sha256=before,
         input_unchanged=all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == digest for name, digest in before.items()),
         failed=sum(record["result"]["failed"] for record in records)+sum(probe["failed"] for probe in probes),

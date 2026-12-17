@@ -1,10 +1,15 @@
 """本地部署策略校验；不代替 OS 隔离、授权或打开文件时的竞态保护。"""
 from dataclasses import dataclass
-import ntpath
 from pathlib import Path, PureWindowsPath
 
 from .errors import KCEError
 from .validation import parse_yaml, read_text, validate_schema
+
+
+_WINDOWS_DEVICE_NAMES = frozenset({
+    "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
+    *(f"{prefix}{digit}" for prefix in ("COM", "LPT") for digit in "123456789¹²³"),
+})
 
 
 def normalized_relative_path(relative: str) -> str:
@@ -14,7 +19,8 @@ def normalized_relative_path(relative: str) -> str:
     windows = PureWindowsPath(relative)
     components = normalized.split("/")
     ambiguous = any(part not in ("", ".") and
-                    (part.endswith((" ", ".")) or ntpath.isreserved(part)
+                    (part.endswith((" ", "."))
+                     or part.partition(".")[0].rstrip(" ").upper() in _WINDOWS_DEVICE_NAMES
                      or any(ord(character) < 32 or character in '<>"|?*' for character in part))
                     for part in components)
     if ("\x00" in relative or ":" in relative or windows.drive or windows.root

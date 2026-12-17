@@ -41,14 +41,15 @@ KCE 是独立于模型与 Harness 的知识与能力优化引擎。它让人和 
 
 ## 本地基础校验
 
-当前仅验证 Python 3.13 源码目录运行；使用已审核隔离环境，不需新增安装。PowerShell 示例：
+支持 Python 3.12 和 3.13 源码目录运行。使用包含项目固定依赖的隔离环境，并将 `$python` 设为该环境的解释器路径。历史 KCE-014 基准回执记录的是 Python 3.13，3.12 的本机回归记录见 [KCE-014 进展](docs/evidence/KCE-014-progress-20261203.md)。PowerShell 示例：
 
 ```powershell
 $env:PYTHONPATH = 'packages'
 $env:PYTHONDONTWRITEBYTECODE = '1'
-runtime/g0/venv/Scripts/python.exe -m kce_core doctor --config examples/deployment.yaml
-runtime/g0/venv/Scripts/python.exe -m kce_core kb validate --file examples/knowledge-note.md
-runtime/g0/venv/Scripts/python.exe docs/evidence/kce004_verify.py
+$python = '.\runtime\py312-mcp\Scripts\python.exe'
+& $python -m kce_core doctor --config examples/deployment.yaml
+& $python -m kce_core kb validate --file examples/knowledge-note.md
+& $python ci/check.py
 ```
 
 配置根目录相对配置文件所在目录解析；doctor 只校验，不创建目录或测试外部连接。KCE-004 基础校验本身不承担发布、凭证认证、OS 隔离或模型调用；详见 [KCE-004 证据及限制](docs/evidence/KCE-004.md)。
