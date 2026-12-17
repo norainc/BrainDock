@@ -121,7 +121,8 @@ def make_server(gateway, *, on_knowledge_success=None):
                 except Exception:
                     stamp = None
             result = await gateway.call(name, arguments)
-            if on_knowledge_success is not None and name in ("kb_search", "kb_read") and result.get("ok"):
+            if (on_knowledge_success is not None and name in ("kb_search", "kb_read")
+                    and isinstance(result, dict) and result.get("ok") and isinstance(result.get("request_id"), str)):
                 on_knowledge_success(result["request_id"], stamp)
             return CallToolResult(content=[TextContent(type="text", text=json.dumps(result, ensure_ascii=False))],
                 structured_content=result, is_error=not result["ok"])

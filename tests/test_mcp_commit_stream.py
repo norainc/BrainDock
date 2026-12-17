@@ -277,3 +277,73 @@ class CommitLockAndStreamTests(unittest.IsolatedAsyncioTestCase):
         # 取消后协调锁必须未残留占用
         with commit_lock(self.root, required=True, timeout_seconds=0.05):
             pass
+
+    async def test_real_os_stdio_subprocess_reads_and_releases_commit_lock(self):
+        packages_dir = str(Path(__file__).resolve().parents[1] / "packages")
+        tests_dir = str(Path(__file__).resolve().parents[1] / "tests")
+        server_code = (
+            "import asyncio, copy, sys\n"
+            f"sys.path[:0] = [{packages_dir!r}, {tests_dir!r}]\n"
+            "from kce_core.adapters.harness_mcp import run_stdio\n"
+            "from kce_core.harness import HarnessGateway, TOOL_SCHEMAS\n"
+            "from kce_core.publication.io import commit_lock\n"
+            "from kce_core.router import KnowledgeRouter\n"
+            "import test_wiki as fixture\n"
+            "async def main():\n"
+            "    f = fixture.WikiTests()\n"
+            "    await f.asyncSetUp()\n"
+            "    try:\n"
+            "        async def search(query):\n"
+            "            return dict(paths=['wiki/seed.md'], has_more=False)\n"
+            "        f.backend.search = search\n"
+            "        policy = dict(version=1, domain_id='demo', harness='codex', harness_version='test-1',\n"
+            "            model_provider=None, allowed_tools=list(TOOL_SCHEMAS), access_epoch=1, capture_scope='personal')\n"
+            "        gw = HarnessGateway(KnowledgeRouter(f.service), policy_lookup=lambda: copy.deepcopy(policy),\n"
+            "            domain_id='demo', harness='codex', harness_version='test-1', model_provider=None,\n"
+            "            allowed_model_providers=(), commit_stamp=f.authority.commit_stamp,\n"
+            "            commit_lock=lambda: commit_lock(f.root, required=False))\n"
+            "        print(f.identifier, file=sys.stderr, flush=True)\n"
+            "        await run_stdio(gw)\n"
+            "    finally:\n"
+            "        await f.asyncTearDown()\n"
+            "asyncio.run(main())\n"
+        )
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable, "-I", "-X", "utf8", "-c", server_code,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        try:
+            asset_id = (await asyncio.wait_for(proc.stderr.readline(), timeout=15)).decode("utf-8").strip()
+            self.assertTrue(asset_id.startswith("KB-"), asset_id)
+
+            async def rpc(req_id, method, params):
+                msg = json.dumps(dict(jsonrpc="2.0", id=req_id, method=method, params=params)) + "\n"
+                proc.stdin.write(msg.encode("utf-8"))
+                await proc.stdin.drain()
+                while True:
+                    line = await asyncio.wait_for(proc.stdout.readline(), timeout=15)
+                    self.assertTrue(line, "subprocess closed stdout unexpectedly")
+                    resp = json.loads(line)
+                    if resp.get("id") == req_id:
+                        return resp["result"]
+
+            await rpc(1, "initialize", dict(
+                protocolVersion="2025-11-25", capabilities={}, clientInfo=dict(name="os-stdio-test", version="1")
+            ))
+            proc.stdin.write(b'{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+            await proc.stdin.drain()
+
+            res = await rpc(2, "tools/call", dict(name="kb_read", arguments=dict(id=asset_id, section="quick")))
+            payload = res["structuredContent"]
+            self.assertTrue(payload["ok"])
+            self.assertEqual(payload["data"]["id"], asset_id)
+
+            proc.stdin.close()
+            code = await asyncio.wait_for(proc.wait(), timeout=15)
+            self.assertEqual(code, 0)
+        finally:
+            if proc.returncode is None:
+                proc.kill()
+                await proc.wait()

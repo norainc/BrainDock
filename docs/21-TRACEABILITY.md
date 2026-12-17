@@ -256,5 +256,8 @@ Windows Python 3.12 的早期 BM 生命周期与 Gateway 联测两轮均未完�
 将预置跨进程协调锁（`.knowledge/commit.lock`）与单槽有界提交输出流（`BoundedCommitStream`）正式接入核心发布写入与公开 MCP stdio 适配：
 - `PublicationAuthority.bootstrap` 预置 `.knowledge/commit.lock`，`PublicationAuthority._save` 在替换 `.knowledge/publications.json` 时同步获取 `commit_lock`；若协调文件被替换为目录或链接则拒绝（`FORBIDDEN`），`required=True` 时缺失则拒绝（`UNAVAILABLE`）。
 - `HarnessGateway.commit_guard()` 绑定部署策略摘要、控制面戳记（`PublicationAuthority.commit_stamp`）与跨进程 `commit_lock`；`harness_mcp.run_stdio_streams` / `run_stdio` 在响应进入单槽有界队列前于协调锁内复核戳记与队列容量，不持锁等待下游 I/O。
-- 在本机 `runtime/g0/venv`（Windows Python 3.13.14）运行定向回归 `tests/test_mcp_commit_stream.py` 5 项全部通过（覆盖缺失/目录拒绝、跨进程互斥与进程退出释放、入队前撤权 `CONFLICT` 且无 `data`、下游背压队列满 `UNAVAILABLE` 且不阻塞管理员撤权、任务取消清理），随后运行 `ci/check.py` 共 310 项测试（309 通过、1 项因卷无 8.3 短文件名跳过），`doctor` 与 `kb validate` 通过。
-- 剩余未验：Linux 双身份跨进程锁容器实测、真实 OS stdout 管道饱和与长连接订阅取消、当前环境 A06 三轮性能复验及 A12 真实 Token 对照；G2 仍未放行。
+- 在本机 `runtime/g0/venv`（Windows Python 3.13.14）运行定向回归 `tests/test_mcp_commit_stream.py` 6 项全部通过（覆盖缺失/目录拒绝、跨进程互斥与退出释放、入队前撤权 `CONFLICT` 且无 `data`、下游背压队列满 `UNAVAILABLE` 且不阻塞管理员撤权、任务取消清理、真实 OS stdio 子进程读写与锁释放）。
+- 公开低层 SDK 对照 `docs/evidence/kce014_a06_public_stdio.py` 复跑通过（12 项观测、8 项完整匹配、3 项错误码匹配、进程均退出 0）；修复无 `request_id` 合成 stub 响应的注册边界。
+- 在断网只读挂载的 `python:3.13-slim` 容器运行 `docs/evidence/kce014_a06_linux_commit_lock.py` 通过，验证双 UID（10002/10003）只读句柄互斥、不可改名替换与进程退出释放。
+- 最终全量 `ci/check.py` 共 311 项测试（310 通过、1 项因卷无 8.3 短文件名跳过），`doctor` 与 `kb validate` 通过。
+- 剩余未验：真实长连接订阅取消、当前设备 A06 三轮性能复验及 A12 真实 Token 对照；G2 仍未放行。
