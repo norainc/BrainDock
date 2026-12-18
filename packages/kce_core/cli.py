@@ -28,6 +28,14 @@ def main(argv=None) -> int:
     report.add_argument("--period", choices=("day", "week"), default="day")
     report.add_argument("--date")
     report.add_argument("--format", choices=("json", "markdown"), default="json")
+    job = commands.add_parser("job").add_subparsers(dest="job_action", required=True)
+    job_run = job.add_parser("run")
+    job_run.add_argument("--config", required=True)
+    job_run.add_argument("--kind", choices=("lineage", "evolution", "wiki"), required=True)
+    job_run.add_argument("--week")
+    job_run.add_argument("--as-of")
+    job_run.add_argument("--format", choices=("json", "markdown"), default="json")
+    job_run.add_argument("--require-git", action="store_true")
     review = commands.add_parser("review").add_subparsers(dest="review_action", required=True)
     for action in ("principal", "list", "prepare", "approve", "revoke"):
         operation = review.add_parser(action)
@@ -62,6 +70,38 @@ def main(argv=None) -> int:
                 if hasattr(sys.stdout, "reconfigure"):
                     sys.stdout.reconfigure(encoding="utf-8")
                 print(markdown_report(data))
+                return 0
+        elif args.command == "job":
+            if args.kind != "lineage":
+                raise KCEError("UNSUPPORTED", "当前仅支持 lineage 周治理任务")
+            from datetime import date, datetime, timezone
+            from .lineage.analyzer import markdown_lineage_report, run_weekly_lineage
+            deployment = load_deployment(args.config)
+            as_of = None
+            if args.as_of is not None:
+                try:
+                    if len(args.as_of) == 10:
+                        parsed_date = date.fromisoformat(args.as_of)
+                        as_of = datetime(parsed_date.year, parsed_date.month, parsed_date.day, tzinfo=timezone.utc)
+                    else:
+                        as_of = datetime.fromisoformat(args.as_of.replace("Z", "+00:00"))
+                        if as_of.tzinfo is None:
+                            raise ValueError()
+                except ValueError:
+                    raise KCEError("INVALID_ARGUMENT", "任务基准时间无效") from None
+            data = run_weekly_lineage(
+                deployment.knowledge_root,
+                deployment.capability_root,
+                deployment.runtime_root,
+                deployment.domain_id,
+                schedule_bucket=args.week,
+                as_of=as_of,
+                require_git=args.require_git,
+            )
+            if args.format == "markdown":
+                if hasattr(sys.stdout, "reconfigure"):
+                    sys.stdout.reconfigure(encoding="utf-8")
+                print(markdown_lineage_report(data))
                 return 0
         else:
             if not sys.flags.isolated:
