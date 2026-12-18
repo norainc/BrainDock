@@ -2,6 +2,20 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-057 · Accepted-design（2026-12-18）：v0.1 固定 `recommendation_only` 且不放宽 A12 门槛
+
+**背景与实测依据。** 2026-12-18 在封存 Codex CLI `0.174` 上运行 [A12 真实模型 Token 对照](evidence/kce014_a12_benchmark.py)第 1 轮（33 题、`many` 100 工具 + `kce` 6 工具、`full` vs `--enable code_mode_tool_search`）：
+- `full` 组：`33/33` 正确（`accuracy=1.0`，`median_input_tokens=71,484`，`median_elapsed_s=23.119s`，`median_tool_calls=2`）。
+- `lazy` 组：`30/33` 正确（`accuracy=0.9091`，`median_input_tokens=72,123`，`median_elapsed_s=23.086s`，`median_tool_calls=2`）。
+- 实测结果：`token_reduction_pct=-0.89%`（不降反增），`accuracy_drop_pp=9.09`（3 题因仅读 `quick` 缺少深层线索）。原始数据保留于 `runtime/kce014/a12-benchmark-20261218/round-1-summary.json` 与 `round-1-rows.jsonl`，A12 保持 **Fail**。
+
+**决策（经用户 2026-12-18 拍板）。**
+1. **v0.1 固定 `composer.mode=recommendation_only`，不宣称省 Token**：遵守 `AGENTS.md` 硬约束（无法缩减模型工具 schema 时必须标注 `recommendation_only`，不得宣称省 Token），v0.1 对外定位为受控知识闭环、安全隔离与推荐模式功能预览，不启用代理执行通道。
+2. **不放宽 A12 数值门槛、保留 Fail 现场与 G2 未放行标记**：A12 门槛继续保持真实模型可见知识+工具 Token 中位数下降 ≥30%、质量下降 ≤5pp（三轮配对）；不以离线估计或单轮数据替代。
+3. **后续复测前置条件**：待目标原生 Harness（如新版 Codex/Claude/其他客户端）具备可验证的真实工具 schema 延迟加载机制后，先用单题低额度探针确认 `input_tokens` 显著下降且允许 `quick` 不足时按需深读 `detail`，再执行完整 3 轮对照复测。
+
+**替代方案与代价。** 替代方案包括在 Codex 0.174 上继续消耗额度跑第 2/3 轮（已知该版本未缩减 100 工具 schema，属于无效消耗）或降低 A12 门槛强行放行（违反质量与诚信基线）；均未采用。代价是 v0.1 阶段不能宣称工具延迟加载带来 Token 节省。回退无破坏性：恢复复测只需按上述前置条件重新执行 `kce014_a12_benchmark.py`。
+
 ## ADR-056 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-019 同源只读静态 Observatory UI 与默认关闭的最小中心同步
 
 **背景与约束。** `docs/07` 与 A19 要求 P2 Observatory UI 与 CLI 日/周报复用同一指标定义，显式展示覆盖率与 `null` 未知值、区分 `retrieved` 与 `applied`、执行脱敏与跨域拒绝，并在数据缺失/损坏时清晰降级；可选中心同步必须默认关闭、独立授权且仅含最小聚合字段；同时不引入额外常驻 Web 服务或外网 CDN，保持 G2/G3 未放行状态。
