@@ -282,3 +282,12 @@ F12 / A16 的离线合成实现与确定性验证见 [KCE-016 证据](evidence/K
 - 确定性 Eval 在独立隔离目录拒绝版本不递进、依赖权限闭包越权、恶意指令、`must_not` 违例及质量退化；无授权模型环境显式标为 `model_eval.status="not_tested"`。人工 OS 审核批准后方可发布并更新 `CHANGELOG.md` 与校验锁定部署，失败自动恢复基线；回滚按已验基线锚点幂等恢复旧版能力与锁，不覆盖手工 `AGENTS.md`。
 - 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_evolution.py` 7 项全部通过；全量 `ci/check.py` 共 330 项（329 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
 - 限制与门禁：**G2 仍未放行**；本轮仅限本地离线合成代码与确定性测试，真实模型盲评与生产部署仍受 G2/G3 门禁约束。
+
+## KCE-017 离线合成周治理调度、幂等锁与增量 Wiki 维护
+
+A15 / A16 周治理调度与增量维护的离线合成实现见 [KCE-017 证据](evidence/KCE-017.md) 与 [ADR-054](19-ADR.md#adr-054--accepted-design--offline-synthetic-implementation2026-12-18kce-017-无守护周治理调度原子作业锁与只读-awr-降级)：
+- 新增 `migrations/004_scheduler.sql`、`packages/kce_core/adapters/awr.py` 与 `packages/kce_core/scheduler/`（`acquire_job_lock`、`SchedulerStore`、`run_weekly_wiki_maintenance`、`run_scheduled_job`、`run_weekly_governance`），并在 `packages/kce_core/cli.py` 开放 `kce job run --kind wiki|weekly [--backfill-weeks N]`（供外部 Task Scheduler/cron 调用，不引入常驻守护进程或第二任务引擎，不向 MCP 暴露）。
+- 在本域 `runtime_root/scheduler.sqlite3`（WAL、`application_id=0x4B434553`、`deployment` 域绑定）记录调度运行与去重 Wiki 维护候选；原子目录锁拒绝并发/重复执行且不静默抢占；仅对 `UNAVAILABLE` 执行最多 3 次指数退避重试，安全/冲突错误首次即失败关闭并保留既有有效报告。
+- 增量 Wiki 维护检测 `stale_source`、`expired_review`、`oversized_wiki`、`missing_sections`，仅产草稿候选与脱敏周报 `reports/wiki/YYYY-Www.md`（CAS 防篡改，A11 撤权非阻塞）；为 `lineage`/`evolution` 补齐 `max_bucket` 基线界定，确保多周离线补跑重跑完全幂等；可选只读 `AWRAdapter` 仅读取 opaque `work_ref`，拒绝跨域并在 AWR 不可用时安全降级、不复制任务状态。
+- 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_scheduler.py` 4 项全部通过；全量 `ci/check.py` 共 334 项（333 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
+- 限制与门禁：**G2 仍未放行**；本轮仅限本地离线合成代码与确定性测试，未配置真实定时任务或接入真实业务资料。

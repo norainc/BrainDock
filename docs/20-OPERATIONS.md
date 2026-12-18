@@ -44,6 +44,8 @@ G0 实测补充（ADR-020/021）：BM 首次索引可能补写 permalink/格式�
 ## 调度
 Task Scheduler/cron/已有调度平台均可，初期无需额外服务。日聚合/heat；变更实时 reindex；每周 Lineage/Evolution/Wiki 维护；每月归档建议。使用固定时区（默认运行环境 timezone，聚合 UTC）；同域同 job lock、输入 snapshot、幂等键；失败最多 3 次指数退避（候选），报告并保留上次有效结果，不自动批准。离线设备开机后可补跑未完成周期，不能重复发布。
 
+KCE-017 离线合成实现位于 `packages/kce_core/scheduler/` 与 `kce job run --kind lineage|evolution|wiki|weekly [--backfill-weeks N]`：采用 `runtime_root/.job-locks/<job_kind>.lock` 原子目录锁与 `scheduler.sqlite3`（WAL）记录执行与重试；仅对 `UNAVAILABLE` 做最多 3 次指数退避重试，安全/冲突错误首次即失败关闭并保留历史有效报告；不引入常驻守护进程，生产接入仍待 G2/G3 放行。
+
 ## 故障矩阵
 | 故障 | 行为 |
 |---|---|

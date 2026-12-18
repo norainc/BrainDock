@@ -2,6 +2,17 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-054 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-017 无守护周治理调度、原子作业锁与只读 AWR 降级
+
+**背景与约束。** `docs/20` 与 `docs/12` 要求 P1 周治理复用 OS Task Scheduler/cron 等外部调度，不建设第二任务引擎或常驻守护进程；需要同域同作业锁、固定输入幂等、有限指数退避重试、离线补跑、增量 Wiki 草稿维护以及可选只读 AWR 适配（不可用时安全降级、不复制任务状态），同时维持 A11 同步撤权非阻塞与 G2 未放行状态。
+
+**决策。**
+1. **原子目录作业锁与独立 `scheduler.sqlite3`（`migrations/004_scheduler.sql`）**：在 `runtime_root/.job-locks/<job_kind>.lock` 使用原子目录锁（不静默抢占活动锁，拒绝符号链接），配合单域 WAL `scheduler.sqlite3`（`application_id=0x4B434553`）记录 `wiki_job_runs`、`wiki_candidates` 与 `schedule_runs`。
+2. **有限重试与历史补跑严格幂等**：`run_scheduled_job` 仅对瞬态 `UNAVAILABLE` 执行最多 3 次指数退避重试，安全/冲突错误（`FORBIDDEN`/`CONFLICT`/`INVALID_ARGUMENT`）首次即失败关闭且保留历史有效报告；同时在 `LineageStore.latest_completed_job` 与 `EvolutionStore.latest_completed_job` 中支持 `max_bucket` 界定基线，确保离线补跑多个历史周期后再重跑完全幂等、不重复生成候选。
+3. **增量 Wiki 草稿维护与可选只读 `AWRAdapter`**：`run_weekly_wiki_maintenance` 检测 `stale_source`、`expired_review`、`oversized_wiki` 与 `missing_sections`，校验前后 `commit_stamp`（不阻塞 A11 撤权），仅输出草稿候选与脱敏周报。`AWRAdapter` 仅调用公开 `awr status --json` 读取 opaque `work_ref`，拒绝跨域关联，AWR 不可用时降级为 `awr_status="unavailable"` 且 KCE 治理不受阻。
+
+**替代方案与代价。** 替代方案包括在 KCE 内建常驻调度循环或解析 AWR 内部 SQLite/YAML 状态（违反“不建第二任务引擎/不复制 AWR 状态”边界）；均未采用。代价是生产周期触发仍需宿主配置 Task Scheduler/cron。回退为停用 `kce job run --kind wiki|weekly` 与 `kce_core.scheduler` 入口，保留既有数据不变。
+
 ## ADR-053 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-016 单域 SQLite 能力演进、确定性 Eval 与已验锁回滚
 
 **背景与约束。** `docs/10` 与 A16 要求基于可追溯执行反馈每周生成能力演进候选，在独立目录执行确定性评测，拒绝权限扩大与质量退化，严格区分工具执行成功与任务成功，无人工审核禁止发布，并能基于已验 APM 锁恢复旧版本；同时延续 KCE-014/G2 未放行状态与不修改 `observatory.sqlite3`/`lineage.sqlite3` 约束。

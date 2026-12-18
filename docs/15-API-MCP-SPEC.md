@@ -38,13 +38,14 @@
 
 `kce doctor`；`kce kb search --query ...`；`kce kb read --id ... --section quick`；`kce kb capture --file ...`；`review` 独立入口见下方 KCE-007（旧 approve --draft 提案已替换）；`kce cap discover --task ...`；`kce cap compose --task ...`；`kce report --period day|week`；`kce job run --kind lineage|evolution|wiki`；`kce index rebuild`。除下方 KCE-004/006/007/015 明确子集外均尚未实现；CLI exit code 0 success，2 invalid input，3 permission denied，4 conflict，5 unavailable，6 budget exceeded。
 
-### KCE-015/016 已实现的血缘与演进周报 CLI 与内部服务
+### KCE-015/016/017 已实现的血缘、演进与周调度 CLI 与内部服务
 
-- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage|evolution [--week YYYY-Www] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]`。仅开放于受控本地管理 CLI，不暴露为模型 MCP 工具；`--kind wiki` 当前返回 `UNSUPPORTED`（exit code 2，留 KCE-017）。
-- 受控审核隔离入口：`python -I scripts/kce-reviewer.py evo-list|evo-review|evo-publish|evo-rollback --config PATH ...`（复用独立 OS 审核身份白名单，拒绝非隔离环境执行）。
+- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage|evolution|wiki|weekly [--week YYYY-Www] [--backfill-weeks N] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]`。仅开放于受控本地管理 CLI，供外部 Task Scheduler/cron 调用，不暴露为模型 MCP 工具。
+- 受控审核隔离入口：`python -I scripts/kce-reviewer.py evo-list|evo-approve|evo-reject|evo-publish|evo-rollback --config PATH ...`（复用独立 OS 审核身份白名单，拒绝非隔离环境执行）。
 - 受信内部 API：
   - Lineage：`kce_core.lineage.run_weekly_lineage(...)` 与 `LineageStore`，输出 `runtime_root/reports/lineage/YYYY-Www.md`。
-  - Evolution：`kce_core.evolution.run_weekly_evolution(...)`、`evaluate_candidate(...)`、`bootstrap_capability_review(...)`、`review_candidate(...)`、`record_verified_deployment_anchor(...)`、`publish_candidate(...)`、`rollback_capability(...)` 与 `EvolutionStore`，输出 `runtime_root/reports/evolution/YYYY-Www.md`；绝不自动修改或发布能力资产。
+  - Evolution：`kce_core.evolution.run_weekly_evolution(...)`、`evaluate_candidate(...)`、`bootstrap_capability_review(...)`、`review_candidate(...)`、`record_verified_deployment_anchor(...)`、`publish_candidate(...)`、`rollback_capability(...)` 与 `EvolutionStore`，输出 `runtime_root/reports/evolution/YYYY-Www.md`。
+  - Scheduler / Wiki Maintenance / AWR Adapter：`kce_core.scheduler`（`acquire_job_lock`、`run_weekly_wiki_maintenance`、`run_scheduled_job`、`run_weekly_governance`、`SchedulerStore`）与只读 `kce_core.adapters.awr.AWRAdapter`，输出 `runtime_root/reports/wiki/YYYY-Www.md`；绝不自动修改或发布资产，不复制 AWR 任务状态。
 
 ### KCE-004 已实现的离线子集
 

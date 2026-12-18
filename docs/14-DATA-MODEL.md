@@ -50,3 +50,10 @@ KCE-006 使用独立固定 observatory.sqlite3，不与权限权威混用。migr
 - `evolution_candidates`：以稳定 `candidate_key` 去重演进候选，记录 `approval_state`、`deterministic_eval_status`、`model_eval_status`、`permissions_changed`、`diff_json`、`rollback_plan_json` 与审核人指纹。
 - `evolution_eval_runs`：按 `(eval_kind, input_hash)` 幂等记录确定性 Eval 与独立 `model_eval` 状态、拒绝原因及基线/候选指标对比。
 - `capability_deployments`：记录已验基线锚点（`action="anchor"`）、发布（`publish` / `publish_failed`）与回滚（`rollback`）收据及 `idempotency_key`。
+
+## KCE-017 调度与 Wiki 维护派生库（`scheduler.sqlite3`）
+
+`migrations/004_scheduler.sql` 在本域 `runtime_root` 下创建独立 `scheduler.sqlite3`（WAL、`application_id=0x4B434553`、`user_version=1`、`schema_version=1`、`deployment` 域单例校验），拒绝符号链接/junction、错域或未知版本；不复制 AWR 任务状态或知识原文。表结构包含：
+- `wiki_job_runs`：以 `WHERE status='completed'` 部分唯一索引保证 `(job_kind, input_hash, schedule_bucket)` 幂等，记录 `output_sha256` 用于 `reports/wiki/YYYY-Www.md` CAS 校验。
+- `wiki_candidates`：按稳定 `candidate_key` 去重增量 Wiki 维护候选（`stale_source`、`expired_review`、`oversized_wiki`、`missing_sections`）。
+- `schedule_runs`：记录各周治理任务执行次数、最终状态、错误码与可选 opaque `work_ref`，供外部 Task Scheduler/cron 审计与失败告警。
