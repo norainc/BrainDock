@@ -347,3 +347,102 @@ class CommitLockAndStreamTests(unittest.IsolatedAsyncioTestCase):
             if proc.returncode is None:
                 proc.kill()
                 await proc.wait()
+
+    async def test_modern_subscription_cancellation_and_tool_call(self):
+        packages_dir = str(Path(__file__).resolve().parents[1] / "packages")
+        tests_dir = str(Path(__file__).resolve().parents[1] / "tests")
+        server_code = (
+            "import asyncio, copy, sys\n"
+            f"sys.path[:0] = [{packages_dir!r}, {tests_dir!r}]\n"
+            "from kce_core.adapters.harness_mcp import run_stdio\n"
+            "from kce_core.harness import HarnessGateway, TOOL_SCHEMAS\n"
+            "from kce_core.publication.io import commit_lock\n"
+            "from kce_core.router import KnowledgeRouter\n"
+            "import test_wiki as fixture\n"
+            "async def main():\n"
+            "    f = fixture.WikiTests()\n"
+            "    await f.asyncSetUp()\n"
+            "    try:\n"
+            "        async def search(query):\n"
+            "            return dict(paths=['wiki/seed.md'], has_more=False)\n"
+            "        f.backend.search = search\n"
+            "        policy = dict(version=1, domain_id='demo', harness='codex', harness_version='test-1',\n"
+            "            model_provider=None, allowed_tools=list(TOOL_SCHEMAS), access_epoch=1, capture_scope='personal')\n"
+            "        gw = HarnessGateway(KnowledgeRouter(f.service), policy_lookup=lambda: copy.deepcopy(policy),\n"
+            "            domain_id='demo', harness='codex', harness_version='test-1', model_provider=None,\n"
+            "            allowed_model_providers=(), commit_stamp=f.authority.commit_stamp,\n"
+            "            commit_lock=lambda: commit_lock(f.root, required=False))\n"
+            "        print(f.identifier, file=sys.stderr, flush=True)\n"
+            "        await run_stdio(gw)\n"
+            "    finally:\n"
+            "        await f.asyncTearDown()\n"
+            "asyncio.run(main())\n"
+        )
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable, "-I", "-X", "utf8", "-c", server_code,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        try:
+            asset_id = (await asyncio.wait_for(proc.stderr.readline(), timeout=15)).decode("utf-8").strip()
+            self.assertTrue(asset_id.startswith("KB-"), asset_id)
+
+            from mcp_types import CLIENT_CAPABILITIES_META_KEY, CLIENT_INFO_META_KEY, PROTOCOL_VERSION_META_KEY
+
+            modern_meta = {
+                PROTOCOL_VERSION_META_KEY: "2026-07-28",
+                CLIENT_INFO_META_KEY: dict(name="os-stdio-test", version="1"),
+                CLIENT_CAPABILITIES_META_KEY: {},
+            }
+
+            async def send_msg(msg):
+                if "params" in msg and msg["method"] != "notifications/cancelled":
+                    msg = dict(msg, params=dict(msg["params"], _meta=modern_meta))
+                proc.stdin.write((json.dumps(msg) + "\n").encode("utf-8"))
+                await proc.stdin.drain()
+
+            async def read_until(predicate):
+                while True:
+                    line = await asyncio.wait_for(proc.stdout.readline(), timeout=15)
+                    self.assertTrue(line, "subprocess closed stdout unexpectedly")
+                    msg = json.loads(line)
+                    if predicate(msg):
+                        return msg
+
+            await send_msg(dict(jsonrpc="2.0", id=1, method="server/discover", params={}))
+            discover = await read_until(lambda m: m.get("id") == 1)
+            self.assertIn("result", discover)
+
+            # 建立长连接订阅并等待确认通知
+            await send_msg(dict(
+                jsonrpc="2.0", id=2, method="subscriptions/listen",
+                params={"notifications": {"toolsListChanged": True}},
+            ))
+            ack = await read_until(lambda m: m.get("method") == "notifications/subscriptions/acknowledged")
+            self.assertEqual(ack["params"]["_meta"]["io.modelcontextprotocol/subscriptionId"], 2)
+
+            # 订阅活跃期间工具调用正常通过有界提交
+            await send_msg(dict(
+                jsonrpc="2.0", id=3, method="tools/call",
+                params=dict(name="kb_read", arguments=dict(id=asset_id, section="quick")),
+            ))
+            call_resp = await read_until(lambda m: m.get("id") == 3)
+            payload = call_resp["result"]["structuredContent"]
+            self.assertTrue(payload["ok"])
+            self.assertEqual(payload["data"]["id"], asset_id)
+
+            # 发送取消通知结束长连接订阅
+            await send_msg(dict(
+                jsonrpc="2.0", method="notifications/cancelled",
+                params=dict(requestId=2, reason="test cancellation"),
+            ))
+            await asyncio.sleep(0.1)
+
+            proc.stdin.close()
+            code = await asyncio.wait_for(proc.wait(), timeout=15)
+            self.assertEqual(code, 0)
+        finally:
+            if proc.returncode is None:
+                proc.kill()
+                await proc.wait()

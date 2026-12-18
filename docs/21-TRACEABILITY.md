@@ -256,9 +256,9 @@ Windows Python 3.12 的早期 BM 生命周期与 Gateway 联测两轮均未完�
 将预置跨进程协调锁（`.knowledge/commit.lock`）与单槽有界提交输出流（`BoundedCommitStream`）正式接入核心发布写入与公开 MCP stdio 适配：
 - `PublicationAuthority.bootstrap` 预置 `.knowledge/commit.lock`，`PublicationAuthority._save` 在替换 `.knowledge/publications.json` 时同步获取 `commit_lock`；若协调文件被替换为目录或链接则拒绝（`FORBIDDEN`），`required=True` 时缺失则拒绝（`UNAVAILABLE`）。
 - `HarnessGateway.commit_guard()` 绑定部署策略摘要、控制面戳记（`PublicationAuthority.commit_stamp`）与跨进程 `commit_lock`；`harness_mcp.run_stdio_streams` / `run_stdio` 在响应进入单槽有界队列前于协调锁内复核戳记与队列容量，不持锁等待下游 I/O。
-- 在本机 `runtime/g0/venv`（Windows Python 3.13.14）运行定向回归 `tests/test_mcp_commit_stream.py` 6 项全部通过（覆盖缺失/目录拒绝、跨进程互斥与退出释放、入队前撤权 `CONFLICT` 且无 `data`、下游背压队列满 `UNAVAILABLE` 且不阻塞管理员撤权、任务取消清理、真实 OS stdio 子进程读写与锁释放）。
-- 公开低层 SDK 对照 `docs/evidence/kce014_a06_public_stdio.py` 复跑通过（12 项观测、8 项完整匹配、3 项错误码匹配、进程均退出 0）；修复无 `request_id` 合成 stub 响应的注册边界。
+- 在本机 `runtime/g0/venv`（Windows Python 3.13.14）运行定向回归 `tests/test_mcp_commit_stream.py` 7 项全部通过（覆盖缺失/目录拒绝、跨进程互斥与退出释放、入队前撤权 `CONFLICT` 且无 `data`、下游背压队列满 `UNAVAILABLE` 且不阻塞管理员撤权、任务取消清理、真实 OS stdio 子进程读写与锁释放，以及 Modern `2026-07-28` 长连接 `subscriptions/listen` 确认、活跃期 `kb_read` 与 `notifications/cancelled` 取消）。
+- 公开低层 SDK 对照 `docs/evidence/kce014_a06_public_stdio.py`（Legacy 与 `--modern`）复跑通过；修复无 `request_id` 合成 stub 响应的注册边界。
 - 在断网只读挂载的 `python:3.13-slim` 容器运行 `docs/evidence/kce014_a06_linux_commit_lock.py` 通过，验证双 UID（10002/10003）只读句柄互斥、不可改名替换与进程退出释放。
-- 最终全量 `ci/check.py` 共 311 项测试（310 通过、1 项因卷无 8.3 短文件名跳过），`doctor` 与 `kb validate` 通过。
+- 最终全量 `ci/check.py` 共 312 项测试（311 通过、1 项因卷无 8.3 短文件名跳过），`doctor` 与 `kb validate` 通过。
 - 在冻结夹具 `runtime/kce014/authority-full-eval-20261205T142339`（Python 3.13.14、`BoundedCommitStream` 与 `commit_lock` 接入后）复跑 1,000 篇 / 33 任务三轮真实 stdio 基准（phase `full-commit-20261217`）：hot p95 为 `499.27 / 484.62 / 499.33 ms`（门槛 ≤500 ms），full p95 为 `738.82 / 764.25 / 750.37 ms`（门槛 ≤1500 ms），`ranking_not_lower=true`、`input_unchanged=true`、`code_unchanged=true`、`A06_performance_subcheck="Pass"`；报告 `runtime/kce014/authority-full-eval-20261205T142339/benchmark-full-commit-20261217.json` SHA-256 `849cbb72393910f995ba2f0426f0a9515aa78054d68354f69e5b1ee2fb63e5ee`。
-- 剩余未验：真实长连接订阅取消、A12 真实 Token 对照、跨 Harness 模型实测（Claude/DeepSeek/Gemini）；G2 仍未放行。
+- 剩余未验：A12 真实 Token 对照、跨 Harness 模型实测（Claude/DeepSeek/Gemini）、A02 Obsidian UI 往返与 A17 双物理机冲突；G2 仍未放行。
