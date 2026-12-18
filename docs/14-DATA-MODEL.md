@@ -41,3 +41,12 @@ KCE-006 使用独立固定 observatory.sqlite3，不与权限权威混用。migr
 - `lineage_nodes`：按 `job_id` 记录节点快照元数据（`node_id`, `node_kind`, `asset_type`, `version_or_rev`, `content_sha256`, `status`, `authority_state`, `relative_path`, `review_after`, `exists_flag`）。
 - `relation_edges`：按 `(job_id, from_id, from_ver, edge_type, to_id, to_ver)` 建邻接表与反向索引 `(job_id, to_id, from_id)`，记录 `provenance` 与 `confidence_kind`（`explicit` / `candidate`）。
 - `lineage_recommendations`：以稳定 `recommendation_key` 哈希去重，保证同周期重跑不重复产生同一复审建议。
+
+## KCE-016 演进派生库（`evolution.sqlite3`）
+
+`migrations/003_evolution.sql` 在本域 `runtime_root` 下创建独立 `evolution.sqlite3`（WAL、`application_id=0x4B434545`、`user_version=1`、`schema_version=1`、`deployment` 域单例校验），拒绝符号链接/junction、错域或未知版本；不与 `observatory.sqlite3` / `lineage.sqlite3` 混用，不保存知识原文或任务原文。表结构包含：
+- `job_runs`：以 `WHERE status='completed'` 部分唯一索引保证 `(job_kind, input_hash, schedule_bucket)` 幂等，记录 `output_sha256` 用于 `reports/evolution/YYYY-Www.md` CAS 校验。
+- `evolution_groups`：按 `(job_id, capability_id, version, harness, task_type)` 存储样本量、`observation_only`、工具执行与任务评测分离指标及分位数统计。
+- `evolution_candidates`：以稳定 `candidate_key` 去重演进候选，记录 `approval_state`、`deterministic_eval_status`、`model_eval_status`、`permissions_changed`、`diff_json`、`rollback_plan_json` 与审核人指纹。
+- `evolution_eval_runs`：按 `(eval_kind, input_hash)` 幂等记录确定性 Eval 与独立 `model_eval` 状态、拒绝原因及基线/候选指标对比。
+- `capability_deployments`：记录已验基线锚点（`action="anchor"`）、发布（`publish` / `publish_failed`）与回滚（`rollback`）收据及 `idempotency_key`。

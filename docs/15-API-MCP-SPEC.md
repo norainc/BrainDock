@@ -38,10 +38,13 @@
 
 `kce doctor`；`kce kb search --query ...`；`kce kb read --id ... --section quick`；`kce kb capture --file ...`；`review` 独立入口见下方 KCE-007（旧 approve --draft 提案已替换）；`kce cap discover --task ...`；`kce cap compose --task ...`；`kce report --period day|week`；`kce job run --kind lineage|evolution|wiki`；`kce index rebuild`。除下方 KCE-004/006/007/015 明确子集外均尚未实现；CLI exit code 0 success，2 invalid input，3 permission denied，4 conflict，5 unavailable，6 budget exceeded。
 
-### KCE-015 已实现的血缘周报 CLI 与内部服务
+### KCE-015/016 已实现的血缘与演进周报 CLI 与内部服务
 
-- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage [--week YYYY-Www] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]`。仅开放于受控本地管理 CLI，不暴露为模型 MCP 工具；`--kind evolution|wiki` 当前明确返回 `UNSUPPORTED`（exit code 2）。
-- 受信内部 API：`kce_core.lineage.run_weekly_lineage(knowledge_root, capability_root, runtime_root, domain_id, *, schedule_bucket=None, as_of=None, require_git=False, observatory_store=None)` 与 `LineageStore(runtime_root, domain_id, create=False)`。输出报告至 `runtime_root/reports/lineage/YYYY-Www.md`，返回结构化影响清单、异常发现、非因果候选推断边与人工复审建议；绝不自动修改或发布资产。
+- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage|evolution [--week YYYY-Www] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]`。仅开放于受控本地管理 CLI，不暴露为模型 MCP 工具；`--kind wiki` 当前返回 `UNSUPPORTED`（exit code 2，留 KCE-017）。
+- 受控审核隔离入口：`python -I scripts/kce-reviewer.py evo-list|evo-review|evo-publish|evo-rollback --config PATH ...`（复用独立 OS 审核身份白名单，拒绝非隔离环境执行）。
+- 受信内部 API：
+  - Lineage：`kce_core.lineage.run_weekly_lineage(...)` 与 `LineageStore`，输出 `runtime_root/reports/lineage/YYYY-Www.md`。
+  - Evolution：`kce_core.evolution.run_weekly_evolution(...)`、`evaluate_candidate(...)`、`bootstrap_capability_review(...)`、`review_candidate(...)`、`record_verified_deployment_anchor(...)`、`publish_candidate(...)`、`rollback_capability(...)` 与 `EvolutionStore`，输出 `runtime_root/reports/evolution/YYYY-Www.md`；绝不自动修改或发布能力资产。
 
 ### KCE-004 已实现的离线子集
 

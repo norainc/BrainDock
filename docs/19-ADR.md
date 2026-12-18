@@ -2,6 +2,17 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-053 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-016 单域 SQLite 能力演进、确定性 Eval 与已验锁回滚
+
+**背景与约束。** `docs/10` 与 A16 要求基于可追溯执行反馈每周生成能力演进候选，在独立目录执行确定性评测，拒绝权限扩大与质量退化，严格区分工具执行成功与任务成功，无人工审核禁止发布，并能基于已验 APM 锁恢复旧版本；同时延续 KCE-014/G2 未放行状态与不修改 `observatory.sqlite3`/`lineage.sqlite3` 约束。
+
+**决策。**
+1. **独立派生库 `evolution.sqlite3`（`migrations/003_evolution.sql`）与公共周任务工具 `packages/kce_core/_job_utils.py`**：复用独立单域 SQLite WAL 模式（`application_id=0x4B434545`、`schema_version=1`、`deployment` 单例），记录周报聚合组、去重演进候选、幂等 Eval 运行与部署/回滚锚点；抽取公共 Git/路径/周界校验到 `_job_utils.py` 避免 `lineage` 与 `evolution` 重复实现。
+2. **工具执行与任务成功分离、10 样本门槛与确定性/模型评测分离**：聚合层按 `(capability_id, version, harness, task_type)` 分别计算 `tool_execution.success_rate` 与 `task_evaluation.success_rate`（仅采信 `explicit_eval`），有效样本 `< 10` 标为 `observation_only=true`。确定性 Eval 遵循 `specs/eval-case.schema.json`，在隔离目录校验 SemVer 递进、依赖权限闭包、恶意指令、`must_not` 与任务成功率门槛；未授权模型环境时 `model_eval.status="not_tested"`，绝不伪造或以工具成功替代任务成功。
+3. **受控 OS 审核身份发布与已验 APM 锁锚点回滚**：审批、发布与回滚要求通过隔离入口 `scripts/kce-reviewer.py` 验证 OS 审核身份白名单；发布前二次校验候选快照与基线快照防漂移，更新 `CHANGELOG.md` 并调用 `audit_apm_deployment` 核验锁定部署，任一步骤失败即恢复能力基线并记录 `publish_failed`；回滚按已验基线锚点幂等恢复旧版能力与锁文件。
+
+**替代方案与代价。** 替代方案包括在 CI 中调用实时联网 `apm.exe`（存在网络/环境慢速与非确定性风险，改用与 `audit_apm_deployment` 严格匹配的确定性合成 APM 0.39.1 锁生成器）、允许演进任务自动提交修改（违反安全硬约束）或将演进表写入 `observatory.sqlite3`（破坏 KCE-006 Schema 锁定）；均未采用。代价是生产真实模型盲评与真实多机 APM 分发仍待 G2/G3 放行后补验。回退为停用 `kce job run --kind evolution` 与 `kce_core.evolution` 入口，既有能力、锁与事件历史不受影响。
+
 ## ADR-052 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-015 单域 SQLite 邻接血缘与幂等周报
 
 **背景与约束。** 用户明确保留 KCE-014/G2 未放行状态并先推进 P1/P2 离线合成代码与确定性测试。`docs/09` 与 `docs/14` 要求 P1 周期构建 `Source -> Knowledge -> Wiki -> Capability -> Workflow` 血缘图、报告变更影响与异常、避免图数据库与模型自动修正/发布，且不得修改已有 `observatory.sqlite3`（`user_version=1`）Schema 或阻塞 A11 即时撤权。

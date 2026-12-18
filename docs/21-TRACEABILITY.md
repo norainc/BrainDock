@@ -273,3 +273,12 @@ F11 / A15 的离线合成实现与确定性验证见 [KCE-015 证据](evidence/K
 - 同步 `PublicationAuthority.revoke()` 与 `KnowledgeAdapter.read()`（A11）不被周报阻塞，且分析前后校验 `commit_stamp`；重复运行同周期同输入严格幂等复用、零重复建议、零自动发布。
 - 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_lineage.py` 11 项全部通过；全量 `ci/check.py` 共 323 项（322 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
 - 限制与门禁：**G2 仍未放行**；本轮仅限本地离线合成代码与确定性测试，未接入真实业务资料、云模型或调度守护进程（留 KCE-017），A15 生产上线仍受 G2/G3 门禁约束。
+
+## KCE-016 离线合成 Skill Evolution 候选、确定性 Eval 与回滚
+
+F12 / A16 的离线合成实现与确定性验证见 [KCE-016 证据](evidence/KCE-016.md) 与 [ADR-053](19-ADR.md#adr-053--accepted-design--offline-synthetic-implementation2026-12-18kce-016-单域-sqlite-能力演进确定性-eval-与已验锁回滚)：
+- 新增 `migrations/003_evolution.sql`、`specs/eval-case.schema.json`、`packages/kce_core/_job_utils.py` 与 `packages/kce_core/evolution/`（`EvolutionStore`、`run_weekly_evolution`、`evaluate_candidate`、`bootstrap_capability_review`、`review_candidate`、`record_verified_deployment_anchor`、`publish_candidate`、`rollback_capability`），并在 `packages/kce_core/cli.py` 开放 `kce job run --kind evolution` 与隔离审核子命令 `scripts/kce-reviewer.py evo-list|evo-approve|evo-reject|evo-publish|evo-rollback`（不向 MCP 模型工具暴露）。
+- 在本域 `runtime_root/evolution.sqlite3`（WAL、`application_id=0x4B434545`、`schema_version=1`、`deployment` 域绑定）中按 `(capability_id, version, harness, task_type)` 聚合周指标；有效样本 `< 10` 标为 `observation_only=true`，严格区分工具执行成功与任务成功；周报仅产候选与差异，绝不自动修改已审能力或锁。
+- 确定性 Eval 在独立隔离目录拒绝版本不递进、依赖权限闭包越权、恶意指令、`must_not` 违例及质量退化；无授权模型环境显式标为 `model_eval.status="not_tested"`。人工 OS 审核批准后方可发布并更新 `CHANGELOG.md` 与校验锁定部署，失败自动恢复基线；回滚按已验基线锚点幂等恢复旧版能力与锁，不覆盖手工 `AGENTS.md`。
+- 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_evolution.py` 7 项全部通过；全量 `ci/check.py` 共 330 项（329 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
+- 限制与门禁：**G2 仍未放行**；本轮仅限本地离线合成代码与确定性测试，真实模型盲评与生产部署仍受 G2/G3 门禁约束。

@@ -15,3 +15,11 @@ case_id、task_type、input_fixture、expected_behavior、must_not、expected_ar
 
 ## 验收 A16
 同一组任务测试旧版与候选；故意提高权限/降低正确率的候选被拒绝；无审核不能发布；能恢复旧锁定版本；报告清晰区分工具执行成功与任务成功。
+
+## KCE-016 离线合成实现边界
+- `packages/kce_core/evolution/`（`EvolutionStore`、`run_weekly_evolution`、`evaluate_candidate`、`bootstrap_capability_review`、`review_candidate`、`record_verified_deployment_anchor`、`publish_candidate`、`rollback_capability`）与 `migrations/003_evolution.sql`、`specs/eval-case.schema.json`。
+- 聚合严格按 `(capability_id, version, harness, task_type)` 分组，显式分离工具执行成功（`capability.completed`）与任务成功（`task.evaluated` + `explicit_eval`）；有效样本 `< 10` 仅标为 `observation_only=true`，不参与自动排序建议。
+- 周报检测重复触发、低成功率、高开销、长期未使用（区分冷门但必要资产）、过时/撤权知识依赖与权限漂移，仅输出带理由、预期影响、回滚方案与风险等级的候选记录至本域 `evolution.sqlite3` 与 `reports/evolution/YYYY-Www.md`，绝不自动修改或发布能力包。
+- 确定性 Eval 在独立隔离目录校验 `eval-case.schema.json`、版本递进、权限闭包、恶意指令、`must_not` 与任务质量门槛；无授权模型环境时 `model_eval.status="not_tested"`，绝不伪造模型评测结论。
+- 审批、发布与回滚均要求受控 OS 审核身份（`.capabilities/review-policy.json` 或 `.knowledge/review-policy.json`）通过独立隔离入口（`scripts/kce-reviewer.py`）执行；发布更新 `CHANGELOG.md` 并通过 `audit_apm_deployment` 校验锁定部署，失败自动恢复基线；回滚按已验锚点幂等恢复旧版能力与锁定清单。
+- 当前为离线合成代码与确定性验证（A16 确定性闭环已验）；**G2 仍未放行**，真实模型盲评与生产调度由后续门禁与 KCE-017 承接。
