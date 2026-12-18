@@ -2,6 +2,17 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-052 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-015 单域 SQLite 邻接血缘与幂等周报
+
+**背景与约束。** 用户明确保留 KCE-014/G2 未放行状态并先推进 P1/P2 离线合成代码与确定性测试。`docs/09` 与 `docs/14` 要求 P1 周期构建 `Source -> Knowledge -> Wiki -> Capability -> Workflow` 血缘图、报告变更影响与异常、避免图数据库与模型自动修正/发布，且不得修改已有 `observatory.sqlite3`（`user_version=1`）Schema 或阻塞 A11 即时撤权。
+
+**决策。**
+1. **独立派生库 `lineage.sqlite3`（`migrations/002_lineage.sql`）**：在同域 `runtime_root` 内使用独立 SQLite WAL 数据库（`application_id=0x4B43454C`、`schema_version=1`、`deployment` 单例校验），保留 `job_runs`、`lineage_nodes`、`relation_edges` 邻接表与 `lineage_recommendations`。以 `WHERE status='completed'` 部分唯一索引保证 `(job_kind, input_hash, schedule_bucket)` 幂等同时允许失败后重试，并以稳定 `recommendation_key` 去重周报建议。
+2. **多源兼容扫描而不破坏 KCE-010 运行时契约**：`capabilities.build_registry` 保持仅允许 `kind == "skill"`；Lineage 分析器独立只读解析 `capability.schema.json` 支持的 `skill`、`workflow` 等全部类型与 `knowledge_refs`/`required_dependencies`/`optional_dependencies`，同时兼容 `PublicationAuthority`（`KB-*`）与磁盘 `sources/`（`SRC-*`）来源节点。根 `source` 节点未登记的外部引用标为低级别 `unresolved_external_source`，不误判整条下游链损坏；`wiki`/`knowledge`/`capability`/`workflow` 缺失或 `KB-*` 缺失则按 `missing_ref` 传播。
+3. **显式与候选推断边分离、Git 边界隔离、无阻塞撤权**：仅通过确定性规则（`inferred:body_mention`、`inferred:source_ref_match`）生成标有 `confidence_kind="candidate"` 与 `causal_proof=false` 的推断边，不调用模型且与显式影响严格区分。Git 检查使用 `GIT_CEILING_DIRECTORIES` 与 `rev-parse --show-toplevel` 防止测试/临时子目录误继承外层工作区 `.git`；存在 `.git` 时严格拒绝脏工作区或冲突，无 `.git` 时显式标注 `content-snapshot-not-git-commit`。分析前后复核 `PublicationAuthority.commit_stamp`（不持有 `writer.lock` 或长持 `commit.lock`），同步撤权永不等待周报；对已有 `reports/lineage/YYYY-Www.md` 执行 `output_sha256` CAS 校验防止静默覆盖外部修改。
+
+**替代方案与代价。** 替代方案包括扩展 `observatory.sqlite3`（会破坏已有 KCE-006 版本锁与测试契约）、引入外部图数据库（违反 `docs/09` 轻量原则）或修改 `build_registry` 放行 `workflow`（会破坏 KCE-010/011 运行时边界）；均未采用。代价是新增一个单域派生库文件，仍依赖受控部署保障根目录与 `runtime_root` 权限；不包含真实外部资料接入、云模型语义对比或调度守护进程（留 KCE-017），不放行 G2 或 A15 生产上线。回退为停用 `kce job run --kind lineage` 与 `kce_core.lineage` 入口，保留现有知识/能力/批准/事件数据不变。
+
 ## ADR-050 · 受控原生CLI验收关闭插件同步并保留出口失败（2026-12-07）
 
 固定0.174的全新CODEX_HOME探测曾自行启动GitHub插件目录fetch，即使apps、shell及web search已关闭。原“仅本地回环”预期被真实进程证据推翻；该尝试保留Fail及源码/进程现场，不能由后续成功覆盖。只停止经PID、父PID、exe、创建时间及独立临时目录核定的owned进程，不删除下载现场或执行其内容。

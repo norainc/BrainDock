@@ -36,7 +36,12 @@
 成功返回 `{request_id,ok:true,data,untrusted_data:true,work_ref:null,work_state:"not_managed_by_kce"}`，失败返回脱敏稳定code；MCP isError对应业务ok。不回显底层异常/参数。单个完整JSON对象上限96000 UTF-8字节；SDK的文本和structuredContent双重表示、协议外壳与宿主上下文另外计，不构成真实Token总上限。所有工具如实标注；kb_capture非只读且不幂等，cap_compose/describe不自报幂等。动态allowed_tools过滤不等于认证native lazy；无工具执行或Token节省承诺。具体证据、版本与未验见[KCE-012](evidence/KCE-012.md)。
 ## CLI 提案
 
-`kce doctor`；`kce kb search --query ...`；`kce kb read --id ... --section quick`；`kce kb capture --file ...`；`review` 独立入口见下方 KCE-007（旧 approve --draft 提案已替换）；`kce cap discover --task ...`；`kce cap compose --task ...`；`kce report --period day|week`；`kce job run --kind lineage|evolution|wiki`；`kce index rebuild`。除下方 KCE-004/006/007 明确子集外均尚未实现；CLI exit code 0 success，2 invalid input，3 permission denied，4 conflict，5 unavailable，6 budget exceeded。
+`kce doctor`；`kce kb search --query ...`；`kce kb read --id ... --section quick`；`kce kb capture --file ...`；`review` 独立入口见下方 KCE-007（旧 approve --draft 提案已替换）；`kce cap discover --task ...`；`kce cap compose --task ...`；`kce report --period day|week`；`kce job run --kind lineage|evolution|wiki`；`kce index rebuild`。除下方 KCE-004/006/007/015 明确子集外均尚未实现；CLI exit code 0 success，2 invalid input，3 permission denied，4 conflict，5 unavailable，6 budget exceeded。
+
+### KCE-015 已实现的血缘周报 CLI 与内部服务
+
+- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage [--week YYYY-Www] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]`。仅开放于受控本地管理 CLI，不暴露为模型 MCP 工具；`--kind evolution|wiki` 当前明确返回 `UNSUPPORTED`（exit code 2）。
+- 受信内部 API：`kce_core.lineage.run_weekly_lineage(knowledge_root, capability_root, runtime_root, domain_id, *, schedule_bucket=None, as_of=None, require_git=False, observatory_store=None)` 与 `LineageStore(runtime_root, domain_id, create=False)`。输出报告至 `runtime_root/reports/lineage/YYYY-Www.md`，返回结构化影响清单、异常发现、非因果候选推断边与人工复审建议；绝不自动修改或发布资产。
 
 ### KCE-004 已实现的离线子集
 

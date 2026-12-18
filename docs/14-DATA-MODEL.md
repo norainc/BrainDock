@@ -33,3 +33,11 @@ KCE-006 使用独立固定 observatory.sqlite3，不与权限权威混用。migr
 `specs/publication-state.schema.json` 冻结 `.knowledge/publications.json` version=1：domain_id、单调 access_epoch、按 id 的 records 和追加 reviews。record 绑定 candidate_id、路径、revision、raw sha256、该资产 access_epoch、状态、reviewer_ref、reviewed_at、原 draft_id/sha256、sources/related/source_refs。状态为 pending_index/active/quarantined/revoked/deleted。`reviews` 保存每次受控转换的记录快照；它属于当前受控 Git 元数据，不是防管理员篡改的远程审计服务。
 
 独立 `.knowledge/review-policy.json` version=1 固定域及 reviewer 指纹白名单。候选目录保存 candidate.json、原始 draft.md 和已规范化独立 Vault。正式 id 与 draft id 分开。JSON 重复键、未知字段、跨域、异常整数、重复路径与未来版本拒绝；8 MiB 元数据上限，超过时禁止继续写。索引中的 review_records/runtime_state 若实现只能派生，不可覆盖该权威。当前无自动历史压缩或迁移，达到预算需受信维护方案。
+
+## KCE-015 血缘派生库（`lineage.sqlite3`）
+
+`migrations/002_lineage.sql` 在本域 `runtime_root` 下创建独立 `lineage.sqlite3`（WAL、`application_id=0x4B43454C`、`user_version=1`、`schema_version=1`、`deployment` 域单例校验），拒绝符号链接/junction、错域或未知版本；不与 `observatory.sqlite3` 混用，不复制知识正文或修改 Basic Memory DB。表结构包含：
+- `job_runs`：以 `WHERE status='completed'` 的部分唯一索引强制 `(job_kind, input_hash, schedule_bucket)` 幂等，同时保留失败记录与 `output_sha256`（用于周报文件 CAS 校验）。
+- `lineage_nodes`：按 `job_id` 记录节点快照元数据（`node_id`, `node_kind`, `asset_type`, `version_or_rev`, `content_sha256`, `status`, `authority_state`, `relative_path`, `review_after`, `exists_flag`）。
+- `relation_edges`：按 `(job_id, from_id, from_ver, edge_type, to_id, to_ver)` 建邻接表与反向索引 `(job_id, to_id, from_id)`，记录 `provenance` 与 `confidence_kind`（`explicit` / `candidate`）。
+- `lineage_recommendations`：以稳定 `recommendation_key` 哈希去重，保证同周期重跑不重复产生同一复审建议。
