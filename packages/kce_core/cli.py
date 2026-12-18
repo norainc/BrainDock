@@ -33,11 +33,12 @@ def main(argv=None) -> int:
     job = commands.add_parser("job").add_subparsers(dest="job_action", required=True)
     job_run = job.add_parser("run")
     job_run.add_argument("--config", required=True)
-    job_run.add_argument("--kind", choices=("lineage", "evolution", "wiki"), required=True)
+    job_run.add_argument("--kind", choices=("lineage", "evolution", "wiki", "weekly"), required=True)
     job_run.add_argument("--week")
     job_run.add_argument("--as-of")
     job_run.add_argument("--format", choices=("json", "markdown"), default="json")
     job_run.add_argument("--require-git", action="store_true")
+    job_run.add_argument("--backfill-weeks", type=int, default=1)
     review = commands.add_parser("review").add_subparsers(dest="review_action", required=True)
     for action in ("principal", "list", "prepare", "approve", "revoke", "evo-list", "evo-approve", "evo-reject", "evo-publish", "evo-rollback"):
         operation = review.add_parser(action)
@@ -89,10 +90,9 @@ def main(argv=None) -> int:
                 print(markdown_report(data))
                 return 0
         elif args.command == "job":
-            if args.kind not in {"lineage", "evolution"}:
-                raise KCEError("UNSUPPORTED", "当前仅支持 lineage 与 evolution 周治理任务")
             deployment = load_deployment(args.config)
             as_of = parse_cli_as_of(args.as_of)
+            markdown_text = None
             if args.kind == "lineage":
                 from .lineage.analyzer import markdown_lineage_report, run_weekly_lineage
                 data = run_weekly_lineage(
@@ -105,7 +105,7 @@ def main(argv=None) -> int:
                     require_git=args.require_git,
                 )
                 markdown_text = markdown_lineage_report(data) if args.format == "markdown" else None
-            else:
+            elif args.kind == "evolution":
                 from .evolution.engine import markdown_evolution_report, run_weekly_evolution
                 data = run_weekly_evolution(
                     deployment.capability_root,
@@ -117,6 +117,29 @@ def main(argv=None) -> int:
                     require_git=args.require_git,
                 )
                 markdown_text = markdown_evolution_report(data) if args.format == "markdown" else None
+            elif args.kind == "wiki":
+                from .scheduler.wiki_maintenance import markdown_wiki_report, run_weekly_wiki_maintenance
+                data = run_weekly_wiki_maintenance(
+                    deployment.knowledge_root,
+                    deployment.runtime_root,
+                    deployment.domain_id,
+                    schedule_bucket=args.week,
+                    as_of=as_of,
+                    require_git=args.require_git,
+                )
+                markdown_text = markdown_wiki_report(data) if args.format == "markdown" else None
+            else:
+                from .scheduler.runner import run_weekly_governance
+                data = run_weekly_governance(
+                    deployment.knowledge_root,
+                    deployment.capability_root,
+                    deployment.runtime_root,
+                    deployment.domain_id,
+                    schedule_bucket=args.week,
+                    backfill_weeks=args.backfill_weeks,
+                    as_of=as_of,
+                    require_git=args.require_git,
+                )
             if markdown_text is not None:
                 if hasattr(sys.stdout, "reconfigure"):
                     sys.stdout.reconfigure(encoding="utf-8")

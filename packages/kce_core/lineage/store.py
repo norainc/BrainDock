@@ -48,14 +48,23 @@ class LineageStore(DomainSQLiteStore):
     MIGRATION = MIGRATION
     LABEL = "血缘"
 
-    def latest_completed_job(self, job_kind: str = "lineage_weekly") -> dict | None:
+    def latest_completed_job(self, job_kind: str = "lineage_weekly", *, max_bucket: str | None = None) -> dict | None:
         with self._connect(readonly=True) as conn:
-            row = conn.execute(
-                "SELECT job_id, schedule_bucket, input_hash, knowledge_head, capability_head, "
-                "knowledge_snapshot_sha256, capability_snapshot_sha256, output_ref, output_sha256, result_json "
-                "FROM job_runs WHERE job_kind=? AND status='completed' ORDER BY rowid DESC LIMIT 1",
-                (job_kind,),
-            ).fetchone()
+            if max_bucket is not None:
+                row = conn.execute(
+                    "SELECT job_id, schedule_bucket, input_hash, knowledge_head, capability_head, "
+                    "knowledge_snapshot_sha256, capability_snapshot_sha256, output_ref, output_sha256, result_json "
+                    "FROM job_runs WHERE job_kind=? AND status='completed' AND schedule_bucket <= ? "
+                    "ORDER BY schedule_bucket DESC, rowid DESC LIMIT 1",
+                    (job_kind, max_bucket),
+                ).fetchone()
+            else:
+                row = conn.execute(
+                    "SELECT job_id, schedule_bucket, input_hash, knowledge_head, capability_head, "
+                    "knowledge_snapshot_sha256, capability_snapshot_sha256, output_ref, output_sha256, result_json "
+                    "FROM job_runs WHERE job_kind=? AND status='completed' ORDER BY rowid DESC LIMIT 1",
+                    (job_kind,),
+                ).fetchone()
             if row is None:
                 return None
             node_rows = conn.execute(

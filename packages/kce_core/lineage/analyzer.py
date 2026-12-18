@@ -1202,7 +1202,7 @@ def run_weekly_lineage(
             raise KCEError("CONFLICT", "血缘读取期间批准状态发生变化")
 
     store = LineageStore(r_root, domain_id, create=True)
-    baseline = store.latest_completed_job("lineage_weekly")
+    baseline = store.latest_completed_job("lineage_weekly", max_bucket=bucket)
 
     # 若当前与上一已完成运行完全同快照且同周期，先验证周期内输入哈希以实现零重复工作。
     candidate_baseline_id = None if baseline is None else baseline["job_id"]

@@ -912,7 +912,7 @@ def run_weekly_evolution(
     events, obs_status, obs_fingerprint = _read_observatory(r_root, domain_id, bucket, observatory_store)
 
     store = EvolutionStore(r_root, domain_id, create=True)
-    baseline = store.latest_completed_job("evolution_weekly")
+    baseline = store.latest_completed_job("evolution_weekly", max_bucket=bucket)
     candidate_baseline_id = None if baseline is None else baseline["job_id"]
     if baseline is not None and baseline["schedule_bucket"] == bucket:
         same_snapshot = (
