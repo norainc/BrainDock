@@ -29,7 +29,7 @@ def main(argv=None) -> int:
     report.add_argument("--config", required=True)
     report.add_argument("--period", choices=("day", "week"), default="day")
     report.add_argument("--date")
-    report.add_argument("--format", choices=("json", "markdown"), default="json")
+    report.add_argument("--format", choices=("json", "markdown", "html"), default="json")
     job = commands.add_parser("job").add_subparsers(dest="job_action", required=True)
     job_run = job.add_parser("run")
     job_run.add_argument("--config", required=True)
@@ -82,8 +82,16 @@ def main(argv=None) -> int:
         elif args.command == "report":
             from .observatory.store import EventStore
             from .observatory.report import build_report, markdown_report
+            from .observatory.ui import build_ui_model, render_observatory_html
             deployment = load_deployment(args.config)
-            data = build_report(EventStore(deployment.runtime_root, deployment.domain_id), period=args.period, day=args.date)
+            store = EventStore(deployment.runtime_root, deployment.domain_id)
+            if args.format == "html":
+                ui_model = build_ui_model(store, deployment.domain_id, period=args.period, day=args.date)
+                if hasattr(sys.stdout, "reconfigure"):
+                    sys.stdout.reconfigure(encoding="utf-8")
+                print(render_observatory_html(ui_model))
+                return 0
+            data = build_report(store, period=args.period, day=args.date)
             if args.format == "markdown":
                 if hasattr(sys.stdout, "reconfigure"):
                     sys.stdout.reconfigure(encoding="utf-8")
