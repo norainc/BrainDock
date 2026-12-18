@@ -299,3 +299,11 @@ A18 离线合成设计与可独立验证准备见 [KCE-018 证据](evidence/KCE-
 - 在本域隔离 `runtime_root/enterprise.sqlite3`（WAL、`application_id=0x4B434550`、`deployment` 单例）实现合成 HS256 OIDC 验签（拒绝 `alg=none`、伪造/过期/跨域/已撤令牌）、默认拒绝文档级 ACL/RBAC/密级校验、即时撤权递增 `access_epoch`、模型出口与备份恢复门禁及 SHA-256 哈希链防篡改审计（拒绝原文/查询/秘密字段）。
 - 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_enterprise.py` 3 项全部通过；全量 `ci/check.py` 共 337 项（336 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
 - 限制与门禁：**G2、G3、公司明确授权与独立安全评审均未放行**；未连接任何真实企业系统或资料，不将合成准备视为企业上线通过。
+
+## KCE-019 离线合成 Observatory 只读 UI 与聚合分析
+
+A19 离线合成实现与确定性验证见 [KCE-019 证据](evidence/KCE-019.md) 与 [ADR-056](19-ADR.md#adr-056--accepted-design--offline-synthetic-implementation2026-12-18kce-019-同源只读静态-observatory-ui-与默认关闭的最小中心同步)：
+- 新增 `packages/kce_core/observatory/ui.py`（`build_ui_model`、`build_ui_model_safe`、`render_observatory_html`、`export_observatory_ui`、`prepare_center_sync_payload`）并在 `packages/kce_core/cli.py` 扩展 `kce report --format html`（零外链、零常驻服务、HTML 转义）。
+- 直接复用 `build_report` 保证 UI 与 CLI 日/周报指标逐字段一致，显式展示 `feedback_coverage` 与 `Unknown (null)` 未知值，严格分离 `retrieved` 与 `applied`；跨域访问一律 `FORBIDDEN`，本域缺失/坏库降级为 `status="degraded"`；中心同步载荷默认关闭（`FORBIDDEN`），显式授权仅输出最小聚合计数、不含明细或正文。
+- 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_observatory_ui.py` 3 项全部通过；全量 `ci/check.py` 共 340 项（339 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
+- 限制与门禁：**G2、G3 与企业生产授权均未放行**；本轮仅限离线合成代码与确定性验证，不自动部署或外发。

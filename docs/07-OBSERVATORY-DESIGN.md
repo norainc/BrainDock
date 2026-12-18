@@ -50,3 +50,10 @@ EventCollector 的 recorded/duplicate/dropped 计数仅在本进程内存，故�
 Router 使用同一 request_id 记录 searched、逐资产 retrieved、无结果 missed；不记录原 query/正文。retrieved 的 result_code=unknown 表示准备返回的尝试：事件、权限撤回和客户端收包无跨系统原子事务，最后复核可丢弃已准备结果，因此不能用这些行推断真实送达率、应用率或有效命中。权限仍在观测后最后复核；失败仅加 events_unavailable，不放宽批准。候选与 quick 内部读取不产生 knowledge.read，避免曝光自反馈；显式读取沿既有 read 事件。日/周基础报告的 retrieved 计数须按此尝试口径解释；真实反馈/usage 未出现时仍未知，完整 A07 不标 Pass。
 
 建议原始去敏事件保留 30 天、日聚合 180 天（可配置；公司按政策）；数据保留与清理执行后报告。日聚合按 UTC 日期+domain+asset+revision 去重幂等，晚到数据回算最近 3 天（初始值）。周报输出热门、缺口、过期、未用工具、质量/成本变化；小样本标不确定；避免只因少量调用就推荐删除能力。事件 DB 损坏可从备份恢复；缺失事件不影响知识权威源。
+
+### KCE-019 离线合成 Observatory 只读 UI 与中心同步门禁
+
+`packages/kce_core/observatory/ui.py` 与 `kce report --format html` 直接复用 `build_report` 作为唯一指标来源，输出零外链、HTML 转义、自包含的只读静态仪表盘（不新增常驻服务，不复制正文或跨域事件）：
+- 完整保留 `null`（渲染为 `Unknown (null)`）、`feedback_coverage`、`conflicting_feedback_requests` 与 `retrieved_events` / `applied_events` / `applied_self_report_events` 分离口径；并在 `<script type="application/json" id="kce-observatory-data">` 内嵌与 CLI JSON 逐字段一致的指标快照。
+- 错域访问一律 `FORBIDDEN`；`observatory.sqlite3` 缺失或损坏时通过 `build_ui_model_safe` 显式降级为 `status="degraded"` 且绝不伪造 0 值。
+- 可选中心同步载荷（`prepare_center_sync_payload`）默认关闭（未显式授权返回 `FORBIDDEN`），仅导出最小域内聚合计数，绝不含 `event_id`/`request_id`/`asset_id`/原文。**G2/G3 仍未放行**。

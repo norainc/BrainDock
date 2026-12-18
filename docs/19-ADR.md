@@ -2,6 +2,17 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-056 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-019 同源只读静态 Observatory UI 与默认关闭的最小中心同步
+
+**背景与约束。** `docs/07` 与 A19 要求 P2 Observatory UI 与 CLI 日/周报复用同一指标定义，显式展示覆盖率与 `null` 未知值、区分 `retrieved` 与 `applied`、执行脱敏与跨域拒绝，并在数据缺失/损坏时清晰降级；可选中心同步必须默认关闭、独立授权且仅含最小聚合字段；同时不引入额外常驻 Web 服务或外网 CDN，保持 G2/G3 未放行状态。
+
+**决策。**
+1. **单源指标复用（`packages/kce_core/observatory/ui.py`）**：`build_ui_model` 与 `kce report --format html` 直接调用 `build_report(store, period=..., day=...)`，在零外链静态 HTML 中同时渲染脱敏指标表与内嵌 `<script type="application/json" id="kce-observatory-data">`，保证 UI 与 CLI 指标逐项一致且零常驻服务。
+2. **显式未知值、错域失败关闭与坏库降级**：所有 `None` 指标渲染为 `Unknown (null)` 而不强转为 0；`build_ui_model_safe` 对跨域访问仍强制返回 `FORBIDDEN`，仅对本域缺失或损坏的 `observatory.sqlite3` 降级为 `status="degraded"`。
+3. **默认关闭的中心聚合载荷**：`prepare_center_sync_payload` 默认 `authorized=False` 直接拒绝（`FORBIDDEN`）；显式授权时仅导出域内最小聚合计数，不包含 `event_id`/`request_id`/`asset_id`/`work_ref` 或正文，且不自动外发。
+
+**替代方案与代价。** 替代方案包括引入常驻前端/后端 Web 服务与外部 JS 图表库（增加攻击面、依赖与运维负担，且违反无默认常驻服务约束）或在 UI 层重算指标（易产生与 CLI 口径漂移）；均未采用。代价是当前为静态只读快照视图，交互式多租户中心看板留待 G2/G3 与企业授权后评估。回退为停用 `kce report --format html` 与 `kce_core.observatory.ui`，不影响既有事件库与 CLI JSON/Markdown 报告。
+
 ## ADR-055 · Accepted-design / offline synthetic preparation（2026-12-18）：KCE-018 离线合成企业 SSO/ACL/防篡改审计链与未授权门禁
 
 **背景与约束。** `docs/13` 与 A18 要求 P2 在企业环境落实 SSO/OIDC、文档级 ACL、即时撤权、隔离审计、模型出口与备份恢复边界，且在 G2/G3 未放行与无公司授权时严禁连接任何真实企业系统或将个人合成测试冒充企业安全认证。

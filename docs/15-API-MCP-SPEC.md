@@ -40,7 +40,7 @@
 
 ### KCE-015/016/017 已实现的血缘、演进与周调度 CLI 与内部服务
 
-- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage|evolution|wiki|weekly [--week YYYY-Www] [--backfill-weeks N] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]`。仅开放于受控本地管理 CLI，供外部 Task Scheduler/cron 调用，不暴露为模型 MCP 工具。
+- 受控管理 CLI：`python -m kce_core job run --config PATH --kind lineage|evolution|wiki|weekly [--week YYYY-Www] [--backfill-weeks N] [--as-of YYYY-MM-DD] [--format json|markdown] [--require-git]` 与 `python -m kce_core report --config PATH --period day|week [--date YYYY-MM-DD] --format json|markdown|html`。仅开放于受控本地管理 CLI，供外部 Task Scheduler/cron 或本地只读查看调用，不暴露为模型 MCP 工具。
 - 受控审核隔离入口：`python -I scripts/kce-reviewer.py evo-list|evo-approve|evo-reject|evo-publish|evo-rollback --config PATH ...`（复用独立 OS 审核身份白名单，拒绝非隔离环境执行）。
 - 受信内部 API：
   - Lineage：`kce_core.lineage.run_weekly_lineage(...)` 与 `LineageStore`，输出 `runtime_root/reports/lineage/YYYY-Www.md`。
