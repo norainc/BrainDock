@@ -42,3 +42,7 @@ P0 证明两个合成域独立运行、目录和配置拒绝、只读/草稿分�
 [功能证据关联](evidence/KCE-014-functional-bound-second-20261208.json)及独立评审核定A04固定API/真实独立UID角色、A05 Wiki输出与失效、A07合成事件语义、A09 recommendation-only功能的各自条文条件。A01同schema双域关联也已有原始执行与当前源绑定。这些限定功能Pass不代表真人审核认证、Windows生产dispatcher、完整A10/A11或G1/G2通过。
 
 [有限秘密形状扫描](evidence/KCE-014-secret-shapes-20261208.md)实际扫2200合成文件，只有8类已知形状和9canary，不是全面secret scan/DLP。原生CLI自动插件fetch的实际出口失败与ADR050保留；配置缓解不等于OS全出口。实际模型路由、全部输出面和外部设备等未验条件仍约束真实资料及发布。
+
+## KCE-018 企业身份、ACL 与审计链离线合成准备（未授权生产）
+
+`packages/kce_core/enterprise/` 与 `migrations/005_enterprise.sql` 提供离线合成的 SSO/OIDC HS256 验签（拒绝 `alg=none`、伪造签名、错域、过期与已撤令牌）、文档级 ACL + RBAC + 密级校验（默认拒绝、即时撤权递增 `access_epoch`）、模型出口与备份恢复门禁及防篡改 SHA-256 哈希链审计库（`enterprise.sqlite3`，不记录原始正文/查询/明文 PII）。`build_enterprise_readiness_report` 显式保留 `enterprise_production_authorized=false`、`independent_security_review="pending"`、`g2_approved=false`、`g3_approved=false`；未获公司明确授权与独立安全评审前，严禁连接任何真实企业系统或资料。

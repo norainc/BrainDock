@@ -57,3 +57,7 @@ KCE-006 使用独立固定 observatory.sqlite3，不与权限权威混用。migr
 - `wiki_job_runs`：以 `WHERE status='completed'` 部分唯一索引保证 `(job_kind, input_hash, schedule_bucket)` 幂等，记录 `output_sha256` 用于 `reports/wiki/YYYY-Www.md` CAS 校验。
 - `wiki_candidates`：按稳定 `candidate_key` 去重增量 Wiki 维护候选（`stale_source`、`expired_review`、`oversized_wiki`、`missing_sections`）。
 - `schedule_runs`：记录各周治理任务执行次数、最终状态、错误码与可选 opaque `work_ref`，供外部 Task Scheduler/cron 审计与失败告警。
+
+## KCE-018 企业治理与审计链库（`enterprise.sqlite3`，离线合成）
+
+`migrations/005_enterprise.sql` 在本域 `runtime_root` 下创建独立 `enterprise.sqlite3`（WAL、`application_id=0x4B434550`、`user_version=1`、`deployment` 域单例校验），与个人观测库完全物理分离，不保存原始正文、查询或明文身份标识。表结构包含 `access_state`（单调 `access_epoch`）、`revoked_tokens`、`revoked_principals`、`document_acls` 与 SHA-256 哈希链 `audit_log`（`prev_hash` / `entry_hash`）。

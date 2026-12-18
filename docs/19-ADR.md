@@ -2,6 +2,17 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-055 · Accepted-design / offline synthetic preparation（2026-12-18）：KCE-018 离线合成企业 SSO/ACL/防篡改审计链与未授权门禁
+
+**背景与约束。** `docs/13` 与 A18 要求 P2 在企业环境落实 SSO/OIDC、文档级 ACL、即时撤权、隔离审计、模型出口与备份恢复边界，且在 G2/G3 未放行与无公司授权时严禁连接任何真实企业系统或将个人合成测试冒充企业安全认证。
+
+**决策。**
+1. **单域隔离 `enterprise.sqlite3`（`migrations/005_enterprise.sql`）与防篡改哈希链审计**：使用独立单域 WAL 库（`application_id=0x4B434550`）存储单调 `access_epoch`、即时撤权表、文档级 ACL 与 `prev_hash -> entry_hash` SHA-256 链式 `audit_log`；拒绝附加自由字段/原文/查询，仅记录 64 位脱敏 `principal_hash`、动作、资源与决定，`verify_audit_chain()` 检测任意篡改或删除。
+2. **默认拒绝的合成 OIDC 验签与多维访问控制**：`EnterpriseAuthVerifier` 强制校验 HS256 签名、签发者、受众、企业域、时间窗与即时撤权，拒绝 `alg=none` 与跨域令牌；`EnterpriseAccessController` 统一校验角色（`reader/contributor/reviewer/admin`）、文档白名单、密级、撤权状态、模型出口白名单及同域管理员备份/恢复权限。
+3. **显式保留未授权生产门禁**：`build_enterprise_readiness_report` 强制输出 `enterprise_production_authorized=false`、`independent_security_review="pending"`、`g2_approved=false`、`g3_approved=false`、`real_company_data_connected=false`。
+
+**替代方案与代价。** 替代方案包括引入外部 OIDC 客户端依赖直接对接远程 IdP（违反离线无新依赖与未获公司授权约束）或复用个人 `observatory.sqlite3`（违反企业审计与个人观测隔离原则）；均未采用。代价是生产接入仍需对接经公司安全评审批准的真实 IdP、OS/网络防火墙与独立审计归档。回退为停用 `kce_core.enterprise` 入口，不影响个人域运行。
+
 ## ADR-054 · Accepted-design / offline synthetic implementation（2026-12-18）：KCE-017 无守护周治理调度、原子作业锁与只读 AWR 降级
 
 **背景与约束。** `docs/20` 与 `docs/12` 要求 P1 周治理复用 OS Task Scheduler/cron 等外部调度，不建设第二任务引擎或常驻守护进程；需要同域同作业锁、固定输入幂等、有限指数退避重试、离线补跑、增量 Wiki 草稿维护以及可选只读 AWR 适配（不可用时安全降级、不复制任务状态），同时维持 A11 同步撤权非阻塞与 G2 未放行状态。

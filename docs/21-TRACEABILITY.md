@@ -291,3 +291,11 @@ A15 / A16 周治理调度与增量维护的离线合成实现见 [KCE-017 证据
 - 增量 Wiki 维护检测 `stale_source`、`expired_review`、`oversized_wiki`、`missing_sections`，仅产草稿候选与脱敏周报 `reports/wiki/YYYY-Www.md`（CAS 防篡改，A11 撤权非阻塞）；为 `lineage`/`evolution` 补齐 `max_bucket` 基线界定，确保多周离线补跑重跑完全幂等；可选只读 `AWRAdapter` 仅读取 opaque `work_ref`，拒绝跨域并在 AWR 不可用时安全降级、不复制任务状态。
 - 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_scheduler.py` 4 项全部通过；全量 `ci/check.py` 共 334 项（333 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
 - 限制与门禁：**G2 仍未放行**；本轮仅限本地离线合成代码与确定性测试，未配置真实定时任务或接入真实业务资料。
+
+## KCE-018 离线合成企业身份、文档级 ACL 与审计链准备（未授权生产）
+
+A18 离线合成设计与可独立验证准备见 [KCE-018 证据](evidence/KCE-018.md) 与 [ADR-055](19-ADR.md#adr-055--accepted-design--offline-synthetic-preparation2026-12-18kce-018-离线合成企业-ssoacl防篡改审计链与未授权门禁)：
+- 新增 `migrations/005_enterprise.sql` 与 `packages/kce_core/enterprise/`（`EnterpriseStore`、`EnterpriseAuthVerifier`、`issue_synthetic_token`、`EnterpriseAccessController`、`build_enterprise_readiness_report`）。
+- 在本域隔离 `runtime_root/enterprise.sqlite3`（WAL、`application_id=0x4B434550`、`deployment` 单例）实现合成 HS256 OIDC 验签（拒绝 `alg=none`、伪造/过期/跨域/已撤令牌）、默认拒绝文档级 ACL/RBAC/密级校验、即时撤权递增 `access_epoch`、模型出口与备份恢复门禁及 SHA-256 哈希链防篡改审计（拒绝原文/查询/秘密字段）。
+- 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_enterprise.py` 3 项全部通过；全量 `ci/check.py` 共 337 项（336 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
+- 限制与门禁：**G2、G3、公司明确授权与独立安全评审均未放行**；未连接任何真实企业系统或资料，不将合成准备视为企业上线通过。
