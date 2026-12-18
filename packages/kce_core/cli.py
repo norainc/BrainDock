@@ -2,9 +2,11 @@
 import argparse
 import asyncio
 import json
+from pathlib import Path
 import sys
 from uuid import uuid4
 
+from ._job_utils import parse_cli_as_of
 from .deployment import load_deployment
 from .errors import KCEError
 from .validation import validate_knowledge_files
@@ -37,7 +39,7 @@ def main(argv=None) -> int:
     job_run.add_argument("--format", choices=("json", "markdown"), default="json")
     job_run.add_argument("--require-git", action="store_true")
     review = commands.add_parser("review").add_subparsers(dest="review_action", required=True)
-    for action in ("principal", "list", "prepare", "approve", "revoke"):
+    for action in ("principal", "list", "prepare", "approve", "revoke", "evo-list", "evo-approve", "evo-reject", "evo-publish", "evo-rollback"):
         operation = review.add_parser(action)
         operation.add_argument("--config", required=True)
         if action == "prepare":
@@ -53,6 +55,21 @@ def main(argv=None) -> int:
             operation.add_argument("--id", required=True)
             operation.add_argument("--expected-revision", required=True, type=int)
             operation.add_argument("--delete", action="store_true")
+        elif action == "evo-list":
+            operation.add_argument("--week")
+            operation.add_argument("--status")
+        elif action in ("evo-approve", "evo-reject"):
+            operation.add_argument("--candidate-id", required=True)
+            operation.add_argument("--reason")
+        elif action == "evo-publish":
+            operation.add_argument("--candidate-id", required=True)
+            operation.add_argument("--candidate-root", required=True)
+            operation.add_argument("--expected-baseline-snapshot")
+            operation.add_argument("--expected-candidate-sha256")
+            operation.add_argument("--idempotency-key")
+        elif action == "evo-rollback":
+            operation.add_argument("--anchor-id", required=True)
+            operation.add_argument("--idempotency-key")
     try:
         args = parser.parse_args(argv)
         if args.command == "doctor":
@@ -72,36 +89,38 @@ def main(argv=None) -> int:
                 print(markdown_report(data))
                 return 0
         elif args.command == "job":
-            if args.kind != "lineage":
-                raise KCEError("UNSUPPORTED", "当前仅支持 lineage 周治理任务")
-            from datetime import date, datetime, timezone
-            from .lineage.analyzer import markdown_lineage_report, run_weekly_lineage
+            if args.kind not in {"lineage", "evolution"}:
+                raise KCEError("UNSUPPORTED", "当前仅支持 lineage 与 evolution 周治理任务")
             deployment = load_deployment(args.config)
-            as_of = None
-            if args.as_of is not None:
-                try:
-                    if len(args.as_of) == 10:
-                        parsed_date = date.fromisoformat(args.as_of)
-                        as_of = datetime(parsed_date.year, parsed_date.month, parsed_date.day, tzinfo=timezone.utc)
-                    else:
-                        as_of = datetime.fromisoformat(args.as_of.replace("Z", "+00:00"))
-                        if as_of.tzinfo is None:
-                            raise ValueError()
-                except ValueError:
-                    raise KCEError("INVALID_ARGUMENT", "任务基准时间无效") from None
-            data = run_weekly_lineage(
-                deployment.knowledge_root,
-                deployment.capability_root,
-                deployment.runtime_root,
-                deployment.domain_id,
-                schedule_bucket=args.week,
-                as_of=as_of,
-                require_git=args.require_git,
-            )
-            if args.format == "markdown":
+            as_of = parse_cli_as_of(args.as_of)
+            if args.kind == "lineage":
+                from .lineage.analyzer import markdown_lineage_report, run_weekly_lineage
+                data = run_weekly_lineage(
+                    deployment.knowledge_root,
+                    deployment.capability_root,
+                    deployment.runtime_root,
+                    deployment.domain_id,
+                    schedule_bucket=args.week,
+                    as_of=as_of,
+                    require_git=args.require_git,
+                )
+                markdown_text = markdown_lineage_report(data) if args.format == "markdown" else None
+            else:
+                from .evolution.engine import markdown_evolution_report, run_weekly_evolution
+                data = run_weekly_evolution(
+                    deployment.capability_root,
+                    deployment.runtime_root,
+                    deployment.domain_id,
+                    knowledge_root=deployment.knowledge_root,
+                    schedule_bucket=args.week,
+                    as_of=as_of,
+                    require_git=args.require_git,
+                )
+                markdown_text = markdown_evolution_report(data) if args.format == "markdown" else None
+            if markdown_text is not None:
                 if hasattr(sys.stdout, "reconfigure"):
                     sys.stdout.reconfigure(encoding="utf-8")
-                print(markdown_lineage_report(data))
+                print(markdown_text)
                 return 0
         else:
             if not sys.flags.isolated:
@@ -111,6 +130,49 @@ def main(argv=None) -> int:
             deployment = load_deployment(args.config)
             if args.review_action == "principal":
                 data = {"principal": current_principal(deployment.domain_id)}
+            elif args.review_action.startswith("evo-"):
+                from .evolution import EvolutionStore, publish_candidate, review_candidate, rollback_capability
+                if args.review_action == "evo-list":
+                    db_path = deployment.runtime_root / "evolution.sqlite3"
+                    if not db_path.exists():
+                        data = {"domain_id": deployment.domain_id, "candidates": []}
+                    else:
+                        store = EvolutionStore(deployment.runtime_root, deployment.domain_id, create=False)
+                        data = {"domain_id": deployment.domain_id, "candidates": store.list_candidates(schedule_bucket=args.week, status=args.status)}
+                elif args.review_action in ("evo-approve", "evo-reject"):
+                    data = review_candidate(
+                        deployment.runtime_root,
+                        deployment.domain_id,
+                        candidate_id=args.candidate_id,
+                        decision="approve" if args.review_action == "evo-approve" else "reject",
+                        capability_root=deployment.capability_root,
+                        knowledge_root=deployment.knowledge_root,
+                        reason=args.reason,
+                    )
+                elif args.review_action == "evo-publish":
+                    cand_root = Path(args.candidate_root)
+                    if not cand_root.is_absolute():
+                        raise KCEError("FORBIDDEN", "候选目录必须为受信绝对路径")
+                    data = publish_candidate(
+                        deployment.runtime_root,
+                        deployment.domain_id,
+                        candidate_id=args.candidate_id,
+                        capability_root=deployment.capability_root,
+                        candidate_root=cand_root,
+                        knowledge_root=deployment.knowledge_root,
+                        expected_baseline_snapshot=args.expected_baseline_snapshot,
+                        expected_candidate_sha256=args.expected_candidate_sha256,
+                        idempotency_key=args.idempotency_key,
+                    )
+                else:
+                    data = rollback_capability(
+                        deployment.runtime_root,
+                        deployment.domain_id,
+                        anchor_deployment_id=args.anchor_id,
+                        capability_root=deployment.capability_root,
+                        knowledge_root=deployment.knowledge_root,
+                        idempotency_key=args.idempotency_key,
+                    )
             else:
                 authority = PublicationAuthority(deployment.knowledge_root, deployment.domain_id)
                 if args.review_action == "list":

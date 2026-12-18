@@ -6,9 +6,15 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
 from uuid import uuid4
 
+from .._job_utils import (
+    git_diff_entries as _git_diff_entries,
+    inspect_git_root as _inspect_git_root,
+    parse_as_of_and_week as _parse_as_of_and_week,
+    validate_independent_roots,
+    write_temp_file as _write_temp_report,
+)
 from ..capabilities import DEPENDENCY, _files, _snapshot
 from ..errors import KCEError
 from ..knowledge import parse_note, read_note_bytes, safe_note_path
@@ -19,8 +25,6 @@ from ..publication.io import checked
 from ..validation import parse_yaml, validate_knowledge, validate_schema
 from .store import LineageStore, checked_lineage_path
 
-WEEK_PATTERN = re.compile(r"^([0-9]{4})-W(0[1-9]|[1-4][0-9]|5[0-3])$")
-COMMIT_SHA_PATTERN = re.compile(r"^[0-9a-f]{40,64}$")
 DEPENDENCY_EDGES = {"derived_from", "validated_by", "depends_on", "part_of", "supersedes", "implemented_by", "applied_in"}
 RISK_RANKS = {"critical": 4, "high": 3, "medium": 2, "low": 1}
 
@@ -29,123 +33,12 @@ def _authority_stamp(authority: PublicationAuthority):
     return authority.commit_stamp()
 
 
-def _checked_dir(root: Path, label: str) -> Path:
-    path = Path(root).absolute()
-    for component in (path, *path.parents):
-        if component.is_symlink() or component.is_junction():
-            raise KCEError("FORBIDDEN", f"{label}根目录不允许链接")
-    if not path.is_dir():
-        raise KCEError("UNAVAILABLE", f"{label}根目录不可用")
-    return path.resolve()
-
-
 def _validate_roots(knowledge_root: Path, capability_root: Path, runtime_root: Path) -> tuple[Path, Path, Path]:
-    roots = (
-        _checked_dir(knowledge_root, "知识"),
-        _checked_dir(capability_root, "能力"),
-        _checked_dir(runtime_root, "运行"),
+    roots = validate_independent_roots(
+        [("知识", knowledge_root), ("能力", capability_root), ("运行", runtime_root)],
+        message="血缘分析的三个根目录必须独立且不重叠",
     )
-    for i, first in enumerate(roots):
-        for second in roots[i + 1:]:
-            if first.is_relative_to(second) or second.is_relative_to(first):
-                raise KCEError("FORBIDDEN", "血缘分析的三个根目录必须独立且不重叠")
-    return roots
-
-
-def _parse_as_of_and_week(as_of: datetime | None, schedule_bucket: str | None) -> tuple[datetime, str]:
-    if as_of is None:
-        current = datetime.now(timezone.utc)
-    else:
-        if not isinstance(as_of, datetime) or as_of.tzinfo is None:
-            raise KCEError("INVALID_ARGUMENT", "血缘分析基准时间必须包含时区")
-        current = as_of.astimezone(timezone.utc)
-    if schedule_bucket is None:
-        iso_year, iso_week, _ = current.date().isocalendar()
-        return current, f"{iso_year:04d}-W{iso_week:02d}"
-    if not isinstance(schedule_bucket, str):
-        raise KCEError("INVALID_ARGUMENT", "周报周期格式无效")
-    match = WEEK_PATTERN.fullmatch(schedule_bucket)
-    if match is None:
-        raise KCEError("INVALID_ARGUMENT", "周报周期必须为 YYYY-Www")
-    try:
-        date.fromisocalendar(int(match.group(1)), int(match.group(2)), 1)
-    except ValueError:
-        raise KCEError("INVALID_ARGUMENT", "周报 ISO 周序号无效") from None
-    return current, schedule_bucket
-
-
-def _git_env(root: Path) -> dict[str, str]:
-    env = {
-        key: value
-        for key, value in os.environ.items()
-        if key.upper() in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP"}
-    }
-    env.update(
-        GIT_CONFIG_NOSYSTEM="1",
-        GIT_CONFIG_GLOBAL=os.devnull,
-        GIT_TERMINAL_PROMPT="0",
-        GIT_OPTIONAL_LOCKS="0",
-        GIT_CEILING_DIRECTORIES=str(root.parent),
-    )
-    return env
-
-
-def _run_git(root: Path, *arguments: str) -> bytes:
-    try:
-        result = subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=" + os.devnull, "-C", str(root), *arguments],
-            env=_git_env(root),
-            capture_output=True,
-            timeout=10,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        raise KCEError("UNAVAILABLE", "Git 检查不可用") from None
-    if result.returncode != 0:
-        raise KCEError("UNAVAILABLE", "Git 工作区不可检查")
-    return result.stdout
-
-
-def _inspect_git_root(root: Path, *, require_git: bool) -> str | None:
-    dot_git = root / ".git"
-    if dot_git.is_symlink() or dot_git.is_junction():
-        raise KCEError("FORBIDDEN", "Git 元数据不允许链接")
-    if not dot_git.exists():
-        if require_git:
-            raise KCEError("UNAVAILABLE", "缺少受控 Git 仓库")
-        return None
-    toplevel = Path(_run_git(root, "rev-parse", "--show-toplevel").decode("utf-8", errors="replace").strip()).resolve()
-    if toplevel != root.resolve():
-        raise KCEError("FORBIDDEN", "Git 仓库根与受控域根目录不一致")
-    if _run_git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all"):
-        raise KCEError("CONFLICT", "Git 存在未提交变更或冲突；停止血缘分析")
-    head = _run_git(root, "rev-parse", "--verify", "HEAD").decode("ascii", errors="replace").strip()
-    if not COMMIT_SHA_PATTERN.fullmatch(head):
-        raise KCEError("UNAVAILABLE", "Git HEAD 版本格式无效")
-    return head
-
-
-def _git_diff_entries(root: Path, prev_head: str | None, curr_head: str | None) -> list[dict]:
-    if not prev_head or not curr_head or prev_head == curr_head:
-        return []
-    if not COMMIT_SHA_PATTERN.fullmatch(prev_head) or not COMMIT_SHA_PATTERN.fullmatch(curr_head):
-        return []
-    raw = _run_git(root, "diff", "--name-status", "-z", prev_head, curr_head)
-    tokens = [token.decode("utf-8", errors="replace") for token in raw.split(b"\x00") if token]
-    entries, index = [], 0
-    while index < len(tokens):
-        status = tokens[index]
-        index += 1
-        if index >= len(tokens):
-            break
-        path = tokens[index].replace("\\", "/")
-        index += 1
-        if status.startswith(("R", "C")) and index < len(tokens):
-            new_path = tokens[index].replace("\\", "/")
-            index += 1
-            entries.append(dict(status=status, path=new_path, old_path=path))
-        else:
-            entries.append(dict(status=status, path=path))
-    return sorted(entries, key=lambda item: (item["path"], item["status"]))
+    return roots[0], roots[1], roots[2]
 
 
 def _classify_knowledge_kind(relative: str, asset_type: str) -> str:
@@ -1253,14 +1146,7 @@ def markdown_lineage_report(result: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _write_temp_report(report_path: Path, report_bytes: bytes) -> Path:
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    temp_path = report_path.with_name("." + report_path.name + "." + uuid4().hex + ".tmp")
-    with open(temp_path, "wb") as handle:
-        handle.write(report_bytes)
-        handle.flush()
-        os.fsync(handle.fileno())
-    return temp_path
+# _write_temp_report imported from .._job_utils
 
 
 def _compute_input_hash(

@@ -1,14 +1,9 @@
 """固定 runtime 下的单域 SQLite 血缘邻接与任务幂等存储；不保存知识正文。"""
-from contextlib import contextmanager
 import hashlib
 import json
-import os
 from pathlib import Path
-import re
-import sqlite3
 
-from ..deployment import resolve_within
-from ..errors import KCEError
+from .._job_utils import DomainSQLiteStore, checked_subpath
 
 APP_ID = 0x4B43454C
 MIGRATION = Path(__file__).resolve().parents[3] / "migrations/002_lineage.sql"
@@ -16,14 +11,7 @@ MIGRATION = Path(__file__).resolve().parents[3] / "migrations/002_lineage.sql"
 
 def checked_lineage_path(root: Path, relative: str) -> Path:
     """校验相对路径属于 root，且路径组件不含符号链接或 junction。"""
-    path = resolve_within(root, relative)
-    lexical = root / relative.replace("\\", "/")
-    for component in (lexical, *lexical.parents):
-        if component.is_symlink() or component.is_junction():
-            raise KCEError("FORBIDDEN", "血缘路径不允许链接")
-        if component == root:
-            break
-    return path
+    return checked_subpath(root, relative, "血缘路径不允许链接")
 
 
 def recommendation_key(
@@ -52,82 +40,13 @@ def recommendation_key(
     return "rec-" + hashlib.sha256(raw).hexdigest()
 
 
-class LineageStore:
+class LineageStore(DomainSQLiteStore):
     """单域血缘邻接表与周报任务持久化；禁止跨库/跨版本自动迁移。"""
 
-    def __init__(self, runtime_root: Path, domain_id: str, *, create: bool = False, timeout: float = 0.2):
-        self.root = Path(runtime_root).absolute()
-        if not isinstance(domain_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", domain_id):
-            raise KCEError("INVALID_ARGUMENT", "血缘域标识无效")
-        for component in (self.root, *self.root.parents):
-            if component.is_symlink() or component.is_junction():
-                raise KCEError("FORBIDDEN", "血缘 runtime 不允许链接")
-        if not self.root.is_dir():
-            raise KCEError("UNAVAILABLE", "血缘 runtime 尚未准备")
-        self.domain_id = domain_id
-        self.timeout = timeout
-        self.path = checked_lineage_path(self.root, "lineage.sqlite3")
-        if not self.path.exists():
-            if not create:
-                raise KCEError("UNAVAILABLE", "血缘库尚未初始化")
-            self._initialize()
-        with self._connect(readonly=True):
-            pass
-
-    def _paths(self):
-        for suffix in ("", "-wal", "-shm", "-journal"):
-            checked_lineage_path(self.root, "lineage.sqlite3" + suffix)
-
-    def _initialize(self):
-        self._paths()
-        try:
-            descriptor = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-            os.close(descriptor)
-            connection = sqlite3.connect(self.path, timeout=self.timeout)
-            try:
-                if connection.execute("PRAGMA journal_mode=WAL").fetchone()[0] != "wal":
-                    raise KCEError("UNAVAILABLE", "SQLite WAL 不可用")
-                connection.execute("BEGIN IMMEDIATE")
-                for statement in MIGRATION.read_text(encoding="utf-8").split(";"):
-                    if statement.strip():
-                        connection.execute(statement)
-                connection.execute("INSERT INTO deployment VALUES (1, ?)", (self.domain_id,))
-                connection.execute(f"PRAGMA application_id={APP_ID}")
-                connection.execute("PRAGMA user_version=1")
-                connection.commit()
-            finally:
-                connection.close()
-        except KCEError:
-            raise
-        except (OSError, sqlite3.Error):
-            raise KCEError("UNAVAILABLE", "血缘库初始化失败；保留文件供核查") from None
-
-    @contextmanager
-    def _connect(self, *, readonly: bool = False):
-        self._paths()
-        connection = None
-        try:
-            connection = sqlite3.connect(
-                self.path.as_uri() + ("?mode=ro" if readonly else "?mode=rw"),
-                uri=True,
-                timeout=self.timeout,
-            )
-            if connection.execute("PRAGMA application_id").fetchone()[0] != APP_ID:
-                raise KCEError("UNSUPPORTED", "血缘库不属于已识别的 KCE 格式")
-            if connection.execute("PRAGMA journal_mode").fetchone()[0] != "wal":
-                raise KCEError("UNSUPPORTED", "血缘库未使用已验证的 WAL 模式")
-            if connection.execute("PRAGMA user_version").fetchone()[0] != 1:
-                raise KCEError("UNSUPPORTED", "血缘库版本未验证，禁止自动迁移")
-            if connection.execute("SELECT version FROM schema_version").fetchall() != [(1,)]:
-                raise KCEError("UNSUPPORTED", "血缘库版本记录不一致")
-            if connection.execute("SELECT domain_id FROM deployment WHERE singleton=1").fetchone() != (self.domain_id,):
-                raise KCEError("FORBIDDEN", "血缘库不属于当前域")
-            yield connection
-        except sqlite3.Error:
-            raise KCEError("UNAVAILABLE", "血缘库暂不可用") from None
-        finally:
-            if connection is not None:
-                connection.close()
+    DB_NAME = "lineage.sqlite3"
+    APP_ID = APP_ID
+    MIGRATION = MIGRATION
+    LABEL = "血缘"
 
     def latest_completed_job(self, job_kind: str = "lineage_weekly") -> dict | None:
         with self._connect(readonly=True) as conn:

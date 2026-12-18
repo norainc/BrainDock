@@ -655,7 +655,7 @@ class LineageNegativeAndA15Tests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((self.runtime_root / "reports/lineage/2026-W51.md").is_file())
 
         unsupported = subprocess.run(
-            [sys.executable, "-m", "kce_core", "job", "run", "--config", str(config_path), "--kind", "evolution"],
+            [sys.executable, "-m", "kce_core", "job", "run", "--config", str(config_path), "--kind", "wiki"],
             env=env,
             capture_output=True,
             text=True,
