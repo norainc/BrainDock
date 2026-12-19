@@ -1,0 +1,113 @@
+# BrainDock
+
+**带走就能在新电脑 10 秒复活的个人 AI 随身底座 — 本地优先、跨 Harness 知识与能力工作台。**
+
+[English](README.md) · [产品理念宣言](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · [演进路线图](docs/16-DEVELOPMENT-ROADMAP.md) · [研发状态与证据](docs/STATUS.md)
+
+`本地优先` · `纯 Markdown + Git` · `零模型写库` · `SQLite FTS5` · `MCP + 只读 Hook` · `366 项确定性测试`
+
+---
+
+BrainDock 是面向重度 AI 开发者的本地优先、跨 Harness（**Codex**、**Claude Code**、**Cursor**、**DeepSeek Harness** 及任意 MCP 客户端）**知识与能力工作台**。
+
+它直击个人重度使用编码 Agent 时最痛的两个问题：
+1. **换机 / 重装 / 上游删库**：你沉淀的个人知识、自己长出来的专属 SOP，以及从 GitHub 淘来的高频外部 Skill，统一收进独立于源码仓的个人 Git 空间，支持逐文件 SHA-256 防删库存档。换新电脑拉下个人库，一条 `braindock restore` 离线 10 秒复活。
+2. **高频记录怕麻烦 vs 放任直写怕注入**：每记一句都要手动审批没人用得下去；但放任 Agent 直接改写核心规则页，在网页剪藏或外部 MCP 注入风险下又极不安全。
+
+---
+
+## 两个真实日常场景
+
+**1. 不用每次都审，也绝不放任静默篡改**
+- 对话中途，Agent 用 `kb_clue` 随手记一条 L1 线索到 `inbox/notes/YYYY-MM-DD.md`（零人工审批，自动拦截 7 类秘密形状与注入）。
+- 开启 `draft_visible` 模式后，下个会话立刻能在 `draft_hints` 中查到这条线索（显式标 `trust: "unreviewed_draft"`），同时正式规则页稳居 `hits` 不被污染或篡改。
+- 有空时跑一次 `batch-review`，集中看 diff 和 sha256，1 分钟一键批量转正。
+
+**2. 换新电脑或 GitHub 原仓库被删？10 秒离线复活**
+- 常用外部 GitHub Skill 用 `archived` 模式登记：BrainDock 将快照留存在你的个人 `capabilities/vendor/<id>/` 并锁定逐文件 SHA-256（含可执行脚本自动标 `contains_scripts: true` 且默认禁执行）。
+- 哪怕原作者删库或完全断网，换机后一条 `braindock restore` 即可重建派生 FTS5、逐文件验哈希还原全部外部 Skill，并打印可直接粘贴的 MCP 与 Hook 配置。
+
+---
+
+## 30 秒极速上手
+
+依赖 **Python 3.12 或 3.13**（无需外接数据库、向量服务或云端 API Key）。
+
+```powershell
+# 1. 在源码仓外的独立目录一键初始化个人工作台
+$env:PYTHONPATH = 'packages'
+python -m kce_core init --dir D:\MyBrainDock --harness codex --governance-mode draft_visible
+
+# 2. 将打印出的 MCP 与 Hook 片段粘进 Codex / Claude Code：
+#    python -I scripts/kce-mcp.py --config D:\MyBrainDock\personal.yaml --derived-fts --governance-mode draft_visible
+#    python -I scripts/braindock-hook.py --config D:\MyBrainDock\personal.yaml --harness codex
+
+# 3. 定期一键批量审核草稿，或换新电脑一键离线恢复：
+python -I scripts/kce-reviewer.py batch-review --config D:\MyBrainDock\personal.yaml --dry-run
+python -m kce_core restore --config D:\MyBrainDock\personal.yaml --harness codex
+```
+
+---
+
+## 端到端生命周期闭环
+
+```mermaid
+flowchart LR
+    A["1. 一键建库<br/>braindock init"] --> B["2. 日常沉淀<br/>kb_clue / kb_capture<br/>draft_visible 即时可查"]
+    B --> C["3. 极简批量转正<br/>batch-review<br/>FTS5 + 只读 Hook 生效"]
+    C --> D["4. 孵化个人 Skill<br/>skill candidates / propose<br/>(四问过滤器 ≥ 3/4)"]
+    C --> E["5. 纳管外部 Skill<br/>skill register<br/>(reference / archived 防删库)"]
+    D --> F["6. 换机 10 秒复活<br/>git clone + braindock restore"]
+    E --> F
+```
+
+---
+
+## 核心能力
+
+- **零依赖派生 SQLite FTS5**：仅从已批准 Markdown 快照构建（绝不修改 Basic Memory 内部 DB），内置 NFKC + CJK bigram + `fts5vocab` `wordness` 消噪 + 字段加权 BM25（`title=4, tags=3, body=1`）+ 同库一跳轻量关联边（`wikilink`/`supersedes`/脱敏 `cocite`，自动过滤枢纽页）。1,000 篇合成笔记对照：**Top-1/Recall@5 `20/20`、对抗拒答 `10/10`（0 误引）、p50 `30.8ms`**（[KCE-P01 证据](docs/evidence/KCE-P01.md)）。
+- **诚实拒答与严格预算**：识别整库未现生字（`alien_chars`）、库外拉丁实词（`outside_words`）与外部剪藏（`reference_only`）；`WikiService` 按 `quick/detail/evidence/full` 严格执行 UTF-8 字节预算；撤权经 `access_epoch` + `BoundedCommitStream` 提交前即时截断。
+- **两档个人治理（`strict` | `draft_visible`）**：L1 线索无摩擦落盘（拦截秘密）；L2 规则页坚持 `draft-only` + diff 批量审核。
+- **双来源个人 Skill 体系**：
+  - **自己长出来的个人 SOP**：`skill candidates` 发现高频重复经验（≥3 次）；`skill propose` 强制校验 **四问过滤器**（重复 ≥3 次 / 强个人偏好 / 跨项目复用 / 明确 DoD，至少满足 3/4 项才孵化草稿，否则留在 Wiki 笔记防膨胀）。
+  - **GitHub 淘来的外部 Skill**：`skill register` 支持 `reference` 链接映射与 `archived` 本地 SHA-256 防删库存档，并自带 3 个声明式薄种子 Skill（[examples/skills/](examples/skills/)）。
+- **只读轻量 Prompt Hook**：`scripts/braindock-hook.py`（`python -I`）在 `UserPromptSubmit` 高置信唤醒个人规则，零写权、自动过滤代码/堆栈/剪藏、异常静默降级 `{}`。
+
+---
+
+## 与市面主流方案对比
+
+| 对比维度 | 云端/重型记忆层（Mem0 / Hindsight / Graphiti / OpenViking） | 本地轻量记忆工具（KRouter / QMD / Basic Memory） | **BrainDock** |
+|---|---|---|---|
+| **写库模型成本** | 高（每会话重度 LLM 抽取） | 0 或低 | **0 模型 Token**、纯 Python 标准库核心 |
+| **存储与可读性** | 托管库 / 图库 / 常驻服务 | 本地 Markdown | **纯 Markdown + Git + 可删可重建 SQLite FTS5** |
+| **中文检索与拒答** | 偏英文向量或依赖云模型重排 | KRouter 词法强；QMD 需本地大模型 | **CJK bigram + `wordness` + BM25 + 本地诚实拒答** |
+| **知识 + 能力统一** | 仅 OpenViking 统一（偏服务化） | 弱或无 | **Wiki 分层预算 + 个人 SOP 孵化 + GitHub 外部 Skill 防删库存档** |
+| **护栏与换机体验** | 服务端权限 | 允许直改规则页或无换机完整性校验 | **L1/L2 分层 + 秘密拦截 + CAS + `access_epoch` + 离线 `restore`** |
+
+---
+
+## BrainDock 明确不做什么
+
+- **不静默外发云端**：开箱即用状态下，检索、Hook 与写入不向任何外部 API 发送数据。
+- **不自动执行外部脚本**：外部 Skill 含 `.py`/`.sh`/`.ps1` 时自动标 `contains_scripts: true` 并默认禁止执行。
+- **不与 Harness 抢通用能力**：不重复造通用写代码/重构 Skill，只管 BrainDock 种子规范与你的个人专属 SOP。
+- **不虚标 Token 节省**：沿用 [ADR-057](docs/19-ADR.md#adr-057--accepted-design2026-12-18v01-固定-recommendation_only-且不放宽-a12-门槛)，在宿主原生工具延迟加载实测达标前，`CapabilityComposer` 保持 `recommendation_only`。
+- **v0.x 不背企业多租户包袱**：按 [ADR-058](docs/19-ADR.md#adr-058--accepted-design2026-12-19个人单域优先基线personal-first企业模块冻结与分层治理)，企业模块（`enterprise/`）已冻结归档，专注个人闭环。
+
+---
+
+## 本地验证
+
+```bash
+python ci/check.py
+```
+
+运行语法检查、**366 项确定性测试**（安全负向、派生 FTS5、分层治理、只读 Hook 子进程、工作台初始化、四问过滤器孵化与离线换机恢复）、`doctor` 与 `kb validate`。
+
+## 文档导航
+
+- [产品理念与架构宣言](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md)
+- [研发进展与历史阶段状态](docs/STATUS.md)
+- [演进路线图](docs/16-DEVELOPMENT-ROADMAP.md) · [架构决策记录 (ADR)](docs/19-ADR.md) · [需求追踪矩阵](docs/21-TRACEABILITY.md)
+- [3 个声明式种子 Skill](examples/skills/)
