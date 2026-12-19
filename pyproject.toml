@@ -17,5 +17,9 @@ backup = ["cryptography==50.0.2"]
 braindock = "kce_core.cli:main"
 kce = "kce_core.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/norainc/BrainDock"
+Repository = "https://github.com/norainc/BrainDock"
+
 [tool.setuptools.packages.find]
 where = ["packages"]

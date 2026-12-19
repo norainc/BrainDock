@@ -23,6 +23,29 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--config", required=True)
+    init_cmd = commands.add_parser("init")
+    init_cmd.add_argument("--dir", required=True)
+    init_cmd.add_argument("--domain", default="personal")
+    init_cmd.add_argument("--harness", choices=["codex", "claude", "deepseek", "cursor"], default="codex")
+    init_cmd.add_argument("--governance-mode", choices=["strict", "draft_visible"], default="draft_visible")
+    skill_cmd = commands.add_parser("skill").add_subparsers(dest="skill_action", required=True)
+    skill_cand = skill_cmd.add_parser("candidates")
+    skill_cand.add_argument("--config", required=True)
+    skill_cand.add_argument("--min-count", type=int, default=3)
+    skill_prop = skill_cmd.add_parser("propose")
+    skill_prop.add_argument("--config", required=True)
+    skill_prop.add_argument("--id", required=True)
+    skill_prop.add_argument("--title", required=True)
+    skill_prop.add_argument("--when", required=True)
+    skill_prop.add_argument("--step", action="append", required=True)
+    skill_prop.add_argument("--verify", required=True)
+    skill_prop.add_argument("--rollback", required=True)
+    skill_prop.add_argument("--source", action="append", required=True)
+    skill_prop.add_argument("--forbidden", action="append", default=[])
+    skill_prop.add_argument("--repeated-3x", action="store_true")
+    skill_prop.add_argument("--strong-preference", action="store_true")
+    skill_prop.add_argument("--cross-project", action="store_true")
+    skill_prop.add_argument("--verifiable-dod", action="store_true")
     kb = commands.add_parser("kb").add_subparsers(dest="action", required=True)
     kb.add_parser("validate").add_argument("--file", action="append", required=True)
     report = commands.add_parser("report")
@@ -81,6 +104,42 @@ def main(argv=None) -> int:
             deployment = load_deployment(args.config)
             data = {"valid": True, "composer_mode": deployment.composer_mode,
                     "model_provider_count": len(deployment.allowed_model_providers)}
+        elif args.command == "init":
+            from .personal_workspace import init_personal_workspace
+            data = init_personal_workspace(
+                Path(args.dir),
+                domain_id=args.domain,
+                harness=args.harness,
+                governance_mode=args.governance_mode,
+            )
+        elif args.command == "skill":
+            from .skill_incubator import propose_personal_skill, suggest_skill_candidates
+            deployment = load_deployment(args.config)
+            if args.skill_action == "candidates":
+                data = suggest_skill_candidates(
+                    deployment.knowledge_root,
+                    deployment.runtime_root,
+                    deployment.domain_id,
+                    min_occurrences=args.min_count,
+                )
+            else:
+                data = propose_personal_skill(
+                    deployment.capability_root,
+                    skill_id=args.id,
+                    title=args.title,
+                    when_to_use=args.when,
+                    steps=args.step,
+                    verification=args.verify,
+                    rollback=args.rollback,
+                    source_refs=args.source,
+                    forbidden=args.forbidden,
+                    criteria=dict(
+                        repeated_3x=bool(args.repeated_3x),
+                        strong_personal_preference=bool(args.strong_preference),
+                        cross_project_reuse=bool(args.cross_project),
+                        verifiable_dod=bool(args.verifiable_dod),
+                    ),
+                )
         elif args.command == "kb":
             data = {"valid": True, "count": len(validate_knowledge_files(args.file))}
         elif args.command == "report":

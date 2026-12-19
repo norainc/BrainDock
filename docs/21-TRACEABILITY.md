@@ -342,3 +342,9 @@ A19 离线合成实现与确定性验证见 [KCE-019 证据](evidence/KCE-019.md
 - 留存 `docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md` 与 `examples/skills/braindock-{recall,capture,distill}.md`（3 个声明式薄 Skill，与 Harness 内置能力划清边界）。
 - `packages/kce_core/harness.py` / `adapters/harness_mcp.py` / `scripts/kce-mcp.py` 接入受白名单控制的 `kb_clue` 原子工具及 `--derived-fts` / `--governance-mode` 启动参数；新增独立只读 Hook 启动器 `scripts/braindock-hook.py`（`python -I`、UTF-8 管道、零写权、异常静默返回 `{}`）。
 - 新增 `tests/test_braindock_wiring.py` 2 项（含真实隔离 Hook 子进程验证）全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 **360 项测试（359 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 99.14s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。
+
+## KCE-P05 个人工作台一键初始化与四问过滤器 Skill 孵化闭环（2026-12-19）
+
+见 [KCE-P05 证据](evidence/KCE-P05.md)：
+- 新增 `packages/kce_core/personal_workspace.py`（`init_personal_workspace`）与 `packages/kce_core/skill_incubator.py`（`evaluate_four_question_filter` / `suggest_skill_candidates` / `propose_personal_skill`），并在 `packages/kce_core/cli.py` 开放 `braindock init`、`braindock skill candidates` 与 `braindock skill propose`。
+- 新增 `tests/test_personal_iteration.py` 3 项安全负向与个人迭代全闭环测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 **363 项测试（362 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 102.55s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。
