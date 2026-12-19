@@ -44,9 +44,18 @@ python -m kce_core init --dir D:\MyBrainDock --harness codex --governance-mode d
 #    python -I scripts/kce-mcp.py --config D:\MyBrainDock\personal.yaml --derived-fts --governance-mode draft_visible
 #    python -I scripts/braindock-hook.py --config D:\MyBrainDock\personal.yaml --harness codex
 
-# 3. 定期一键批量审核草稿，或换新电脑一键离线恢复：
+# 3. 把个人工作台推到你自己的独立私有 Git 仓库（切勿提交任何密钥/Token；Git 私有 ≠ 加密）
+cd D:\MyBrainDock
+git init -b main; git add .; git commit -m "init personal braindock"
+git remote add origin https://github.com/<你的账号>/my-braindock.git   # 请新建为 Private 私有仓库
+git push -u origin main
+# 说明：`braindock init` 会自动生成 `.gitignore`，自动排除可重建的 `runtime/` 派生索引与 `.obsidian/workspace*.json`。
+
+# 4. 换新电脑后，拉下你的私有仓库，一条命令 10 秒离线复活：
+git clone https://github.com/<你的账号>/my-braindock.git D:\MyBrainDock
+$env:PYTHONPATH = 'packages'; python -m kce_core restore --config D:\MyBrainDock\personal.yaml --harness codex
+# 平时有空时集中批量审核草稿：
 python -I scripts/kce-reviewer.py batch-review --config D:\MyBrainDock\personal.yaml --dry-run
-python -m kce_core restore --config D:\MyBrainDock\personal.yaml --harness codex
 ```
 
 <details>

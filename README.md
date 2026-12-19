@@ -43,9 +43,18 @@ PYTHONPATH=packages python -m kce_core init --dir ~/MyBrainDock --harness codex 
 #    python -I scripts/kce-mcp.py --config ~/MyBrainDock/personal.yaml --derived-fts --governance-mode draft_visible
 #    python -I scripts/braindock-hook.py --config ~/MyBrainDock/personal.yaml --harness codex
 
-# 3. Review pending drafts in batch, or revive everything on a new machine:
-python -I scripts/kce-reviewer.py batch-review --config ~/MyBrainDock/personal.yaml --dry-run
+# 3. Sync your personal workspace via YOUR OWN private Git repo (never push secrets!)
+cd ~/MyBrainDock
+git init -b main && git add . && git commit -m "init personal braindock"
+git remote add origin https://github.com/<you>/my-braindock.git   # create as a Private repo
+git push -u origin main
+# Note: `braindock init` auto-generates `.gitignore` so derived `runtime/` FTS5 files are never committed.
+
+# 4. On a new machine, clone your private repo & revive everything offline in 10s:
+git clone https://github.com/<you>/my-braindock.git ~/MyBrainDock
 PYTHONPATH=packages python -m kce_core restore --config ~/MyBrainDock/personal.yaml --harness codex
+# Review pending drafts in batch anytime:
+python -I scripts/kce-reviewer.py batch-review --config ~/MyBrainDock/personal.yaml --dry-run
 ```
 
 <details>

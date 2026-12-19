@@ -99,6 +99,10 @@ class PersonalIterationTests(unittest.TestCase):
         self.assertEqual(len(info["seed_skills"]), 3)
         self.assertIn("braindock", info["mcp_snippet"]["mcpServers"])
         self.assertIn("braindock-hook.py", info["hook_snippet"]["command"])
+        gitignore = (self.base / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("runtime/", gitignore)
+        self.assertIn(".obsidian/workspace*.json", gitignore)
+        self.assertIn("eol=lf", (self.base / ".gitattributes").read_text(encoding="utf-8"))
 
         # 初始化后的配置直接通过 deployment 校验
         deployment = load_deployment(Path(info["config"]))

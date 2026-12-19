@@ -115,6 +115,26 @@ def init_personal_workspace(
     )
     policy_path.write_text(json.dumps(policy, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
+    # 写入个人私有仓 .gitignore：排除可重建的派生索引与本地机器态文件，仅同步知识与能力权威源
+    gitignore_path = base / ".gitignore"
+    if not gitignore_path.exists():
+        gitignore_text = (
+            "# BrainDock derived & machine-local state (rebuilt offline by `braindock restore`)\n"
+            "runtime/\n"
+            "*.sqlite3\n"
+            "*.sqlite3-wal\n"
+            "*.sqlite3-shm\n"
+            ".obsidian/workspace*.json\n"
+            ".DS_Store\n"
+            "Thumbs.db\n"
+        )
+        gitignore_path.write_text(gitignore_text, encoding="utf-8", newline="\n")
+
+    # 写入 .gitattributes：跨平台统一 LF，防止 Windows 换机 clone 破坏外部 Skill 存档 SHA-256
+    gitattributes_path = base / ".gitattributes"
+    if not gitattributes_path.exists():
+        gitattributes_path.write_text("* text=auto eol=lf\n", encoding="utf-8", newline="\n")
+
     # 初始化批准权威、派生 FTS5 索引与脱敏事件库
     authority = PublicationAuthority.bootstrap(knowledge_root, domain_id)
     fts = DerivedFTSIndex(runtime_root / "derived_fts.sqlite3", domain_id, auto_sync=True)
