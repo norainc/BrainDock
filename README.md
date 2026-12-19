@@ -1,5 +1,7 @@
 # BrainDock
 
+[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Your portable, guarded AI brain dock — move to a new machine and revive your knowledge & skills in 10 seconds.**
 
 [中文文档](README.zh.md) · [Product Philosophy](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · [Roadmap](docs/16-DEVELOPMENT-ROADMAP.md) · [Status & Evidence](docs/STATUS.md)

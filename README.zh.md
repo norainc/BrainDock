@@ -1,5 +1,7 @@
 # BrainDock
 
+[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **带走就能在新电脑 10 秒复活的个人 AI 随身底座 — 本地优先、跨 Harness 知识与能力工作台。**
 
 [English](README.md) · [产品理念宣言](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · [演进路线图](docs/16-DEVELOPMENT-ROADMAP.md) · [研发状态与证据](docs/STATUS.md)
