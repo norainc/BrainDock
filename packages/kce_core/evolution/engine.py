@@ -27,6 +27,7 @@ from ..publication.authority import NOTE_LIMIT, PublicationAuthority
 from ..publication.io import checked
 from ..validation import parse_yaml, validate_knowledge, validate_schema
 from .store import EvolutionStore, candidate_key
+from .._compat import is_junction
 
 TASK_TYPE_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 RARE_NECESSARY_HINTS = ("review", "recovery", "backup", "security", "audit", "governance", "rollback")
@@ -137,7 +138,7 @@ def _load_knowledge_status(knowledge_root: Path | None, domain_id: str) -> dict:
     for directory, dirs, files in os.walk(knowledge_root, followlinks=False, onerror=_refuse):
         for name in dirs + files:
             child = Path(directory) / name
-            if child.is_symlink() or child.is_junction():
+            if child.is_symlink() or is_junction(child):
                 raise KCEError("FORBIDDEN", "知识目录不允许链接")
         dirs[:] = sorted(name for name in dirs if name not in {".git", ".obsidian", ".knowledge", "inbox"})
         for name in sorted(files):
@@ -900,11 +901,10 @@ def run_weekly_evolution(
 
     report_rel = f"reports/evolution/{bucket}.md"
     report_path = checked_subpath(r_root, report_rel, "演进路径不允许链接")
-    c_head = inspect_git_root(c_root, require_git=require_git)
-    k_head = inspect_git_root(k_root, require_git=require_git) if k_root is not None else None
-
     cap_snap = _scan_capabilities(c_root)
     kb_snap = _load_knowledge_status(k_root, domain_id)
+    c_head = inspect_git_root(c_root, require_git=require_git)
+    k_head = inspect_git_root(k_root, require_git=require_git) if k_root is not None else None
     if kb_snap["authority"] is not None:
         if _authority_stamp(kb_snap["authority"]) != kb_snap["start_stamp"]:
             raise KCEError("CONFLICT", "演进分析期间知识批准状态发生变化")

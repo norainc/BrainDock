@@ -23,6 +23,7 @@ from .observatory.store import EventStore
 from .personal_governance import contains_secret_shape
 from .publication.authority import PublicationAuthority
 from .publication.io import atomic_json, checked
+from ._compat import is_junction
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_NAME = "external-skills.json"
@@ -37,7 +38,7 @@ MAX_ARCHIVE_FILES = 200
 
 
 def _ensure_safe_dir(path: Path) -> Path:
-    if path.is_symlink() or path.is_junction():
+    if path.is_symlink() or is_junction(path):
         raise KCEError("FORBIDDEN", "能力路径不允许符号链接")
     resolved = path.resolve()
     if not resolved.is_dir():
@@ -70,7 +71,7 @@ def _tree_digest(files: list[dict]) -> str:
 
 def _collect_local_files(source_path: Path) -> tuple[list[tuple[str, bytes]], bool]:
     """安全扫描本地待存档的 Skill 文件或目录；拒绝符号链接、超限与秘密形状。"""
-    if source_path.is_symlink() or source_path.is_junction():
+    if source_path.is_symlink() or is_junction(source_path):
         raise KCEError("FORBIDDEN", "外部 Skill 源路径不允许符号链接")
     resolved = source_path.resolve()
     if not resolved.exists():
@@ -96,7 +97,7 @@ def _collect_local_files(source_path: Path) -> tuple[list[tuple[str, bytes]], bo
 
     # 目录遍历
     for item in sorted(resolved.rglob("*"), key=lambda p: p.as_posix()):
-        if item.is_symlink() or item.is_junction():
+        if item.is_symlink() or is_junction(item):
             raise KCEError("FORBIDDEN", "外部 Skill 源目录包含符号链接，拒绝留存")
         rel_parts = item.relative_to(resolved).parts
         if any(part in SKIP_DIRS for part in rel_parts):

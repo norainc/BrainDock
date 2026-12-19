@@ -18,6 +18,7 @@ from .derived_fts import is_cjk_bigram, query_tokens
 from .errors import KCEError
 from .knowledge import read_note_bytes, safe_note_path
 from .personal_governance import contains_secret_shape
+from ._compat import is_junction
 
 FOUR_QUESTIONS = (
     "repeated_3x",
@@ -69,9 +70,9 @@ def suggest_skill_candidates(
     term_counts: Counter[str] = Counter()
     term_examples: dict[str, list[str]] = {}
     notes_dir = knowledge_root / "inbox" / "notes"
-    if notes_dir.is_dir() and not notes_dir.is_symlink() and not notes_dir.is_junction():
+    if notes_dir.is_dir() and not notes_dir.is_symlink() and not is_junction(notes_dir):
         for entry in sorted(notes_dir.iterdir(), key=lambda p: p.name):
-            if entry.is_dir() or entry.is_symlink() or entry.is_junction() or entry.suffix.lower() != ".md":
+            if entry.is_dir() or entry.is_symlink() or is_junction(entry) or entry.suffix.lower() != ".md":
                 continue
             rel = f"inbox/notes/{entry.name}"
             try:
@@ -143,7 +144,7 @@ def propose_personal_skill(
 ) -> dict:
     """经四问过滤器核验后，在 capability_root/drafts/ 生成个人专属声明式 Skill 草稿。"""
     capability_root = Path(capability_root).resolve()
-    if capability_root.is_symlink() or capability_root.is_junction() or not capability_root.is_dir():
+    if capability_root.is_symlink() or is_junction(capability_root) or not capability_root.is_dir():
         raise KCEError("FORBIDDEN", "能力根目录无效或为符号链接")
     if not isinstance(skill_id, str) or not SKILL_ID_RE.fullmatch(skill_id):
         raise KCEError("INVALID_ARGUMENT", "skill_id 须为 3-49 位小写字母/数字/连字符")
@@ -172,7 +173,7 @@ def propose_personal_skill(
         )
 
     drafts_dir = capability_root / "drafts"
-    if drafts_dir.is_symlink() or drafts_dir.is_junction():
+    if drafts_dir.is_symlink() or is_junction(drafts_dir):
         raise KCEError("FORBIDDEN", "drafts 目录不允许符号链接")
     drafts_dir.mkdir(parents=True, exist_ok=True)
     rel = f"drafts/{skill_id}.md"

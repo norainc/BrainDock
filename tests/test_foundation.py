@@ -85,10 +85,10 @@ class FoundationTests(unittest.TestCase):
 
     def test_duplicate_yaml_key_rejected(self):
         path = self.config()
-        path.write_text(path.read_text() + "domain_id: other\n", encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8") + "domain_id: other\n", encoding="utf-8")
         self.reject(load_deployment, path)
         path = self.markdown("duplicate.md", note())
-        path.write_text(path.read_text().replace("id: KB-TEST-001", "id: KB-TEST-001\nid: second"), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("id: KB-TEST-001", "id: KB-TEST-001\nid: second"), encoding="utf-8")
         self.reject(validate_knowledge_files, [path])
 
     def test_path_traversal_and_windows_forms(self):

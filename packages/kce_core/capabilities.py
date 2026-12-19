@@ -9,6 +9,7 @@ import re
 from .deployment import resolve_within
 from .errors import KCEError
 from .validation import parse_yaml, validate_schema
+from ._compat import is_junction
 
 SEMVER = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
 DEPENDENCY = re.compile(r"([a-z][a-z0-9]*(?:[.-][a-z0-9]+)+)@(" + SEMVER + r")")
@@ -17,7 +18,7 @@ DEPENDENCY = re.compile(r"([a-z][a-z0-9]*(?:[.-][a-z0-9]+)+)@(" + SEMVER + r")")
 def _files(root, *, ignore_root_git=True):
     root = Path(root).absolute()
     for part in [root, *root.parents]:
-        if part.is_symlink() or part.is_junction():
+        if part.is_symlink() or is_junction(part):
             raise KCEError("FORBIDDEN", "能力根不得使用链接")
     if not root.is_dir():
         raise KCEError("UNAVAILABLE", "能力根不可用")
@@ -28,7 +29,7 @@ def _files(root, *, ignore_root_git=True):
         for directory, dirs, names in os.walk(root, followlinks=False, onerror=fail):
             for name in dirs + names:
                 path = Path(directory) / name
-                if path.is_symlink() or path.is_junction():
+                if path.is_symlink() or is_junction(path):
                     raise KCEError("FORBIDDEN", "能力树不得使用链接")
             # Git 是权威仓库的元数据，不属于能力内容；不读取对象或凭据。
             dirs[:] = sorted(name for name in dirs if not (ignore_root_git and Path(directory) == root and name == ".git"))

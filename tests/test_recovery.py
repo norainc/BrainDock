@@ -94,7 +94,7 @@ class RecoveryTests(unittest.TestCase):
         self.reject("UNAVAILABLE", PublicationAuthority, restored / "knowledge", "demo")
         self.assertEqual((self.vault / ".knowledge/publications.json").read_bytes(), original)
         self.assertEqual((restored / "knowledge/wiki/note.md").read_bytes(), b"synthetic\r\n")
-        manifest = json.loads((self.runtime / "snapshots/one/manifest.json").read_text())
+        manifest = json.loads((self.runtime / "snapshots/one/manifest.json").read_text(encoding="utf-8"))
         item = manifest["files"]["knowledge/wiki/note.md"]
         self.assertNotEqual(item["sha256"], item["canonical_lf_sha256"])
         self.assertIsNone(manifest["git_revision"])
@@ -125,7 +125,7 @@ class RecoveryTests(unittest.TestCase):
         snapshot = self.snapshot()
         base = self.runtime / "snapshots/one"
         (base / "events/observatory.sqlite3").write_bytes(b"bad")
-        manifest = json.loads((base / "manifest.json").read_text())
+        manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
         manifest["files"]["events/observatory.sqlite3"] = dict(size=3, sha256=hashlib.sha256(b"bad").hexdigest())
         raw = json.dumps(manifest).encode()
         (base / "manifest.json").write_bytes(raw)

@@ -15,6 +15,7 @@ import re
 from .errors import KCEError
 from .knowledge import parse_note, read_note_bytes, safe_note_path
 from .validation import validate_agent_draft
+from ._compat import is_junction
 
 CLUE_KINDS = frozenset({"decision", "correction", "note"})
 GOVERNANCE_MODES = frozenset({"strict", "draft_visible"})
@@ -46,7 +47,7 @@ def _reject_symlink_chain(root: Path, relative_parts: tuple[str, ...]) -> Path:
     current = root.resolve()
     for part in relative_parts:
         current = current / part
-        if current.is_symlink() or current.is_junction():
+        if current.is_symlink() or is_junction(current):
             raise KCEError("FORBIDDEN", "个人治理路径不允许符号链接")
     return current
 
@@ -309,16 +310,16 @@ def search_unreviewed_drafts(
 
     root = Path(root).resolve()
     inbox = root / "inbox"
-    if inbox.is_symlink() or inbox.is_junction() or not inbox.is_dir():
+    if inbox.is_symlink() or is_junction(inbox) or not inbox.is_dir():
         return []
 
     candidates: list[tuple[int, str, dict]] = []
 
     # 1) 扫描 L1 线索（inbox/notes/*.md，按日期倒序）
     notes_dir = inbox / "notes"
-    if notes_dir.is_dir() and not notes_dir.is_symlink() and not notes_dir.is_junction():
+    if notes_dir.is_dir() and not notes_dir.is_symlink() and not is_junction(notes_dir):
         for entry in sorted(notes_dir.iterdir(), key=lambda p: p.name, reverse=True):
-            if entry.is_dir() or entry.is_symlink() or entry.is_junction() or entry.suffix.lower() != ".md":
+            if entry.is_dir() or entry.is_symlink() or is_junction(entry) or entry.suffix.lower() != ".md":
                 continue
             rel = f"inbox/notes/{entry.name}"
             try:
@@ -353,7 +354,7 @@ def search_unreviewed_drafts(
 
     # 2) 扫描待审 L2 草稿（inbox/*.md，自动排除 inbox/notes 与 inbox/rejected）
     for entry in sorted(inbox.iterdir(), key=lambda p: p.name):
-        if entry.is_dir() or entry.is_symlink() or entry.is_junction() or entry.suffix.lower() != ".md":
+        if entry.is_dir() or entry.is_symlink() or is_junction(entry) or entry.suffix.lower() != ".md":
             continue
         rel = f"inbox/{entry.name}"
         try:

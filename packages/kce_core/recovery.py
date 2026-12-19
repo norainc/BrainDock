@@ -13,6 +13,7 @@ from .observatory.events import FIELDS, validate_event
 from .observatory.store import APP_ID, EventStore
 from .publication.authority import PublicationAuthority
 from .publication.io import checked, write_new, writer_lock
+from ._compat import is_junction
 
 FILE_LIMIT = 8 * 1024 * 1024
 TOTAL_LIMIT = 128 * 1024 * 1024
@@ -27,7 +28,7 @@ def _digest(raw):
 
 def _root(path):
     path = Path(path).absolute()
-    if any(part.is_symlink() or part.is_junction() for part in (path, *path.parents)):
+    if any(part.is_symlink() or is_junction(part) for part in (path, *path.parents)):
         raise KCEError("FORBIDDEN", "恢复路径不允许链接")
     return path.resolve()
 

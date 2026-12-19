@@ -11,6 +11,7 @@ import yaml
 from .deployment import resolve_within
 from .errors import KCEError
 from .validation import parse_yaml, validate_agent_draft, validate_knowledge
+from ._compat import is_junction
 
 
 @dataclass(frozen=True)
@@ -41,7 +42,7 @@ def safe_note_path(root: Path, relative: str) -> Path:
     for component in (lexical, *lexical.parents):
         if component == root:
             break
-        if component.is_symlink() or component.is_junction():
+        if component.is_symlink() or is_junction(component):
             raise KCEError("FORBIDDEN", "知识路径不允许链接")
     return path
 
@@ -55,7 +56,7 @@ def note_paths(root: Path):
             directories[:] = [name for name in directories if name not in {".git", ".obsidian", ".knowledge"}]
             for name in directories:
                 child = Path(directory) / name
-                if child.is_symlink() or child.is_junction():
+                if child.is_symlink() or is_junction(child):
                     raise KCEError("FORBIDDEN", "知识目录不允许链接")
             for name in files:
                 if name.lower().endswith(".md"):

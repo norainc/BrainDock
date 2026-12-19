@@ -9,6 +9,7 @@ import sys
 
 from ..errors import KCEError
 from .search import search_paths, validate_query
+from .._compat import is_junction
 
 
 class BasicMemoryCLI:
@@ -22,7 +23,7 @@ class BasicMemoryCLI:
         profile = self.runtime.absolute() / "profile-v1"
         home = profile / "home"
         for component in (home, *home.parents):
-            if component.is_symlink() or component.is_junction():
+            if component.is_symlink() or is_junction(component):
                 raise KCEError("FORBIDDEN", "BM 独立配置路径不允许链接")
         try:
             home.mkdir(parents=True, exist_ok=True)

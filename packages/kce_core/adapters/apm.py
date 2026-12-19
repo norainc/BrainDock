@@ -7,6 +7,7 @@ from ..capabilities import _files
 from ..deployment import resolve_within
 from ..errors import KCEError
 from ..validation import parse_yaml
+from .._compat import is_junction
 
 
 def audit_apm_deployment(root: Path, *, expected_lock_sha256: str, expected_files: dict) -> dict:
@@ -17,10 +18,10 @@ def audit_apm_deployment(root: Path, *, expected_lock_sha256: str, expected_file
     expected_files = dict(expected_files)
     root = Path(root).absolute()
     for part in [root, *root.parents]:
-        if part.is_symlink() or part.is_junction():
+        if part.is_symlink() or is_junction(part):
             raise KCEError("FORBIDDEN", "APM 根不得使用链接")
     lock_path = root / "apm.lock.yaml"
-    if lock_path.is_symlink() or lock_path.is_junction():
+    if lock_path.is_symlink() or is_junction(lock_path):
         raise KCEError("FORBIDDEN", "APM 锁不得使用链接")
 
     def lock_bytes():

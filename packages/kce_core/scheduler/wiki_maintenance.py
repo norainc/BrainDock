@@ -20,6 +20,7 @@ from ..publication.authority import NOTE_LIMIT, PublicationAuthority
 from ..publication.io import checked
 from ..validation import validate_knowledge
 from .store import SchedulerStore, acquire_job_lock
+from .._compat import is_junction
 
 COMPILER_VERSION = "kce-wiki-maint-v1"
 QUICK_SOFT_BYTES = 2400
@@ -121,7 +122,7 @@ def run_weekly_wiki_maintenance(
         for directory, dirs, files in os.walk(k_root, followlinks=False, onerror=_refuse):
             for name in dirs + files:
                 child = Path(directory) / name
-                if child.is_symlink() or child.is_junction():
+                if child.is_symlink() or is_junction(child):
                     raise KCEError("FORBIDDEN", "知识目录不允许链接")
             dirs[:] = sorted(name for name in dirs if name not in {".git", ".obsidian", ".knowledge", "inbox"})
             for name in sorted(files):

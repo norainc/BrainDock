@@ -24,6 +24,7 @@ from ..publication.authority import NOTE_LIMIT, PublicationAuthority
 from ..publication.io import checked
 from ..validation import parse_yaml, validate_knowledge, validate_schema
 from .store import LineageStore, checked_lineage_path
+from .._compat import is_junction
 
 DEPENDENCY_EDGES = {"derived_from", "validated_by", "depends_on", "part_of", "supersedes", "implemented_by", "applied_in"}
 RISK_RANKS = {"critical": 4, "high": 3, "medium": 2, "low": 1}
@@ -61,7 +62,7 @@ def _scan_knowledge_files(knowledge_root: Path) -> tuple[dict[str, list[dict]], 
         for directory, dirs, files in os.walk(knowledge_root, followlinks=False, onerror=refuse_walk):
             for name in dirs + files:
                 child = Path(directory) / name
-                if child.is_symlink() or child.is_junction():
+                if child.is_symlink() or is_junction(child):
                     raise KCEError("FORBIDDEN", "知识目录不允许链接")
             dirs[:] = sorted(name for name in dirs if name not in {".git", ".obsidian", ".knowledge", "inbox"})
             for name in sorted(files):

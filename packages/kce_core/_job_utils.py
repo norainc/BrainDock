@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from .deployment import resolve_within
 from .errors import KCEError
+from ._compat import is_junction
 
 WEEK_PATTERN = re.compile(r"^([0-9]{4})-W(0[1-9]|[1-4][0-9]|5[0-3])$")
 COMMIT_SHA_PATTERN = re.compile(r"^[0-9a-f]{40,64}$")
@@ -20,7 +21,7 @@ def checked_subpath(root: Path, relative: str, error_message: str = "路径不�
     path = resolve_within(root, relative)
     lexical = root / relative.replace("\\", "/")
     for component in (lexical, *lexical.parents):
-        if component.is_symlink() or component.is_junction():
+        if component.is_symlink() or is_junction(component):
             raise KCEError("FORBIDDEN", error_message)
         if component == root:
             break
@@ -30,7 +31,7 @@ def checked_subpath(root: Path, relative: str, error_message: str = "路径不�
 def checked_dir(root: Path, label: str) -> Path:
     path = Path(root).absolute()
     for component in (path, *path.parents):
-        if component.is_symlink() or component.is_junction():
+        if component.is_symlink() or is_junction(component):
             raise KCEError("FORBIDDEN", f"{label}根目录不允许链接")
     if not path.is_dir():
         raise KCEError("UNAVAILABLE", f"{label}根目录不可用")
@@ -125,7 +126,7 @@ def run_git(root: Path, *arguments: str) -> bytes:
 
 def inspect_git_root(root: Path, *, require_git: bool) -> str | None:
     dot_git = root / ".git"
-    if dot_git.is_symlink() or dot_git.is_junction():
+    if dot_git.is_symlink() or is_junction(dot_git):
         raise KCEError("FORBIDDEN", "Git 元数据不允许链接")
     if not dot_git.exists():
         if require_git:
@@ -189,7 +190,7 @@ class DomainSQLiteStore:
         if not isinstance(domain_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", domain_id):
             raise KCEError("INVALID_ARGUMENT", f"{self.LABEL}域标识无效")
         for component in (self.root, *self.root.parents):
-            if component.is_symlink() or component.is_junction():
+            if component.is_symlink() or is_junction(component):
                 raise KCEError("FORBIDDEN", f"{self.LABEL} runtime 不允许链接")
         if not self.root.is_dir():
             raise KCEError("UNAVAILABLE", f"{self.LABEL} runtime 尚未准备")

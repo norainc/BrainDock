@@ -12,6 +12,7 @@ from .errors import KCEError
 from .harness import TOOL_SCHEMAS
 from .observatory.store import EventStore
 from .publication.authority import PublicationAuthority
+from ._compat import is_junction
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SEED_SKILLS_DIR = REPO_ROOT / "examples" / "skills"
@@ -43,7 +44,7 @@ def init_personal_workspace(
         raise KCEError("INVALID_ARGUMENT", "个人治理模式必须为 strict 或 draft_visible")
 
     raw_target = Path(target_dir)
-    if raw_target.is_symlink() or raw_target.is_junction():
+    if raw_target.is_symlink() or is_junction(raw_target):
         raise KCEError("FORBIDDEN", "工作台路径不允许符号链接")
     base = raw_target.resolve()
     if not allow_inside_repo and _is_within(base, REPO_ROOT):

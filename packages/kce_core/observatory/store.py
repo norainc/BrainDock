@@ -11,6 +11,7 @@ from ..deployment import resolve_within
 from ..errors import KCEError
 from .events import FIELDS, utc_timestamp, validate_event, _validate_event
 from ..validation import event_schema_batch
+from .._compat import is_junction
 
 APP_ID = 0x4B43454F
 MIGRATION = Path(__file__).resolve().parents[3] / "migrations/001_observatory.sql"
@@ -20,7 +21,7 @@ def checked_path(root: Path, relative: str) -> Path:
     path = resolve_within(root, relative)
     lexical = root / relative
     for component in (lexical, *lexical.parents):
-        if component.is_symlink() or component.is_junction():
+        if component.is_symlink() or is_junction(component):
             raise KCEError("FORBIDDEN", "事件路径不允许链接")
         if component == root:
             break

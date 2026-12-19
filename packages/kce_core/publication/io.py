@@ -15,6 +15,7 @@ else:
 
 from ..deployment import resolve_within
 from ..errors import KCEError
+from .._compat import is_junction
 
 LIMIT = 8 * 1024 * 1024
 
@@ -23,7 +24,7 @@ def checked(root: Path, relative: str) -> Path:
     path = resolve_within(root, relative)
     lexical = root / relative.replace("\\", "/")
     for component in (lexical, *lexical.parents):
-        if component.is_symlink() or component.is_junction():
+        if component.is_symlink() or is_junction(component):
             raise KCEError("FORBIDDEN", "审核路径不允许链接")
         if component == root:
             break
