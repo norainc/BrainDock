@@ -141,10 +141,11 @@ def render_workspace_overview(config_path: Path, *, output_path: Path | None = N
     status = workspace_status(config_path)
     runtime_root = Path(status["runtime_root"])
     runtime_root.mkdir(parents=True, exist_ok=True)
-    target = Path(output_path).resolve() if output_path is not None else (runtime_root / "overview.html")
-    for part in (target, *target.parents):
+    raw_target = Path(output_path) if output_path is not None else (runtime_root / "overview.html")
+    for part in (raw_target, *raw_target.parents):
         if part.is_symlink() or is_junction(part):
             raise KCEError("FORBIDDEN", "总览输出路径不允许符号链接")
+    target = raw_target.resolve()
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     health_badge = "HEALTHY" if status["healthy"] else "ACTION NEEDED"
