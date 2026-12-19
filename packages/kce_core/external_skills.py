@@ -314,9 +314,18 @@ def restore_personal_workspace(
         raise KCEError("CONFLICT", f"外部 Skill 存档完整性校验失败，已中止恢复: {skills_report['failed']}")
 
     py = Path(sys.executable).as_posix()
-    mcp_script = (REPO_ROOT / "scripts" / "kce-mcp.py").as_posix()
-    hook_script = (REPO_ROOT / "scripts" / "braindock-hook.py").as_posix()
+    mcp_script_path = REPO_ROOT / "scripts" / "kce-mcp.py"
+    hook_script_path = REPO_ROOT / "scripts" / "braindock-hook.py"
     abs_cfg = cfg.as_posix()
+
+    if mcp_script_path.is_file():
+        mcp_args = ["-I", mcp_script_path.as_posix(), "--config", abs_cfg, "--derived-fts", "--governance-mode", governance_mode]
+    else:
+        mcp_args = ["-I", "-m", "kce_core.entrypoints.mcp", "--config", abs_cfg, "--derived-fts", "--governance-mode", governance_mode]
+    if hook_script_path.is_file():
+        hook_cmd = f'"{py}" -I "{hook_script_path.as_posix()}" --config "{abs_cfg}" --harness {harness}'
+    else:
+        hook_cmd = f'"{py}" -I -m kce_core.entrypoints.hook --config "{abs_cfg}" --harness {harness}'
 
     return dict(
         domain_id=deployment.domain_id,
@@ -327,11 +336,11 @@ def restore_personal_workspace(
             "mcpServers": {
                 "braindock": {
                     "command": py,
-                    "args": ["-I", mcp_script, "--config", abs_cfg, "--derived-fts", "--governance-mode", governance_mode],
+                    "args": mcp_args,
                 }
             }
         },
         hook_snippet={
-            "command": f'"{py}" -I "{hook_script}" --config "{abs_cfg}" --harness {harness}'
+            "command": hook_cmd
         },
     )

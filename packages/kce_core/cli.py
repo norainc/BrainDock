@@ -19,10 +19,33 @@ class Parser(argparse.ArgumentParser):
 
 def main(argv=None) -> int:
     request_id = "req-" + uuid4().hex
-    parser = Parser(prog="kce")
+    parser = Parser(
+        prog="braindock",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "BrainDock — Portable, guarded local-first knowledge & capability workbench\n\n"
+            "Daily workspace:\n"
+            "  init      Initialize an isolated personal workspace (+ .gitignore/.gitattributes)\n"
+            "  status    Read-only health check (rules, pending drafts, FTS5, skills, SOPs)\n"
+            "  restore   Offline 10s device revive (rebuild FTS5 + verify/restore skills)\n"
+            "  overview  Generate read-only static HTML workspace hub (zero daemon)\n"
+            "  skill     Manage personal SOP incubator (candidates/propose) & external skills\n"
+            "  doctor    Validate deployment configuration\n\n"
+            "Governance & maintenance:\n"
+            "  review    Isolated human review gate (run via `python -I -m kce_core.entrypoints.reviewer`)\n"
+            "  kb        Validate Markdown knowledge notes\n"
+            "  report    Observatory read-only metrics report\n"
+            "  job       Scheduled lineage / evolution / wiki maintenance jobs"
+        ),
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--config", required=True)
+    status_cmd = commands.add_parser("status")
+    status_cmd.add_argument("--config", required=True)
+    overview_cmd = commands.add_parser("overview")
+    overview_cmd.add_argument("--config", required=True)
+    overview_cmd.add_argument("--out")
     init_cmd = commands.add_parser("init")
     init_cmd.add_argument("--dir", required=True)
     init_cmd.add_argument("--domain", default="personal")
@@ -119,6 +142,15 @@ def main(argv=None) -> int:
             deployment = load_deployment(args.config)
             data = {"valid": True, "composer_mode": deployment.composer_mode,
                     "model_provider_count": len(deployment.allowed_model_providers)}
+        elif args.command == "status":
+            from .workspace_status import workspace_status
+            data = workspace_status(Path(args.config))
+        elif args.command == "overview":
+            from .workspace_status import render_workspace_overview
+            data = render_workspace_overview(
+                Path(args.config),
+                output_path=Path(args.out) if args.out else None,
+            )
         elif args.command == "init":
             from .personal_workspace import init_personal_workspace
             data = init_personal_workspace(

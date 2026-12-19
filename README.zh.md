@@ -1,12 +1,18 @@
+<div align="center">
+
+<img src="docs/assets/braindock-logo.svg" alt="BrainDock logo" width="84" />
+
 # BrainDock
 
-[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Python 3.10 – 3.13](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/norainc/BrainDock?color=2563eb)](https://github.com/norainc/BrainDock/releases) [![Python 3.10 – 3.13](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **带走就能在新电脑 10 秒复活的个人 AI 随身底座 — 本地优先、跨 Harness 知识与能力工作台。**
 
 [English](README.md) · [产品理念宣言](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · [演进路线图](docs/16-DEVELOPMENT-ROADMAP.md) · [研发状态与证据](docs/STATUS.md)
 
-`本地优先` · `纯 Markdown + Git` · `零模型写库` · `SQLite FTS5` · `MCP + 只读 Hook` · `366 项确定性测试`
+`本地优先` · `纯 Markdown + Git` · `零模型写库` · `SQLite FTS5` · `MCP + 只读 Hook` · `370+ 项确定性测试`
+
+</div>
 
 ---
 
@@ -106,15 +112,16 @@ flowchart LR
 
 ---
 
-## 核心能力
+## 核心能力与可用性矩阵
 
-- **零依赖派生 SQLite FTS5**：仅从已批准 Markdown 快照构建（绝不修改 Basic Memory 内部 DB），内置 NFKC + CJK bigram + `fts5vocab` `wordness` 消噪 + 字段加权 BM25（`title=4, tags=3, body=1`）+ 同库一跳轻量关联边（`wikilink`/`supersedes`/脱敏 `cocite`，自动过滤枢纽页）。1,000 篇合成笔记对照：**Top-1/Recall@5 `20/20`、对抗拒答 `10/10`（0 误引）、p50 `30.8ms`**（[KCE-P01 证据](docs/evidence/KCE-P01.md)）。
-- **诚实拒答与严格预算**：识别整库未现生字（`alien_chars`）、库外拉丁实词（`outside_words`）与外部剪藏（`reference_only`）；`WikiService` 按 `quick/detail/evidence/full` 严格执行 UTF-8 字节预算；撤权经 `access_epoch` + `BoundedCommitStream` 提交前即时截断。
-- **两档个人治理（`strict` | `draft_visible`）**：L1 线索无摩擦落盘（拦截秘密）；L2 规则页坚持 `draft-only` + diff 批量审核。
-- **双来源个人 Skill 体系**：
-  - **自己长出来的个人 SOP**：`skill candidates` 发现高频重复经验（≥3 次）；`skill propose` 强制校验 **四问过滤器**（重复 ≥3 次 / 强个人偏好 / 跨项目复用 / 明确 DoD，至少满足 3/4 项才孵化草稿，否则留在 Wiki 笔记防膨胀）。
-  - **GitHub 淘来的外部 Skill**：`skill register` 支持 `reference` 链接映射与 `archived` 本地 SHA-256 防删库存档，并自带 3 个声明式薄种子 Skill（[examples/skills/](examples/skills/)）。
-- **只读轻量 Prompt Hook**：`scripts/braindock-hook.py`（`python -I`）在 `UserPromptSubmit` 高置信唤醒个人规则，零写权、自动过滤代码/堆栈/剪藏、异常静默降级 `{}`。
+| 能力模块 | 解决什么问题（区分实测基准与规划） | 可用状态 |
+|---|---|---|
+| **零依赖派生 SQLite FTS5** | 仅从已审 Markdown 快照构建（NFKC + CJK bigram + `wordness` + BM25 + 一跳关联边）。1,000 篇合成实测：Top-1/Recall@5 `20/20`、拒答 `10/10`、p50 `30.8ms`（[KCE-P01](docs/evidence/KCE-P01.md)）。 | **已验证（`v0.1.0`）** |
+| **诚实拒答与严格字节预算** | 识别库外生字/拉丁实词与外部剪藏；Wiki 按 `quick/detail/evidence/full` 严格切片；撤权经 `access_epoch` 即时截断。 | **已验证（`v0.1.0`）** |
+| **两档个人治理（`strict` \| `draft_visible`）** | L1 线索无摩擦落盘（自动拦截秘密）；L2 正式规则页坚持 `draft-only` + diff 批量审核。 | **已验证（`v0.1.0`）** |
+| **双来源便携 Skill 体系** | 个人 SOP 孵化器（四问过滤器 `≥3/4`）+ GitHub 外部 Skill（`reference` 或 `archived` 逐文件 SHA-256 防删库存档）+ 3 个薄种子 Skill。 | **已验证（`v0.1.0`）** |
+| **零源码仓入口与本地只读总览** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`、`braindock status` 一眼体检与 `braindock overview` 单文件静态 HTML 总览页（零常驻服务）。 | **已验证（`main`）** |
+| **交互式 TUI 审核与可选语义插件位** | 终端 `y/n/skip` 彩色 diff 审核与可选语义增强插槽（核心保持零依赖）。 | **规划中（`v0.2+`）** |
 
 ---
 

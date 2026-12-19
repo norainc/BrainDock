@@ -1,12 +1,18 @@
+<div align="center">
+
+<img src="docs/assets/braindock-logo.svg" alt="BrainDock logo" width="84" />
+
 # BrainDock
 
-[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Python 3.10 – 3.13](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/norainc/BrainDock?color=2563eb)](https://github.com/norainc/BrainDock/releases) [![Python 3.10 – 3.13](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Your portable, guarded AI brain dock — move to a new machine and revive your knowledge & skills in 10 seconds.**
 
 [中文文档](README.zh.md) · [Product Philosophy](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · [Roadmap](docs/16-DEVELOPMENT-ROADMAP.md) · [Status & Evidence](docs/STATUS.md)
 
-`Local-First` · `Plain Markdown + Git` · `Zero Model Tokens to Write` · `SQLite FTS5` · `MCP + Read-Only Hook` · `366 Deterministic Tests`
+`Local-First` · `Plain Markdown + Git` · `Zero Model Tokens to Write` · `SQLite FTS5` · `MCP + Read-Only Hook` · `370+ Deterministic Tests`
+
+</div>
 
 ---
 
@@ -105,15 +111,16 @@ flowchart LR
 
 ---
 
-## Core Capabilities
+## Core Capabilities & Availability
 
-- **Zero-Dependency Derived SQLite FTS5**: Rebuilt strictly from approved Markdown snapshots (never touches Basic Memory's internal DB). Uses NFKC + CJK bigram + `fts5vocab` `wordness` filtering + weighted BM25 (`title=4, tags=3, body=1`) + one-hop lightweight edges (`wikilink`, `supersedes`, desensitized `cocite`, hub-filtered). On 1,000 synthetic notes: **Top-1/Recall@5 `20/20`, adversarial refusal `10/10` (0 false citations), p50 `30.8ms`** ([KCE-P01](docs/evidence/KCE-P01.md)).
-- **Honest Refusal & Strict Budgeting**: Detects alien CJK characters, out-of-vault Latin terms, and external reference clippings (`reference_only`); slices Wiki pages (`quick / detail / evidence / full`) under hard UTF-8 byte budgets; revocations invalidate immediately via `access_epoch` + `BoundedCommitStream`.
-- **Two-Tier Personal Governance (`strict` | `draft_visible`)**: L1 clues (`kb_clue`) land without friction (secret-shape blocked); L2 rules stay `draft-only` with diff-based `batch-review`.
-- **Dual-Source Skill System**:
-  - **Homegrown Personal SOPs**: `skill candidates` spots recurring patterns (≥3×); `skill propose` enforces the **4-Question Filter** (≥3/4 of *repeated ≥3×*, *strong personal preference*, *cross-project reuse*, *verifiable DoD*) so fluff stays in notes instead of bloating skills.
-  - **External GitHub Skills**: `skill register` supports `reference` links or `archived` local SHA-256 snapshots (`capabilities/vendor/`), plus 3 thin declarative seed skills ([examples/skills/](examples/skills/)).
-- **Read-Only Prompt Hook**: `scripts/braindock-hook.py` (`python -I`) wakes up high-confidence personal rules on `UserPromptSubmit` with zero write capability, noise/code filtering, and fail-safe `{}` fallback.
+| Capability | What it gives you | Availability |
+|---|---|---|
+| **Derived SQLite FTS5** | Rebuilt strictly from approved Markdown snapshots (NFKC + CJK bigram + `wordness` + BM25 + one-hop edges). Executed 1,000-note synthetic bench: Top-1/Recall@5 `20/20`, refusal `10/10`, p50 `30.8ms` ([KCE-P01](docs/evidence/KCE-P01.md)). | **Verified (`v0.1.0`)** |
+| **Honest Refusal & Strict Budgets** | Blocks alien CJK chars, out-of-vault Latin terms, and `reference_only` clippings; slices Wiki pages (`quick/detail/evidence/full`) under hard byte budgets; instant revocation via `access_epoch`. | **Verified (`v0.1.0`)** |
+| **Two-Tier Governance (`strict` \| `draft_visible`)** | Frictionless L1 clues (`kb_clue`, secret-shape blocked) + `draft-only` L2 formal rules with diff-based `batch-review`. | **Verified (`v0.1.0`)** |
+| **Dual-Source Portable Skills** | Homegrown SOP incubator (4-Question Filter `>=3/4`) + external GitHub skills (`reference` or `archived` SHA-256 vendor lock) + 3 thin seed skills. | **Verified (`v0.1.0`)** |
+| **Zero-Clone Module Entrypoints & Local Hub** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`, `braindock status` one-line health check, and `braindock overview` static read-only HTML hub (zero daemon). | **Verified (`main`)** |
+| **Interactive TUI `batch-review` & Optional Embeddings** | Terminal `y/n/skip` colored diff review and opt-in semantic plugin slot (core stays zero-dependency). | **Planned (`v0.2+`)** |
 
 ---
 

@@ -27,6 +27,9 @@ backup = ["cryptography==50.0.2"]
 
 [project.scripts]
 braindock = "kce_core.cli:main"
+braindock-mcp = "kce_core.entrypoints.mcp:main"
+braindock-hook = "kce_core.entrypoints.hook:main"
+braindock-reviewer = "kce_core.entrypoints.reviewer:main"
 kce = "kce_core.cli:main"
 
 [project.urls]
