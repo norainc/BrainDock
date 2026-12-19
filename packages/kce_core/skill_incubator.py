@@ -85,17 +85,20 @@ def suggest_skill_candidates(
                     continue
                 # 提取正文部分（去掉时间戳/标签前缀）
                 body = re.sub(r"^- \[[^\]]+\]\s*\[[^\]]+\]\s*\([^)]+\)\s*", "", line).strip()
-                toks = {t for t in query_tokens(body) if is_cjk_bigram(t) or len(t) >= 3}
+                toks = sorted({t for t in query_tokens(body) if is_cjk_bigram(t) or len(t) >= 3})
                 for tok in toks:
                     term_counts[tok] += 1
                     bucket = term_examples.setdefault(tok, [])
                     if len(bucket) < 3 and rel not in bucket:
                         bucket.append(rel)
 
+    ranked = sorted(
+        ((tok, count) for tok, count in term_counts.items() if count >= min_occurrences),
+        key=lambda item: (-item[1], item[0]),
+    )[:limit]
     clue_candidates = [
         dict(topic=tok, occurrences=count, source="L1_clues", sample_files=term_examples.get(tok, []))
-        for tok, count in term_counts.most_common(limit)
-        if count >= min_occurrences
+        for tok, count in ranked
     ]
 
     # 2) 可选读取同域 observatory.sqlite3 高频命中知识资产（只读、缺失降级）

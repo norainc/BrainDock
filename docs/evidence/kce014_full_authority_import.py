@@ -11,6 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "packages"))
+from kce_core._compat import is_junction
 from kce_core.adapters.basic_memory_cli import BasicMemoryCLI
 from kce_core.capabilities import capability_snapshot
 from kce_core.observatory.store import EventStore
@@ -27,7 +28,7 @@ def checked(path):
     path = Path(path)
     assert path.is_absolute() and ".." not in path.parts
     for component in (path, *path.parents):
-        assert not component.is_symlink() and not component.is_junction()
+        assert not component.is_symlink() and not is_junction(component)
     assert path.resolve(strict=True) == path
     return path
 
