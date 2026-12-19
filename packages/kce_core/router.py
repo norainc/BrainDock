@@ -12,11 +12,14 @@ def terms(value):
 
 
 class KnowledgeRouter:
-    def __init__(self, wiki, *, heat=None, collector=None, clock=None, derived_fts=None, authority=None):
+    def __init__(self, wiki, *, heat=None, collector=None, clock=None, derived_fts=None, authority=None, governance_mode="strict"):
         self.wiki, self.adapter = wiki, wiki.adapter
         self.heat, self.collector = heat, collector
         self.clock = clock or (lambda: datetime.now(timezone.utc))
         self.derived_fts = derived_fts
+        if governance_mode not in ("strict", "draft_visible"):
+            raise KCEError("INVALID_ARGUMENT", "个人治理模式必须为 strict 或 draft_visible")
+        self.governance_mode = governance_mode
         if authority is None:
             owner = getattr(self.adapter.grant_lookup, "__self__", None)
             if owner is not None and hasattr(owner, "commit_stamp") and hasattr(owner, "_state"):
@@ -65,11 +68,15 @@ class KnowledgeRouter:
             fts_result = self.derived_fts.search(query, authority=self._authority, limit=30)
             if fts_result["refused"]:
                 self._event("missed", request, degraded, code="unknown")
-                return dict(hits=[], partial=False, reason="no_match",
+                refused_resp = dict(hits=[], partial=False, reason="no_match",
                     refusal_reason=fts_result["refusal_reason"],
                     reference_only=bool(fts_result.get("reference_only")),
                     request_id=request, degraded=degraded,
                     budget_method="utf8_bytes_upper_bound", budget_scope="content", tokens_estimate=0)
+                if self.governance_mode == "draft_visible":
+                    from .personal_governance import search_unreviewed_drafts
+                    refused_resp["draft_hints"] = search_unreviewed_drafts(self.adapter.root, query)
+                return refused_resp
             candidates = dict(paths=fts_result["paths"], has_more=fts_result["has_more"])
             fts_scores = fts_result["scores"]
             fts_kinds = fts_result.get("kinds") or {}
@@ -217,4 +224,7 @@ class KnowledgeRouter:
                         if error.code == "UNAVAILABLE":
                             raise
             response["associated"] = verified_assoc
+        if self.governance_mode == "draft_visible":
+            from .personal_governance import search_unreviewed_drafts
+            response["draft_hints"] = search_unreviewed_drafts(self.adapter.root, query)
         return response

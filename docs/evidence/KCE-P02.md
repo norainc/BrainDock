@@ -9,6 +9,7 @@
   - **L1 轻量线索写入（`append_personal_clue`）**：严格限定写入 `inbox/notes/YYYY-MM-DD.md`，强制单行、长度 ≤ 500 字符、禁止换行/`---` frontmatter 注入、拦截 7 类已知秘密形状（私钥、AWS Key、GitHub Token、`sk-` Key、Google API Key、Bearer Token、`password/api_key` 键值对），不入正式批准表也不入派生 FTS5 索引。
   - **L2 待审草稿扫描（`scan_pending_drafts`）**：扫描 `inbox/*.md`（自动排除 `inbox/notes/` 与 `inbox/rejected/`），校验 Schema/来源/秘密形状并生成与目标页的 unified diff、sha256 及 CAS 版本期望。
   - **L2 极简批量审核（`review_draft_batch`）**：按 `approve` / `reject` / `skip` 批量处理；批准完整走 `PublicationAuthority.prepare` + `approve` CAS 路径并同步刷新 `DerivedFTSIndex`；拒绝将草稿移至 `inbox/rejected/`，不触碰正式区。
+  - **两档检索可见性开关（`governance_mode="strict" | "draft_visible"`）**：默认 `strict` 仅查已审正式页；开启 `draft_visible` 时通过 `search_unreviewed_drafts` 额外返回独立 `draft_hints`（显式标 `trust="unreviewed_draft"`，绝不混入正式 `hits`，自动过滤秘密形状与 `inbox/rejected/`）。
 - 扩展 [cli.py](../../packages/kce_core/cli.py)：在受控 `python -I scripts/kce-reviewer.py` 下新增 `batch-review` 子命令（支持 `--dry-run` 预览 diff 与 `--approve` / `--reject` 批量执行）。
 
 ## 2. 定向单元测试（[test_personal_governance.py](../../tests/test_personal_governance.py)）

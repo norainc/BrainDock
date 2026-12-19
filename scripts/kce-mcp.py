@@ -15,11 +15,17 @@ from kce_core.adapters.harness_mcp import run_stdio
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--config", required=True)
+parser.add_argument("--derived-fts", action="store_true")
+parser.add_argument("--governance-mode", choices=["strict", "draft_visible"], default="strict")
 args = parser.parse_args()
 
 
 async def serve():
-    gateway = load_gateway(Path(args.config))
+    gateway = load_gateway(
+        Path(args.config),
+        use_derived_fts=args.derived_fts,
+        governance_mode=args.governance_mode,
+    )
     async with gateway.router.adapter.backend.connect() as backend:
         gateway.router.adapter.backend = backend
         await backend.ready()

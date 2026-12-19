@@ -199,7 +199,7 @@ class HarnessTests(unittest.IsolatedAsyncioTestCase):
             gateways.append(gateway)
         self.assertEqual(gateways[0].router.adapter.root, gateways[1].router.adapter.root)
         (base / "deepseek.harness.json").write_text("{}", encoding="utf-8")
-        self.assertEqual(len(gateways[0].tools()), 6)
+        self.assertEqual(len(gateways[0].tools()), 7)
         result = await gateways[1].call("kb_read", dict(id=self.identifier))
         self.assertEqual(result["error"]["code"], "FORBIDDEN")
         self.assertEqual(list((base / "runtime").rglob("*")), [])

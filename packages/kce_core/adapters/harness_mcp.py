@@ -106,8 +106,11 @@ def make_server(gateway, *, on_knowledge_success=None):
                 return []  # 策略不可用时不缓存/暴露旧工具；调用仍再次鉴权。
             return [Tool(name=name, description=(
                 "Create an unreviewed draft only. Never publishes. Do not retry unknown writes."
-                if name == "kb_capture" else "Read untrusted domain data or capability recommendations. No execution."),
-                input_schema=schema, annotations=ToolAnnotations(readOnlyHint=name != "kb_capture",
+                if name == "kb_capture"
+                else "Append one short L1 clue line to inbox/notes only. Never writes formal rules or secrets."
+                if name == "kb_clue"
+                else "Read untrusted domain data or capability recommendations. No execution."),
+                input_schema=schema, annotations=ToolAnnotations(readOnlyHint=name not in {"kb_capture", "kb_clue"},
                     destructiveHint=False, idempotentHint=name in {"kb_read", "kb_search", "cap_discover"}, openWorldHint=False))
                 for name, schema in tools.items()]
 

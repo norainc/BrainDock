@@ -182,6 +182,61 @@ class PersonalGovernanceTests(unittest.IsolatedAsyncioTestCase):
         after_revoke = await self.router.search("个人检索规范")
         self.assertEqual([h["id"] for h in after_revoke["hits"]], [])
 
+    async def test_governance_mode_switch_strict_vs_draft_visible_with_negative_guards(self):
+        # 1) 非法 governance_mode 一律拒绝
+        for bad_mode in ("auto", "", None, 123):
+            with self.assertRaises(KCEError) as ctx:
+                KnowledgeRouter(self.service, derived_fts=self.fts, authority=self.authority, governance_mode=bad_mode)
+            self.assertEqual(ctx.exception.code, "INVALID_ARGUMENT")
+
+        # 准备：1 条合法 L1 线索 + 1 份合法 L2 待审草稿 + 1 份含秘密草稿 + 1 份已拒草稿
+        append_personal_clue(
+            self.root,
+            self.authority.domain_id,
+            "新决定：个人项目默认启用量子风铃告警。",
+            kind="decision",
+            clock=self.clock,
+        )
+        self._write_draft(
+            "pending_chime",
+            "## Quick Knowledge\n量子风铃告警必须在失败后立即通知。\n",
+            title="量子风铃告警草稿",
+            review_after="2027-12-31",
+        )
+        self._write_draft(
+            "secret_chime",
+            "## Quick Knowledge\n量子风铃密钥 sk-proj-9999999999999999999999999。\n",
+            title="量子风铃秘密草稿",
+            review_after="2027-12-31",
+        )
+        rejected_dir = self.root / "inbox" / "rejected"
+        rejected_dir.mkdir(parents=True, exist_ok=True)
+        (rejected_dir / "old_chime.md").write_text("量子风铃已拒绝草稿", encoding="utf-8")
+
+        # 2) strict 模式（默认）：绝不返回 draft_hints，也不暴露任何未审内容
+        strict_res = await self.router.search("量子风铃告警")
+        self.assertEqual(strict_res["hits"], [])
+        self.assertNotIn("draft_hints", strict_res)
+
+        # 3) draft_visible 模式：正式 hits 仍为空，但 draft_hints 立刻召回 L1/L2 未审提示，且拦截秘密与已拒草稿
+        visible_router = KnowledgeRouter(
+            self.service,
+            clock=self.clock,
+            derived_fts=self.fts,
+            authority=self.authority,
+            governance_mode="draft_visible",
+        )
+        vis_res = await visible_router.search("量子风铃告警")
+        self.assertEqual(vis_res["hits"], [])  # 绝不混入正式 hits
+        self.assertEqual(vis_res["reason"], "no_match")
+        hints = vis_res.get("draft_hints", [])
+        self.assertEqual(len(hints), 2)
+        self.assertTrue(all(h["trust"] == "unreviewed_draft" for h in hints))
+        self.assertEqual({h["layer"] for h in hints}, {"L1_clue", "L2_draft"})
+        rels = {h["relative"] for h in hints}
+        self.assertNotIn("inbox/secret_chime.md", rels)
+        self.assertNotIn("inbox/rejected/old_chime.md", rels)
+
 
 if __name__ == "__main__":
     unittest.main()

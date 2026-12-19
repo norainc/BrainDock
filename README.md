@@ -1,4 +1,4 @@
-# Knowledge & Capability Engine (KCE)
+# BrainDock (Knowledge & Capability Engine / KCE)
 
 **产品基线 v0.1 · 2026-11-29（2026-12-19 按 ADR-058 切换为个人单域优先基线）· 部分基础已实现，完整产品尚未验收**
 

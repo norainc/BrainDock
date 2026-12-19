@@ -17,6 +17,7 @@ from .knowledge import parse_note, read_note_bytes, safe_note_path
 from .validation import validate_agent_draft
 
 CLUE_KINDS = frozenset({"decision", "correction", "note"})
+GOVERNANCE_MODES = frozenset({"strict", "draft_visible"})
 CLUE_MAX_CHARS = 500
 NOTE_LIMIT = 1024 * 1024
 
@@ -288,3 +289,104 @@ async def review_draft_batch(
 
 async def _noop_async():
     return None
+
+
+def search_unreviewed_drafts(
+    root: Path,
+    query: str,
+    *,
+    max_hints: int = 3,
+    max_chars: int = 240,
+) -> list[dict]:
+    """在 draft_visible 模式下只读检索 L1 线索与未审 L2 草稿；绝不混入正式 hits，自动拦截秘密形状。"""
+    from .derived_fts import query_tokens, tokenize_text
+
+    if not isinstance(query, str) or not query.strip() or max_hints <= 0:
+        return []
+    q_toks = set(query_tokens(query))
+    if not q_toks:
+        return []
+
+    root = Path(root).resolve()
+    inbox = root / "inbox"
+    if inbox.is_symlink() or inbox.is_junction() or not inbox.is_dir():
+        return []
+
+    candidates: list[tuple[int, str, dict]] = []
+
+    # 1) 扫描 L1 线索（inbox/notes/*.md，按日期倒序）
+    notes_dir = inbox / "notes"
+    if notes_dir.is_dir() and not notes_dir.is_symlink() and not notes_dir.is_junction():
+        for entry in sorted(notes_dir.iterdir(), key=lambda p: p.name, reverse=True):
+            if entry.is_dir() or entry.is_symlink() or entry.is_junction() or entry.suffix.lower() != ".md":
+                continue
+            rel = f"inbox/notes/{entry.name}"
+            try:
+                path = safe_note_path(root, rel)
+                raw = read_note_bytes(path, NOTE_LIMIT)
+                text = raw.decode("utf-8")
+            except (KCEError, UnicodeDecodeError, OSError):
+                continue
+            file_sha = hashlib.sha256(raw).hexdigest()
+            for line in reversed(text.splitlines()):
+                if not line.startswith("- ["):
+                    continue
+                if contains_secret_shape(line) is not None:
+                    continue
+                line_toks = set(tokenize_text(line))
+                overlap = len(q_toks & line_toks)
+                if overlap == 0:
+                    continue
+                snippet = line[: max_chars - 1] + "…" if len(line) > max_chars else line
+                candidates.append((
+                    overlap,
+                    rel,
+                    dict(
+                        relative=rel,
+                        layer="L1_clue",
+                        trust="unreviewed_draft",
+                        snippet=snippet,
+                        matched_terms=overlap,
+                        sha256=file_sha,
+                    ),
+                ))
+
+    # 2) 扫描待审 L2 草稿（inbox/*.md，自动排除 inbox/notes 与 inbox/rejected）
+    for entry in sorted(inbox.iterdir(), key=lambda p: p.name):
+        if entry.is_dir() or entry.is_symlink() or entry.is_junction() or entry.suffix.lower() != ".md":
+            continue
+        rel = f"inbox/{entry.name}"
+        try:
+            path = safe_note_path(root, rel)
+            raw = read_note_bytes(path, NOTE_LIMIT)
+            text = raw.decode("utf-8")
+        except (KCEError, UnicodeDecodeError, OSError):
+            continue
+        if contains_secret_shape(text) is not None:
+            continue
+        try:
+            metadata, body = parse_note(text)
+            title = str(metadata.get("title") or "")
+        except KCEError:
+            title, body = "", text
+        doc_toks = set(tokenize_text(title + " " + body))
+        overlap = len(q_toks & doc_toks)
+        if overlap == 0:
+            continue
+        compact = re.sub(r"\s+", " ", (title + ": " + body).strip())
+        snippet = compact[: max_chars - 1] + "…" if len(compact) > max_chars else compact
+        candidates.append((
+            overlap,
+            rel,
+            dict(
+                relative=rel,
+                layer="L2_draft",
+                trust="unreviewed_draft",
+                snippet=snippet,
+                matched_terms=overlap,
+                sha256=hashlib.sha256(raw).hexdigest(),
+            ),
+        ))
+
+    candidates.sort(key=lambda row: (-row[0], row[1]))
+    return [item for _, _, item in candidates[:max_hints]]

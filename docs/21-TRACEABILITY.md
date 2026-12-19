@@ -334,3 +334,11 @@ A19 离线合成实现与确定性验证见 [KCE-019 证据](evidence/KCE-019.md
 - 扩展 `packages/kce_core/derived_fts.py`（Schema v2）新增 `edges`/`names`/`cocite` 同库轻量关联边与一跳联想（过滤枢纽页 `degree>=12` 与未审/撤权页），并在 `packages/kce_core/router.py` 返回 `associated` 前逐条复核 `_grant()`。
 - 新增 `packages/kce_core/prompt_hook.py`（纯只读 `evaluate_prompt_hook` + `format_hook_output`，零写权、噪音/代码/剪藏拦截、会话去重、不可信数据标签与异常静默降级）。
 - 新增 `tests/test_prompt_hook_and_assoc.py` 5 项安全负向与正向测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 357 项测试（356 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 95.94s），`doctor` 与 `kb validate` 均返回 `ok: true`。`P-G2` 离线合成子项全部通过（实机个人库长期盲评留后续实机体验阶段）。
+- **BrainDock 对外品牌与两档可见性补充（2026-12-19）**：`pyproject.toml` 与 `README.md` 启用对外名 `braindock`（保留 `kce_core` 与 `kce` 兼容）；`packages/kce_core/personal_governance.py` 与 `packages/kce_core/router.py` 新增 `governance_mode="strict" | "draft_visible"` 开关及 `search_unreviewed_drafts`（独立 `draft_hints`、显式 `unreviewed_draft` 标签、自动拦截秘密形状与 `inbox/rejected/`），`tests/test_personal_governance.py` 增补负向与正向测试；全量 `ci/check.py` 共 **358 项测试（357 通过、1 跳过，耗时 96.99s）**，`doctor` 与 `kb validate` 均通过。
+
+## KCE-P04 BrainDock 产品理念、3 个种子 Skill 与实机原子接线（2026-12-19）
+
+见 [KCE-P04 证据](evidence/KCE-P04.md)：
+- 留存 `docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md` 与 `examples/skills/braindock-{recall,capture,distill}.md`（3 个声明式薄 Skill，与 Harness 内置能力划清边界）。
+- `packages/kce_core/harness.py` / `adapters/harness_mcp.py` / `scripts/kce-mcp.py` 接入受白名单控制的 `kb_clue` 原子工具及 `--derived-fts` / `--governance-mode` 启动参数；新增独立只读 Hook 启动器 `scripts/braindock-hook.py`（`python -I`、UTF-8 管道、零写权、异常静默返回 `{}`）。
+- 新增 `tests/test_braindock_wiring.py` 2 项（含真实隔离 Hook 子进程验证）全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 **360 项测试（359 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 99.14s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。

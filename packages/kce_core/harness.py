@@ -23,6 +23,8 @@ TOOL_SCHEMAS = {
     "kb_read": _object(dict(id=STRING, revision=dict(type="integer", minimum=1),
         section=dict(enum=["quick", "detail", "evidence", "full"]), max_bytes=INTEGER), ["id"]),
     "kb_capture": _object(dict(content=dict(type="string", minLength=1, maxLength=1048576)), ["content"]),
+    "kb_clue": _object(dict(text=dict(type="string", minLength=1, maxLength=500),
+        kind=dict(enum=["decision", "correction", "note"])), ["text"]),
     "cap_discover": _object(dict(task=STRING, limit=dict(type="integer", minimum=1, maximum=20)), ["task"]),
     "cap_compose": _object(dict(task=STRING, budget=_object(dict(
         max_skills=dict(type="integer", minimum=0, maximum=20), max_tools=dict(type="integer", minimum=0, maximum=20),
@@ -149,6 +151,16 @@ class HarnessGateway:
                 if metadata.get("scope") != policy["capture_scope"]:
                     raise KCEError("FORBIDDEN", "草稿归属与固定接入策略不一致")
                 data = await self.router.adapter.create_draft("inbox/capture-" + uuid4().hex + ".md", arguments["content"])
+            elif name == "kb_clue":
+                from .personal_governance import append_personal_clue
+                data = append_personal_clue(
+                    self.router.adapter.root,
+                    self.identity["domain_id"],
+                    arguments["text"],
+                    kind=arguments.get("kind", "note"),
+                    source=self.identity["harness"],
+                    clock=self.router.clock,
+                )
             else:
                 if self.composer is None:
                     raise KCEError("UNSUPPORTED", "能力目录未配置")
@@ -186,13 +198,14 @@ class HarnessGateway:
         return dict(request_id=request, ok=False, error=dict(code=code, message="请求未完成；不自动重试写入"), untrusted_data=True)
 
 
-def load_gateway(config):
+def load_gateway(config, *, use_derived_fts=False, governance_mode="strict"):
     """仅受信 launcher 调用；config/源/策略/父目录必须由部署者保护。"""
     from pathlib import Path
     from .deployment import load_deployment
     from .publication.io import checked, commit_lock, strict_json
     from .publication.authority import PublicationAuthority
     from .adapters.basic_memory_cli import BasicMemoryCLI
+    from .derived_fts import DerivedFTSIndex
     from .knowledge import KnowledgeAdapter
     from .wiki import WikiService
     from .router import KnowledgeRouter
@@ -211,7 +224,18 @@ def load_gateway(config):
     authority = PublicationAuthority(deployment.knowledge_root, deployment.domain_id)
     backend = BasicMemoryCLI(deployment.knowledge_root, deployment.runtime_root / "bm")
     adapter = KnowledgeAdapter(deployment.knowledge_root, deployment.domain_id, backend, authority.lookup)
-    gateway = HarnessGateway(KnowledgeRouter(WikiService(adapter)), policy_lookup=lambda: strict_json(
+    derived_fts = (
+        DerivedFTSIndex(deployment.runtime_root / "derived_fts.sqlite3", deployment.domain_id, auto_sync=True)
+        if use_derived_fts
+        else None
+    )
+    router = KnowledgeRouter(
+        WikiService(adapter),
+        derived_fts=derived_fts,
+        authority=authority,
+        governance_mode=governance_mode,
+    )
+    gateway = HarnessGateway(router, policy_lookup=lambda: strict_json(
         checked(deployment.base, policy_name)), domain_id=deployment.domain_id,
         harness=initial.get("harness"), harness_version=initial.get("harness_version"),
         model_provider=initial.get("model_provider"), allowed_model_providers=deployment.allowed_model_providers,
