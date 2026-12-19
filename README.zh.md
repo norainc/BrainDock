@@ -1,6 +1,6 @@
 # BrainDock
 
-[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Python 3.12 | 3.13](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Python 3.10 – 3.13](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **带走就能在新电脑 10 秒复活的个人 AI 随身底座 — 本地优先、跨 Harness 知识与能力工作台。**
 
@@ -33,7 +33,7 @@ BrainDock 是面向重度 AI 开发者的本地优先、跨 Harness（**Codex**�
 
 ## 30 秒极速上手
 
-依赖 **Python 3.12 或 3.13**（无需外接数据库、向量服务或云端 API Key）。
+依赖 **Python 3.10 – 3.13**（无需外接数据库、向量服务或云端 API Key；如需额外接入 Basic Memory 则需 Python 3.12+）。
 
 ```powershell
 # 1. 在源码仓外的独立目录一键初始化个人工作台

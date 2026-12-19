@@ -1,6 +1,6 @@
 # BrainDock
 
-[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Python 3.12 | 3.13](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/norainc/BrainDock/actions/workflows/ci.yml/badge.svg)](https://github.com/norainc/BrainDock/actions/workflows/ci.yml) [![Python 3.10 – 3.13](https://img.shields.io/badge/Python-3.10%20%E2%80%93%203.13-3776AB.svg)](pyproject.toml) [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Your portable, guarded AI brain dock — move to a new machine and revive your knowledge & skills in 10 seconds.**
 
@@ -33,7 +33,7 @@ It solves two problems heavy AI developers hit every week:
 
 ## 30-Second Quickstart
 
-Requires **Python 3.12 or 3.13** (no external database, no vector server, no API key required).
+Requires **Python 3.10 – 3.13** (no external database, no vector server, no API key required; optional Basic Memory integration requires Python 3.12+).
 
 ```bash
 # 1. Initialize an isolated personal workspace (outside the BrainDock source repo)
