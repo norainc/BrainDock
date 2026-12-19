@@ -1,9 +1,0 @@
-{
-  "observed_at": "2026-12-03T06:22:18.197250+00:00",
-  "fixture": "runtime/kce013/kce014-obsidian-20261203T062013",
-  "status": "Not tested",
-  "ui_edit_performed": false,
-  "reason": "Automatic approval review rejected Start-Process Obsidian with -WindowStyle Normal: blocked by policy",
-  "source": "functions.exec exec_command native rejection, 2026-12-03 Asia/Shanghai",
-  "scope": "Fresh local synthetic Git baseline prepared; hidden app launched with separate APPDATA/user-data; no window returned by CUA inventory. Visible relaunch was rejected before execution. No UI write/BM same-file roundtrip/sync/rebuild acceptance claim."
-}

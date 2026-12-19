@@ -1,1 +1,0 @@
-model job event checks passed; synthetic only, no model calls

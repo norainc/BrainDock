@@ -1,6 +1,0 @@
-Executing <Task finished name='Task-2' coro=<ReadPathPassTests.test_exact_pass_key_uses_checked_names_without_reparsing_relative_path() done, defined at D:\CodeX\knowledge-capability-engine\tests\test_read_path_pass.py:55> result=None created at D:\Program\Lib\asyncio\runners.py:101> took 0.250 seconds
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.304s
-
-OK

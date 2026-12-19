@@ -1,1 +1,0 @@
-quality aggregate synthetic checks passed; 198 jobs; no model calls

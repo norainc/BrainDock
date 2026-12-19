@@ -1,3 +1,0 @@
-[console_scripts]
-basic-memory = basic_memory.cli.main:app
-bm = basic_memory.cli.main:app
