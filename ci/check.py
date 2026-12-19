@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+(ROOT / "runtime").mkdir(exist_ok=True)
 environment = os.environ.copy()
 environment.update(PYTHONPATH=str(ROOT / "packages"), PYTHONDONTWRITEBYTECODE="1")
 for path in [*(ROOT / "packages/kce_core").rglob("*.py"), *(ROOT / "tests").glob("test_*.py")]:
