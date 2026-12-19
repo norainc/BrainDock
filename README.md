@@ -1,8 +1,44 @@
 # BrainDock (Knowledge & Capability Engine / KCE)
 
-**产品基线 v0.1 · 2026-11-29（2026-12-19 按 ADR-058 切换为个人单域优先基线）· 部分基础已实现，完整产品尚未验收**
+**带走就能在新电脑 10 秒复活的个人 AI 随身底座 — 本地优先、跨 Harness（Codex / Claude Code / Cursor / DeepSeek）知识与能力工作台。**
 
-> **个人版范围说明（[ADR-058](docs/19-ADR.md#adr-058--accepted-design2026-12-19个人单域优先基线personal-first企业模块冻结与分层治理)）**：2026-12-19 起，KCE v0.x 正式聚焦**个人单域跨 Harness 知识与能力优化**；企业多租户模块（`packages/kce_core/enterprise/`、KCE-018 及 G2/G3 企业合规门禁）冻结归档（保留代码与测试、暂不维护、不阻塞个人版演进）。个人版采用分层治理（L1 线索轻量写、L2 正式规则 `draft-only` + 一键批量审核）并推进派生 SQLite FTS5 检索与只读 Prompt Hook 演进，详见 [16-DEVELOPMENT-ROADMAP.md](docs/16-DEVELOPMENT-ROADMAP.md)。
+> **完整产品理念与生态对比**：见 [PRODUCT-PHILOSOPHY-BRAINDOCK.md](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · **个人单域优先基线**：[ADR-058](docs/19-ADR.md#adr-058--accepted-design2026-12-19个人单域优先基线personal-first企业模块冻结与分层治理)（企业多租户模块 `enterprise/` 与 KCE-018 已冻结归档，保留代码与测试、不阻塞个人版演进）。
+
+## 为什么是 BrainDock？
+- **零模型写库、纯本地 Markdown + Git**：零新增第三方依赖的派生 SQLite FTS5（CJK bigram + `wordness` 消噪 + 字段加权 BM25 + 诚实拒答 + 同库轻量关联边），1,000 篇合成笔记热查询 p50 `30.8ms`、Top-1/Recall@5 `20/20`、对抗拒答 `10/10`（[KCE-P01 证据](docs/evidence/KCE-P01.md)）。
+- **不用每次都审，也绝不放任篡改**：L1 线索（`kb_clue`）免审落盘 `inbox/notes/`，L2 正式规则坚持 `draft-only` + `batch-review` 一键批量确认；支持 `strict / draft_visible` 两档检索开关（刚记完的线索可立刻带 `unreviewed_draft` 标签查到）。
+- **个人 SOP + GitHub 外部 Skill 统一随身带走**：高频重复经验经“四问过滤器（≥3/4）”孵化为个人 Skill 草稿；常用外部 Skill 支持 `reference` 链接映射与 `archived` 本地防删库存档（逐文件 SHA-256 锁定、默认禁执行脚本）。换新电脑拉下个人库，一条 `braindock restore` 离线复活全部检索与技能。
+- **强原子底座 + 薄 Skill 种子**：7 个白名单原子工具 + 只读型轻量 Prompt Hook（`scripts/braindock-hook.py`）+ 3 个不与 Harness 抢地盘的声明式种子 Skill（[examples/skills/](examples/skills/)）。
+
+## 个人版快速上手（PowerShell）
+
+```powershell
+$env:PYTHONPATH = 'packages'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$python = '.\runtime\g0\venv\Scripts\python.exe'
+
+# 1. 在源码仓外的独立目录一键初始化个人工作台（生成配置、权威、FTS5、观测库及 MCP/Hook 片段）
+& $python -m kce_core init --dir D:\MyBrainDock --harness codex --governance-mode draft_visible
+
+# 2. 启动受控 MCP 服务（启用派生 FTS5 与 draft_visible 两档可见性）
+& $python -I scripts\kce-mcp.py --config D:\MyBrainDock\personal.yaml --derived-fts --governance-mode draft_visible
+
+# 3. 定期一键批量审核 L2 草稿（先 --dry-run 看 diff 与 sha256）
+& $python -I scripts\kce-reviewer.py batch-review --config D:\MyBrainDock\personal.yaml --dry-run
+
+# 4. 发现高频重复经验 & 经四问过滤器孵化个人 Skill 草稿
+& $python -m kce_core skill candidates --config D:\MyBrainDock\personal.yaml --min-count 3
+
+# 5. 登记外部 GitHub Skill（archived 本地防删库存档 或 reference 链接映射）
+& $python -m kce_core skill register --config D:\MyBrainDock\personal.yaml --id my-ext-skill --mode archived --source-url https://github.com/org/repo --ref v1.0.0 --license MIT --local-source D:\path\to\skill
+
+# 6. 换新电脑拉下个人库后，一键离线恢复 FTS5 与已验外部 Skill 存档
+& $python -m kce_core restore --config D:\MyBrainDock\personal.yaml --harness codex
+```
+
+---
+
+**产品基线 v0.1 · 2026-11-29（2026-12-19 按 ADR-058 切换为个人单域优先基线，当前全量 CI 366 项通过）**
 
 KCE-014仍在实际验收：[进展、失败与缺口](docs/evidence/KCE-014-progress-20261203.md)。2026-12-05，原33任务、1,000条实际批准笔记的三轮真实stdio基准，hot p95为429/431/433ms、full为705/698/710ms，性能及排序子项达标；[99行与主agent重算证据](docs/evidence/KCE-014-performance-verified-20261205.json)保留。当前CI282项结束，281通过、1项跳过；旧性能失败不覆盖。2026-12-06固定CLI0.174的[198单题规则质量评测](docs/evidence/KCE-014-quality-0174-20261206.md)双方三轮均33/33、差0pp；保留1次quota及显式补测，人工质量、真实知识+工具Token和lazy仍未验，完整A06/A12、G1/G2不放行，也不进入KCE-015。
 

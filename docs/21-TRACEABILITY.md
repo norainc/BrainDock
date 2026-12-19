@@ -348,3 +348,10 @@ A19 离线合成实现与确定性验证见 [KCE-019 证据](evidence/KCE-019.md
 见 [KCE-P05 证据](evidence/KCE-P05.md)：
 - 新增 `packages/kce_core/personal_workspace.py`（`init_personal_workspace`）与 `packages/kce_core/skill_incubator.py`（`evaluate_four_question_filter` / `suggest_skill_candidates` / `propose_personal_skill`），并在 `packages/kce_core/cli.py` 开放 `braindock init`、`braindock skill candidates` 与 `braindock skill propose`。
 - 新增 `tests/test_personal_iteration.py` 3 项安全负向与个人迭代全闭环测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 **363 项测试（362 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 102.55s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。
+
+## KCE-P06 外部 Skill 双模映射/防删库存档与换机一键恢复（2026-12-19）
+
+见 [KCE-P06 证据](evidence/KCE-P06.md)：
+- 新增 `packages/kce_core/external_skills.py`（`register_external_skill` / `list_external_skills` / `verify_and_restore_external_skills` / `restore_personal_workspace`）并在 `packages/kce_core/cli.py` 开放 `braindock skill register|list` 与 `braindock restore`。
+- 支持 `reference` 链接映射与 `archived` 本地防删库存档（`capabilities/vendor/<id>/` 逐文件 SHA-256 锁定、秘密拦截、脚本默认禁用、篡改 fail-closed）。
+- 新增 `tests/test_external_skills_and_restore.py` 3 项安全负向与上游删库/换机离线恢复测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 **366 项测试（365 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 100.44s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。

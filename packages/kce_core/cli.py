@@ -46,6 +46,21 @@ def main(argv=None) -> int:
     skill_prop.add_argument("--strong-preference", action="store_true")
     skill_prop.add_argument("--cross-project", action="store_true")
     skill_prop.add_argument("--verifiable-dod", action="store_true")
+    skill_reg = skill_cmd.add_parser("register")
+    skill_reg.add_argument("--config", required=True)
+    skill_reg.add_argument("--id", required=True)
+    skill_reg.add_argument("--mode", choices=["reference", "archived"], required=True)
+    skill_reg.add_argument("--source-url", required=True)
+    skill_reg.add_argument("--ref", required=True)
+    skill_reg.add_argument("--license", required=True)
+    skill_reg.add_argument("--local-source")
+    skill_reg.add_argument("--sha256")
+    skill_list = skill_cmd.add_parser("list")
+    skill_list.add_argument("--config", required=True)
+    restore_cmd = commands.add_parser("restore")
+    restore_cmd.add_argument("--config", required=True)
+    restore_cmd.add_argument("--harness", choices=["codex", "claude", "deepseek", "cursor"], default="codex")
+    restore_cmd.add_argument("--governance-mode", choices=["strict", "draft_visible"], default="draft_visible")
     kb = commands.add_parser("kb").add_subparsers(dest="action", required=True)
     kb.add_parser("validate").add_argument("--file", action="append", required=True)
     report = commands.add_parser("report")
@@ -112,7 +127,15 @@ def main(argv=None) -> int:
                 harness=args.harness,
                 governance_mode=args.governance_mode,
             )
+        elif args.command == "restore":
+            from .external_skills import restore_personal_workspace
+            data = restore_personal_workspace(
+                Path(args.config),
+                harness=args.harness,
+                governance_mode=args.governance_mode,
+            )
         elif args.command == "skill":
+            from .external_skills import list_external_skills, register_external_skill
             from .skill_incubator import propose_personal_skill, suggest_skill_candidates
             deployment = load_deployment(args.config)
             if args.skill_action == "candidates":
@@ -121,6 +144,19 @@ def main(argv=None) -> int:
                     deployment.runtime_root,
                     deployment.domain_id,
                     min_occurrences=args.min_count,
+                )
+            elif args.skill_action == "list":
+                data = {"skills": list_external_skills(deployment.capability_root)}
+            elif args.skill_action == "register":
+                data = register_external_skill(
+                    deployment.capability_root,
+                    skill_id=args.id,
+                    mode=args.mode,
+                    source_url=args.source_url,
+                    pinned_ref=args.ref,
+                    license_id=args.license,
+                    local_source=Path(args.local_source) if args.local_source else None,
+                    expected_sha256=args.sha256,
                 )
             else:
                 data = propose_personal_skill(

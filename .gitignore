@@ -13,11 +13,5 @@ __pycache__/
 .pytest_cache/
 reports/
 
-# AWR local runtime state
-.awr/state.db
-.awr/state.db-*
-.awr/artifacts/
-.awr/mutations/
-.awr/cache/
-.awr/clients/
-.awr/executions/
+# AWR local state (never upload to remote)
+.awr/

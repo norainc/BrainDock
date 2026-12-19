@@ -30,10 +30,13 @@
 
 | 任务 | 阶段 | 依赖 | 实施交付 | 验收门 |
 |---|---|---|---|---|
-| KCE-P00 | Phase 0 | ADR-058 | 落盘 ADR-058，同步 README / 路线图 / 追踪矩阵，冻结企业门禁并验证既有 CI 零回归 | CI 全绿 |
-| KCE-P01 | Phase 1 | P00 | 独立派生 SQLite FTS5（仅索引已批准快照）：CJK bigram + `wordness` + 字段加权 BM25 + 本地诚实拒答 + 1k 笔记对照评测 | P-G1 |
-| KCE-P02 | Phase 2 | P01 | 个人分层治理：L1 线索轻量写入（`inbox/notes`）+ L2 极简交互式批量审核 CLI（diff/sha256/一键 approve/reject/rollback） | P-G1 |
-| KCE-P03 | Phase 3 | P02 | 只读型轻量 Prompt Hook（高置信极短 `quick` 摘要唤醒，零写权）+ 同库轻量关联边（`wikilink`/`supersedes`/`cocite`）+ 个人真实库端到端评测 | P-G2 |
+| KCE-P00 | Phase 0 | ADR-058 | 落盘 ADR-058，同步 README / 路线图 / 追踪矩阵，冻结企业门禁并验证既有 CI 零回归（已完成） | CI 全绿 |
+| KCE-P01 | Phase 1 | P00 | 独立派生 SQLite FTS5（仅索引已批准快照）：CJK bigram + `wordness` + 字段加权 BM25 + 本地诚实拒答 + 1k 笔记对照评测（已完成） | P-G1 |
+| KCE-P02 | Phase 2 | P01 | 个人分层治理：L1 线索轻量写入（`inbox/notes`）+ L2 极简批量审核 CLI + `strict/draft_visible` 两档检索开关（已完成） | P-G1 |
+| KCE-P03 | Phase 3 | P02 | 只读型轻量 Prompt Hook（高置信极短 `quick` 摘要唤醒，零写权）+ 同库轻量关联边（`wikilink`/`supersedes`/`cocite`）（离线合成已完成） | P-G2 |
+| KCE-P04 | Phase 4 | P03 | BrainDock 产品理念宣言、3 个声明式种子 Skill、`kb_clue`/`--derived-fts` 网关接线与独立只读 Hook 启动器（已完成） | P-G2 |
+| KCE-P05 | Phase 5 | P04 | 个人工作台一键初始化（`braindock init`）与四问过滤器个人 Skill 孵化器（`braindock skill candidates/propose`）（已完成） | P-G2 |
+| KCE-P06 | Phase 6 | P05 | 外部 Skill 双模映射/防删库存档（`reference`/`archived`）与换机一键离线恢复（`braindock restore`）（已完成） | P-G2 |
 
 ### 个人版阶段门禁（Personal-First）
 - **P-G1（个人核心闭环）**：`KCE-P00`–`KCE-P02` 通过；派生 FTS5 在 1k 合成库上 Recall@5 与中文拒答率不低于旧基线且热 p95 ≤ 500ms；撤权即时失效、索引损坏 fail-closed、L1 不污染 L2、秘密拦截与全量 CI 通过。
