@@ -76,6 +76,16 @@ flowchart LR
 
 ---
 
+## How BrainDock Works Alongside Obsidian
+
+> **Obsidian is where *you* see and edit your Markdown; BrainDock is how your *AI agents* safely recall it, respect your rules, and carry your skills across machines.**
+
+They are complements, not competitors — both share the exact same plain-Markdown `knowledge/` folder:
+- **For humans (Obsidian / VS Code / Vim)**: visual reading, graph view, manual editing, and seeing the big picture.
+- **For AI agents (BrainDock)**: layered `quick / detail / evidence` slicing under hard byte budgets, honest CJK/Latin refusal (no guessing on weak matches), prompt-injection guardrails (`L1` clues vs `L2` `draft-only` + secret blocking + instant revocation), read-only prompt hooks, and portable SHA-256 vendored skills across Codex, Claude Code, and Cursor.
+
+---
+
 ## How BrainDock Compares
 
 | Dimension | Cloud / Heavy Memory Layers (Mem0, Hindsight, Graphiti, OpenViking) | Local Lightweight Memory (KRouter, QMD, Basic Memory) | **BrainDock** |

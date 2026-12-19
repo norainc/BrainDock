@@ -77,6 +77,16 @@ flowchart LR
 
 ---
 
+## 为什么和 Obsidian 搭配使用？（而不是替代）
+
+> **Obsidian 是“你”浏览和编辑 Markdown 现状的地方；BrainDock 是让“AI 和大模型”安全查证、守住规则、并跨设备带走全部技能的底座。**
+
+两者不是竞品，而是最佳拍档——共用同一份纯 Markdown 的 `knowledge/` 目录：
+- **人更适合用 Obsidian / VS Code**：可视化排版、双链图谱、随时俯瞰现状与手工编辑。
+- **AI 更擅长走 BrainDock**：按 `quick / detail / evidence` 分层切片与硬字节预算（不灌爆上下文）、本地诚实拒答（不拿弱匹配瞎编）、防注入护栏（L1 线索 / L2 `draft-only` / 秘密拦截 / 即时撤权）、只读 Prompt Hook 自动唤醒，以及跨 Codex / Claude Code / Cursor 一键复活的个人与外部 Skill 存档。
+
+---
+
 ## 与市面主流方案对比
 
 | 对比维度 | 云端/重型记忆层（Mem0 / Hindsight / Graphiti / OpenViking） | 本地轻量记忆工具（KRouter / QMD / Basic Memory） | **BrainDock** |
