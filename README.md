@@ -48,6 +48,38 @@ python -I scripts/kce-reviewer.py batch-review --config ~/MyBrainDock/personal.y
 PYTHONPATH=packages python -m kce_core restore --config ~/MyBrainDock/personal.yaml --harness codex
 ```
 
+<details>
+<summary>Example output from <code>braindock restore</code> (10-second offline revive)</summary>
+
+```json
+{
+  "ok": true,
+  "data": {
+    "domain_id": "personal",
+    "fts_synced_notes": 12,
+    "external_skills_restored": 3,
+    "hash_verified": true,
+    "mcp_snippet": { "mcpServers": { "braindock": { "command": "python", "args": ["-I", ".../scripts/kce-mcp.py", "--derived-fts", "--governance-mode", "draft_visible"] } } }
+  }
+}
+```
+
+</details>
+
+---
+
+## Architecture at a Glance
+
+```mermaid
+flowchart LR
+    Human["You (Obsidian / VS Code)"] <-->|"Browse & edit plain Markdown"| Vault["Personal Git Workspace\nknowledge/ + capabilities/"]
+    Vault -->|"Approved snapshots only"| FTS["Derived SQLite FTS5\nCJK bigram + wordness + BM25"]
+    Vault -->|"SHA-256 verified vendor lock"| Skills["Dual-Source Skills\nPersonal SOPs + Archived GitHub Skills"]
+    FTS --> Gate["BrainDock Guardrails\nL1 Clues / L2 Draft-Only / Secret Blocking / Honest Refusal"]
+    Skills --> Gate
+    Gate -->|"MCP (7 atomic tools) + Read-Only Hook"| Agents["AI Coding Agents\nCodex · Claude Code · Cursor"]
+```
+
 ---
 
 ## Lifecycle at a Glance
@@ -114,11 +146,12 @@ They are complements, not competitors — both share the exact same plain-Markdo
 python ci/check.py
 ```
 
-Runs syntax checks, **366 deterministic tests** (security negative tests, derived FTS5, tiered governance, read-only hook subprocess, workspace init, 4-question skill incubator, and offline device restore), `doctor`, and `kb validate`.
+Runs syntax checks, **367 deterministic tests** (security negative tests, derived FTS5, tiered governance, read-only hook subprocess, workspace init, 4-question skill incubator, offline device restore, and wheel bundle integrity), `doctor`, and `kb validate`.
 
 ## Documentation
 
 - [Product Philosophy & Architecture Manifesto](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md)
 - [Development Status & Historical Gate Records](docs/STATUS.md)
+- [Changelog](CHANGELOG.md) · [Contributing Guide](CONTRIBUTING.md)
 - [Roadmap](docs/16-DEVELOPMENT-ROADMAP.md) · [ADRs](docs/19-ADR.md) · [Traceability Matrix](docs/21-TRACEABILITY.md)
 - [3 Declarative Seed Skills](examples/skills/)

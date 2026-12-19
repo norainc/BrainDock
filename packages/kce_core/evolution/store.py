@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .._job_utils import DomainSQLiteStore
 from ..errors import KCEError
+from .._compat import resource_path
 
 
 def candidate_key(
@@ -36,7 +37,7 @@ class EvolutionStore(DomainSQLiteStore):
 
     DB_NAME = "evolution.sqlite3"
     APP_ID = 0x4B434545
-    MIGRATION = Path(__file__).resolve().parents[3] / "migrations/003_evolution.sql"
+    MIGRATION = resource_path("migrations/003_evolution.sql")
     LABEL = "演进"
 
     def find_completed_job(self, job_kind: str, input_hash: str, schedule_bucket: str) -> dict | None:

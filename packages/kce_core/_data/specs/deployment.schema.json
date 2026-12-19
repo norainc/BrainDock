@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KCE Deployment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["domain_id", "knowledge_root", "capability_root", "runtime_root", "review", "network", "observatory", "composer"],
+  "properties": {
+    "domain_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"},
+    "knowledge_root": {"type": "string", "minLength": 1},
+    "capability_root": {"type": "string", "minLength": 1},
+    "runtime_root": {"type": "string", "minLength": 1},
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agent_write_mode", "publish_requires_human"],
+      "properties": {"agent_write_mode": {"const": "draft_only"}, "publish_requires_human": {"type": "boolean", "const": true}}
+    },
+    "network": {
+      "type": "object", "additionalProperties": false, "required": ["default_deny"],
+      "properties": {
+        "default_deny": {"type": "boolean", "const": true},
+        "allowed_model_providers": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"}}
+      }
+    },
+    "observatory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["retain_events_days", "retain_daily_days", "heat_half_life_days"],
+      "properties": {
+        "retain_events_days": {"type": "integer", "minimum": 1},
+        "retain_daily_days": {"type": "integer", "minimum": 1},
+        "heat_half_life_days": {"type": "integer", "minimum": 1}
+      }
+    },
+    "composer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "max_skills", "max_tools", "max_context_tokens", "max_tool_calls"],
+      "properties": {
+        "mode": {"const": "recommendation_only"},
+        "max_skills": {"type": "integer", "minimum": 1},
+        "max_tools": {"type": "integer", "minimum": 1},
+        "max_context_tokens": {"type": "integer", "minimum": 1},
+        "max_tool_calls": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

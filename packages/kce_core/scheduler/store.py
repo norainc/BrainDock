@@ -9,10 +9,11 @@ import sqlite3
 
 from .._job_utils import checked_dir, checked_subpath
 from ..errors import KCEError
+from .._compat import resource_path
 
 APP_ID = 0x4B434553  # "KCES"
 SCHEMA_VERSION = 1
-MIGRATION = Path(__file__).resolve().parents[3] / "migrations/004_scheduler.sql"
+MIGRATION = resource_path("migrations/004_scheduler.sql")
 LOCK_KIND_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 

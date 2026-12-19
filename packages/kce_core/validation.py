@@ -11,9 +11,10 @@ from threading import RLock
 from jsonschema import Draft202012Validator, FormatChecker
 import yaml
 
+from ._compat import resource_path
 from .errors import KCEError
 
-SPEC_ROOT = Path(__file__).resolve().parents[2] / "specs"
+SPEC_ROOT = resource_path("specs")
 _SCHEMA_SUCCESSES = OrderedDict()
 _EVENT_SCHEMA_SUCCESSES = OrderedDict()
 _EVENT_BLOCK_SUCCESSES = OrderedDict()

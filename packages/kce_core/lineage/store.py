@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 
 from .._job_utils import DomainSQLiteStore, checked_subpath
+from .._compat import resource_path
 
 APP_ID = 0x4B43454C
-MIGRATION = Path(__file__).resolve().parents[3] / "migrations/002_lineage.sql"
+MIGRATION = resource_path("migrations/002_lineage.sql")
 
 
 def checked_lineage_path(root: Path, relative: str) -> Path:

@@ -12,9 +12,10 @@ from ..errors import KCEError
 from .events import FIELDS, utc_timestamp, validate_event, _validate_event
 from ..validation import event_schema_batch
 from .._compat import is_junction
+from .._compat import resource_path
 
 APP_ID = 0x4B43454F
-MIGRATION = Path(__file__).resolve().parents[3] / "migrations/001_observatory.sql"
+MIGRATION = resource_path("migrations/001_observatory.sql")
 
 
 def checked_path(root: Path, relative: str) -> Path:

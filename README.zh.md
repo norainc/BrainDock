@@ -49,6 +49,38 @@ python -I scripts/kce-reviewer.py batch-review --config D:\MyBrainDock\personal.
 python -m kce_core restore --config D:\MyBrainDock\personal.yaml --harness codex
 ```
 
+<details>
+<summary>查看 <code>braindock restore</code> 真实输出示例（换机离线 10 秒复活）</summary>
+
+```json
+{
+  "ok": true,
+  "data": {
+    "domain_id": "personal",
+    "fts_synced_notes": 12,
+    "external_skills_restored": 3,
+    "hash_verified": true,
+    "mcp_snippet": { "mcpServers": { "braindock": { "command": "python", "args": ["-I", ".../scripts/kce-mcp.py", "--derived-fts", "--governance-mode", "draft_visible"] } } }
+  }
+}
+```
+
+</details>
+
+---
+
+## 一图看懂架构
+
+```mermaid
+flowchart LR
+    Human["你（Obsidian / VS Code）"] <-->|"直接浏览与手工编辑纯 Markdown"| Vault["个人独立 Git 工作台\nknowledge/ + capabilities/"]
+    Vault -->|"仅同步已审正式快照"| FTS["派生 SQLite FTS5\nCJK bigram + wordness + BM25"]
+    Vault -->|"逐文件 SHA-256 防删库存档"| Skills["双来源 Skill 体系\n个人 SOP + GitHub 外部 Skill"]
+    FTS --> Gate["BrainDock 安全门禁\nL1 线索 / L2 草稿审核 / 秘密拦截 / 诚实拒答"]
+    Skills --> Gate
+    Gate -->|"MCP 7 原子工具 + 只读 Hook"| Agents["AI 编码 Agent\nCodex · Claude Code · Cursor"]
+```
+
 ---
 
 ## 端到端生命周期闭环
@@ -115,11 +147,12 @@ flowchart LR
 python ci/check.py
 ```
 
-运行语法检查、**366 项确定性测试**（安全负向、派生 FTS5、分层治理、只读 Hook 子进程、工作台初始化、四问过滤器孵化与离线换机恢复）、`doctor` 与 `kb validate`。
+运行语法检查、**367 项确定性测试**（安全负向、派生 FTS5、分层治理、只读 Hook 子进程、工作台初始化、四问过滤器孵化、离线换机恢复与发包一致性）、`doctor` 与 `kb validate`。
 
 ## 文档导航
 
 - [产品理念与架构宣言](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md)
 - [研发进展与历史阶段状态](docs/STATUS.md)
+- [版本变更记录 (CHANGELOG)](CHANGELOG.md) · [贡献指南 (CONTRIBUTING)](CONTRIBUTING.md)
 - [演进路线图](docs/16-DEVELOPMENT-ROADMAP.md) · [架构决策记录 (ADR)](docs/19-ADR.md) · [需求追踪矩阵](docs/21-TRACEABILITY.md)
 - [3 个声明式种子 Skill](examples/skills/)

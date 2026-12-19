@@ -9,10 +9,11 @@ from uuid import uuid4
 
 from .._job_utils import checked_dir, checked_subpath
 from ..errors import KCEError
+from .._compat import resource_path
 
 APP_ID = 0x4B434550  # "KCEP"
 SCHEMA_VERSION = 1
-MIGRATION = Path(__file__).resolve().parents[3] / "migrations/005_enterprise.sql"
+MIGRATION = resource_path("migrations/005_enterprise.sql")
 GENESIS_HASH = "0" * 64
 SENSITIVITY_LEVELS = ("public", "private", "confidential")
 

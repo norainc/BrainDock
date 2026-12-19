@@ -35,3 +35,6 @@ Repository = "https://github.com/norainc/BrainDock"
 
 [tool.setuptools.packages.find]
 where = ["packages"]
+
+[tool.setuptools.package-data]
+kce_core = ["_data/specs/*.json", "_data/migrations/*.sql", "_data/examples/skills/*.md"]

@@ -12,10 +12,10 @@ from .errors import KCEError
 from .harness import TOOL_SCHEMAS
 from .observatory.store import EventStore
 from .publication.authority import PublicationAuthority
-from ._compat import is_junction
+from ._compat import is_junction, resource_path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SEED_SKILLS_DIR = REPO_ROOT / "examples" / "skills"
+SEED_SKILLS_DIR = resource_path("examples/skills")
 
 
 def _is_within(child: Path, parent: Path) -> bool:

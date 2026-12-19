@@ -22,3 +22,12 @@ def is_junction(path: Path) -> bool:
     attrs = getattr(info, "st_file_attributes", 0)
     reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
     return bool(attrs & reparse_flag) and not stat.S_ISLNK(info.st_mode)
+
+
+def resource_path(rel_path: str) -> Path:
+    """优先使用源码仓根目录资源（开发/editable 模式），wheel 安装时回退至内置只读副本。"""
+    repo_candidate = Path(__file__).resolve().parents[2] / rel_path
+    if repo_candidate.exists():
+        return repo_candidate
+    return Path(__file__).resolve().parent / "_data" / rel_path
+
