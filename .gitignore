@@ -15,3 +15,10 @@ reports/
 
 # AWR local state (never upload to remote)
 .awr/
+
+# Historical archives and intermediate stage snapshots (kept locally, excluded from clean repo)
+*.zip
+docs/evidence/*
+!docs/evidence/KCE-P*.md
+!docs/evidence/kce_p01_bench.py
+!docs/evidence/kce014_full_authority_import.py
