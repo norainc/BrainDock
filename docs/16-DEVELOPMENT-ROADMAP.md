@@ -21,8 +21,23 @@
 | KCE-015 | P1 | G2 | Lineage weekly report、变更影响分析 | A15 |
 | KCE-016 | P1 | G2 | Skill Evolution weekly + Eval/PR/审批/回滚 | A16 |
 | KCE-017 | P1 | 015,016 | 调度幂等、故障重试、增量 Wiki 维护、可选 AWR adapter | A15,A16 |
-| KCE-018 | P2 | G3 | 企业 SSO/RBAC/ACL、远程服务、审计及安全评审 | A18 |
+| KCE-018 | P2（Frozen / ADR-058） | G3 | 企业 SSO/RBAC/ACL、远程服务、审计及安全评审（按 ADR-058 冻结归档，暂不维护） | A18 |
 | KCE-019 | P2 | G3 | Observatory UI、聚合分析及可选中心同步 | A19 |
+
+## 个人单域优先演进路线（ADR-058，2026-12-19 起）
+
+按 [ADR-058](19-ADR.md#adr-058--accepted-design2026-12-19个人单域优先基线personal-first企业模块冻结与分层治理)，v0.x 聚焦个人单机闭环；企业多租户/多 OS 账号/A18 门禁冻结，不再阻塞个人版发布。
+
+| 任务 | 阶段 | 依赖 | 实施交付 | 验收门 |
+|---|---|---|---|---|
+| KCE-P00 | Phase 0 | ADR-058 | 落盘 ADR-058，同步 README / 路线图 / 追踪矩阵，冻结企业门禁并验证既有 CI 零回归 | CI 全绿 |
+| KCE-P01 | Phase 1 | P00 | 独立派生 SQLite FTS5（仅索引已批准快照）：CJK bigram + `wordness` + 字段加权 BM25 + 本地诚实拒答 + 1k 笔记对照评测 | P-G1 |
+| KCE-P02 | Phase 2 | P01 | 个人分层治理：L1 线索轻量写入（`inbox/notes`）+ L2 极简交互式批量审核 CLI（diff/sha256/一键 approve/reject/rollback） | P-G1 |
+| KCE-P03 | Phase 3 | P02 | 只读型轻量 Prompt Hook（高置信极短 `quick` 摘要唤醒，零写权）+ 同库轻量关联边（`wikilink`/`supersedes`/`cocite`）+ 个人真实库端到端评测 | P-G2 |
+
+### 个人版阶段门禁（Personal-First）
+- **P-G1（个人核心闭环）**：`KCE-P00`–`KCE-P02` 通过；派生 FTS5 在 1k 合成库上 Recall@5 与中文拒答率不低于旧基线且热 p95 ≤ 500ms；撤权即时失效、索引损坏 fail-closed、L1 不污染 L2、秘密拦截与全量 CI 通过。
+- **P-G2（个人版 MVP）**：`KCE-P03` 通过；只读 Prompt Hook 零写权、低置信零注入、关联边不绕过撤权与枢纽页过滤、日志无 query 原文；沿用 ADR-057 固定 `recommendation_only`，不虚标 Token 节省。
 
 ## 阶段门禁
 

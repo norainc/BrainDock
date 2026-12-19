@@ -307,3 +307,30 @@ A19 离线合成实现与确定性验证见 [KCE-019 证据](evidence/KCE-019.md
 - 直接复用 `build_report` 保证 UI 与 CLI 日/周报指标逐字段一致，显式展示 `feedback_coverage` 与 `Unknown (null)` 未知值，严格分离 `retrieved` 与 `applied`；跨域访问一律 `FORBIDDEN`，本域缺失/坏库降级为 `status="degraded"`；中心同步载荷默认关闭（`FORBIDDEN`），显式授权仅输出最小聚合计数、不含明细或正文。
 - 本机 `runtime/g0/venv`（Python 3.13.14）运行 `tests/test_observatory_ui.py` 3 项全部通过；全量 `ci/check.py` 共 340 项（339 通过、1 项因本机卷无 8.3 短文件名按原设计跳过），`doctor` 与 `kb validate` 通过。
 - 限制与门禁：**G2、G3 与企业生产授权均未放行**；本轮仅限离线合成代码与确定性验证，不自动部署或外发。
+
+## KCE-P00 个人单域优先基线切换（ADR-058，2026-12-19）
+
+按用户 2026-12-19 拍板落盘 [ADR-058](19-ADR.md#adr-058--accepted-design2026-12-19个人单域优先基线personal-first企业模块冻结与分层治理)：
+- **范围与冻结**：KCE v0.x 正式切换为个人单域优先（Personal-First）基线；`packages/kce_core/enterprise/`、`migrations/005_enterprise.sql`、KCE-018 及 A18/企业生产门禁标记为 Frozen / Deferred（保留代码、测试与历史证据，不删不维护，不阻塞个人版 `P-G1`/`P-G2`）。
+- **治理与演进映射**：确定个人分层写入治理（L1 线索轻量写、L2 正式规则 `draft-only` + 一键批量审核）与 `KCE-P00`–`KCE-P03` 个人演进路线（派生 SQLite FTS5 + CJK bigram + 诚实拒答、分层写入减摩、只读 Prompt Hook + 轻量关联边），同步更新 [README.md](../README.md) 与 [16-DEVELOPMENT-ROADMAP.md](16-DEVELOPMENT-ROADMAP.md)。
+- **回归验证**：本机 `runtime/g0/venv`（Python 3.13.14）执行 `ci/check.py` 退出码 `0`：共 340 项测试（339 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 89.03s），`doctor` 与 `kb validate` 均返回 `ok: true`；零代码破坏。
+
+## KCE-P01 独立派生 SQLite FTS5 检索引擎与诚实拒答（2026-12-19）
+
+`P-G1` 检索子项实施与对照证据见 [KCE-P01 证据](evidence/KCE-P01.md)：
+- 新增 `packages/kce_core/derived_fts.py`（纯标准库 SQLite FTS5 + `fts5vocab`、CJK bigram + `wordness` 消噪 + 字段加权 BM25 + `alien_chars`/`outside_words` 诚实拒答 + 外部参考剪藏分离 + `domain_id`/`access_epoch`/`commit_stamp` 绑定）并接入 `packages/kce_core/router.py` 可选 `derived_fts` 参数（默认 `None` 保持兼容）。
+- 新增 `tests/test_derived_fts.py` 8 项安全负向与正向测试全部通过；1,000 篇合成笔记 A/B 对照（`docs/evidence/kce_p01_bench.py`）：Top-1/Recall@5 从 `17/20` 提升至 `20/20`，对抗拒答 `10/10`（0 误引），热查询 p50 从 `244.24ms` 降至 `30.80ms`（p95 `274.49ms` ≤ 500ms）。
+- 本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 348 项测试（347 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 98.14s），`doctor` 与 `kb validate` 均返回 `ok: true`。
+
+## KCE-P02 个人分层写入治理与极简批量审核（2026-12-19）
+
+`P-G1` 分层治理子项实施与证据见 [KCE-P02 证据](evidence/KCE-P02.md)：
+- 新增 `packages/kce_core/personal_governance.py`（L1 线索轻量写 `inbox/notes/YYYY-MM-DD.md` + 7 类秘密形状拦截 + L2 草稿扫描与 diff + `review_draft_batch` CAS 批量审核与 FTS5 同步）并在 `packages/kce_core/cli.py` 开放受控 `python -I scripts/kce-reviewer.py batch-review`。
+- 新增 `tests/test_personal_governance.py` 4 项安全负向与个人全闭环测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 352 项测试（351 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 91.92s），`doctor` 与 `kb validate` 均返回 `ok: true`。`P-G1` 合成核心闭环全部达标。
+
+## KCE-P03 只读轻量 Prompt Hook 与同库轻量关联边（2026-12-19）
+
+`P-G2` 只读唤醒与联想子项实施与证据见 [KCE-P03 证据](evidence/KCE-P03.md)：
+- 扩展 `packages/kce_core/derived_fts.py`（Schema v2）新增 `edges`/`names`/`cocite` 同库轻量关联边与一跳联想（过滤枢纽页 `degree>=12` 与未审/撤权页），并在 `packages/kce_core/router.py` 返回 `associated` 前逐条复核 `_grant()`。
+- 新增 `packages/kce_core/prompt_hook.py`（纯只读 `evaluate_prompt_hook` + `format_hook_output`，零写权、噪音/代码/剪藏拦截、会话去重、不可信数据标签与异常静默降级）。
+- 新增 `tests/test_prompt_hook_and_assoc.py` 5 项安全负向与正向测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 357 项测试（356 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 95.94s），`doctor` 与 `kb validate` 均返回 `ok: true`。`P-G2` 离线合成子项全部通过（实机个人库长期盲评留后续实机体验阶段）。

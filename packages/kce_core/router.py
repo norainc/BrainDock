@@ -12,12 +12,20 @@ def terms(value):
 
 
 class KnowledgeRouter:
-    def __init__(self, wiki, *, heat=None, collector=None, clock=None):
+    def __init__(self, wiki, *, heat=None, collector=None, clock=None, derived_fts=None, authority=None):
         self.wiki, self.adapter = wiki, wiki.adapter
         self.heat, self.collector = heat, collector
         self.clock = clock or (lambda: datetime.now(timezone.utc))
+        self.derived_fts = derived_fts
+        if authority is None:
+            owner = getattr(self.adapter.grant_lookup, "__self__", None)
+            if owner is not None and hasattr(owner, "commit_stamp") and hasattr(owner, "_state"):
+                authority = owner
+        self._authority = authority
         if heat is not None and heat.domain_id != self.adapter.domain_id:
             raise KCEError("FORBIDDEN", "热度配置不属于当前域")
+        if derived_fts is not None and derived_fts.domain_id != self.adapter.domain_id:
+            raise KCEError("FORBIDDEN", "派生索引不属于当前域")
 
     def _event(self, kind, request, degraded, *, hit=None, code="ok"):
         if self.collector is None:
@@ -49,8 +57,27 @@ class KnowledgeRouter:
             raise KCEError("INVALID_ARGUMENT", "Router 查询缺少可检索词项")
         request, degraded = "req-" + uuid4().hex, []
         self._event("searched", request, degraded)
-        # search 始终在固定 BM project 全量索引运行；热度不能缩小候选集合。
-        candidates = await self.adapter.backend.search(query)
+        fts_scores = None
+        fts_kinds = {}
+        fts_associated = []
+        fts_reference_only = False
+        if self.derived_fts is not None:
+            fts_result = self.derived_fts.search(query, authority=self._authority, limit=30)
+            if fts_result["refused"]:
+                self._event("missed", request, degraded, code="unknown")
+                return dict(hits=[], partial=False, reason="no_match",
+                    refusal_reason=fts_result["refusal_reason"],
+                    reference_only=bool(fts_result.get("reference_only")),
+                    request_id=request, degraded=degraded,
+                    budget_method="utf8_bytes_upper_bound", budget_scope="content", tokens_estimate=0)
+            candidates = dict(paths=fts_result["paths"], has_more=fts_result["has_more"])
+            fts_scores = fts_result["scores"]
+            fts_kinds = fts_result.get("kinds") or {}
+            fts_associated = list(fts_result.get("associated") or [])
+            fts_reference_only = bool(fts_result.get("reference_only"))
+        else:
+            # search 始终在固定 BM project 全量索引运行；热度不能缩小候选集合。
+            candidates = await self.adapter.backend.search(query)
         if (not isinstance(candidates, dict) or not isinstance(candidates.get("paths"), list)
                 or len(candidates["paths"]) > 30 or type(candidates.get("has_more")) is not bool):
             raise KCEError("UNAVAILABLE", "BM 候选契约无效")
@@ -86,10 +113,15 @@ class KnowledgeRouter:
                 snapshot, projection = await self.adapter.read_with_projection(identifier, record_event=False)
                 seen.add(identifier)
                 metadata, body = parse_note(snapshot["content"])
-                candidate_terms = set(projection["terms"]) if projection is not None else terms(metadata["title"] + " " + body)
-                relevance = len(query_terms & candidate_terms) / len(query_terms)
-                if relevance < 0.5:
-                    continue
+                if fts_scores is not None:
+                    relevance = fts_scores.get(relative, 0.0)
+                    if relevance <= 0.0:
+                        continue
+                else:
+                    candidate_terms = set(projection["terms"]) if projection is not None else terms(metadata["title"] + " " + body)
+                    relevance = len(query_terms & candidate_terms) / len(query_terms)
+                    if relevance < 0.5:
+                        continue
                 if metadata.get("review_after", "9999-12-31") < now:
                     skipped.add("evidence_required")
                     continue
@@ -100,7 +132,7 @@ class KnowledgeRouter:
                 score = 0.70 * relevance + 0.15 * quality + 0.10 * (heat or 0)
                 ranked.append((relevance, score, identifier, snapshot, heat,
                     (snapshot, snapshot["content"], metadata, body),
-                    (snapshot, snapshot["content"], projection)))
+                    (snapshot, snapshot["content"], projection), relative))
             except KCEError as error:
                 if error.code == "UNAVAILABLE":
                     raise  # 批准不可用绝不能被解释成无答案。
@@ -118,7 +150,7 @@ class KnowledgeRouter:
             if explore not in ranked[:top_k]:
                 ranked.insert(top_k - 1, ranked.pop(ranked.index(explore)))
         selected, snapshots, used = [], [], 0
-        for relevance, score, identifier, snapshot, heat, parsed, projection in ranked:
+        for relevance, score, identifier, snapshot, heat, parsed, projection, relative in ranked:
             if len(selected) >= top_k:
                 break
             try:
@@ -131,8 +163,15 @@ class KnowledgeRouter:
                 # 投影仅来自本请求已完整核验的候选，末尾批准复查不能省略。
                 if (hit["checksum"], hit["access_epoch"]) != (snapshot["checksum"], snapshot["access_epoch"]):
                     raise KCEError("STALE_INDEX", "排序期间版本变化")
-                selected.append(hit | dict(score=score, relevance=relevance, heat=heat,
-                    score_method="lexical_coverage_then_quality_heat_not_confidence"))
+                score_method = (
+                    "derived_fts5_bm25_with_quality_heat_not_confidence"
+                    if fts_scores is not None
+                    else "lexical_coverage_then_quality_heat_not_confidence"
+                )
+                extra = dict(score=score, relevance=relevance, heat=heat, score_method=score_method)
+                if fts_scores is not None:
+                    extra["source_kind"] = fts_kinds.get(relative, "knowledge")
+                selected.append(hit | extra)
                 snapshots.append(snapshot)
                 used += hit["tokens_estimate"]
             except KCEError as error:
@@ -160,5 +199,22 @@ class KnowledgeRouter:
         reason = None if final else next((code for code in ("budget_exceeded", "evidence_required", "stale_index", "candidate_invalid") if code in skipped), "no_match")
         if not final:
             self._event("missed", request, degraded, code="unknown")
-        return dict(hits=final, partial=partial, reason=reason, request_id=request, degraded=degraded,
+        response = dict(hits=final, partial=partial, reason=reason, request_id=request, degraded=degraded,
             budget_method="utf8_bytes_upper_bound", budget_scope="content", tokens_estimate=sum(h["tokens_estimate"] for h in final))
+        if fts_scores is not None:
+            response["reference_only"] = fts_reference_only
+            final_ids = {h["id"] for h in final}
+            verified_assoc = []
+            if final and fts_associated:
+                for item in fts_associated:
+                    if item["id"] in final_ids:
+                        continue
+                    try:
+                        grant = self.adapter._grant(item["id"])
+                        if grant.relative == item["relative"]:
+                            verified_assoc.append(item)
+                    except KCEError as error:
+                        if error.code == "UNAVAILABLE":
+                            raise
+            response["associated"] = verified_assoc
+        return response

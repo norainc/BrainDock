@@ -1,0 +1,290 @@
+"""个人分层写入治理（ADR-058 / KCE-P02）：L1 线索轻量写 + L2 极简批量审核。
+
+边界约束：
+- L1 线索严格限定于 inbox/notes/YYYY-MM-DD.md，拦截秘密形状与注入，绝不进入正式批准或派生 FTS5 索引；
+- L2 正式规则与 Wiki 页坚持 draft-only + PublicationAuthority CAS 发布，通过批量审核降低个人确认成本。
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import difflib
+import hashlib
+from pathlib import Path
+import re
+
+from .errors import KCEError
+from .knowledge import parse_note, read_note_bytes, safe_note_path
+from .validation import validate_agent_draft
+
+CLUE_KINDS = frozenset({"decision", "correction", "note"})
+CLUE_MAX_CHARS = 500
+NOTE_LIMIT = 1024 * 1024
+
+SECRET_PATTERNS: tuple[tuple[str, re.Pattern], ...] = (
+    ("private_key", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
+    ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("github_token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("api_sk_key", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
+    ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+    ("bearer_token", re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]{20,}")),
+    ("kv_secret", re.compile(r"(?i)\b(?:api[_-]?key|secret[_-]?key|access[_-]?token|password|passwd)\s*[:=]\s*['\"]?[A-Za-z0-9._~+/=-]{8,}")),
+)
+
+
+def contains_secret_shape(text: str) -> str | None:
+    """有限已知秘密形状扫描；命中则返回规则名，否则返回 None。"""
+    if not isinstance(text, str):
+        return None
+    for name, pattern in SECRET_PATTERNS:
+        if pattern.search(text):
+            return name
+    return None
+
+
+def _reject_symlink_chain(root: Path, relative_parts: tuple[str, ...]) -> Path:
+    current = root.resolve()
+    for part in relative_parts:
+        current = current / part
+        if current.is_symlink() or current.is_junction():
+            raise KCEError("FORBIDDEN", "个人治理路径不允许符号链接")
+    return current
+
+
+def append_personal_clue(
+    root: Path,
+    domain_id: str,
+    text: str,
+    *,
+    kind: str = "note",
+    source: str = "session",
+    clock=None,
+) -> dict:
+    """L1 轻量线索写入：仅允许追加到 inbox/notes/YYYY-MM-DD.md，不触碰正式区或索引。"""
+    root = Path(root).resolve()
+    if not root.is_dir():
+        raise KCEError("INVALID_ARGUMENT", "知识根目录无效")
+    if not isinstance(domain_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", domain_id):
+        raise KCEError("INVALID_ARGUMENT", "域标识无效")
+    if kind not in CLUE_KINDS:
+        raise KCEError("INVALID_ARGUMENT", "线索类型必须为 decision、correction 或 note")
+    if not isinstance(source, str) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,64}", source.strip()):
+        raise KCEError("INVALID_ARGUMENT", "线索来源标识无效")
+    if not isinstance(text, str):
+        raise KCEError("INVALID_ARGUMENT", "线索内容必须为字符串")
+    cleaned = text.strip()
+    if not cleaned or len(cleaned) > CLUE_MAX_CHARS:
+        raise KCEError("INVALID_ARGUMENT", f"线索长度须在 1 至 {CLUE_MAX_CHARS} 字符之间")
+    secret_hit = contains_secret_shape(cleaned)
+    if secret_hit is not None:
+        raise KCEError("FORBIDDEN", f"检测到疑似秘密形状（{secret_hit}），拒绝写入 L1 线索")
+    if "\n" in cleaned or "\r" in cleaned or "\x00" in cleaned or cleaned.startswith("---"):
+        raise KCEError("INVALID_ARGUMENT", "L1 线索须为单行纯文本，禁止换行或 frontmatter 注入")
+
+    now = (clock or (lambda: datetime.now(timezone.utc)))()
+    day = now.strftime("%Y-%m-%d")
+    ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    relative = f"inbox/notes/{day}.md"
+
+    notes_dir = _reject_symlink_chain(root, ("inbox", "notes"))
+    notes_dir.mkdir(parents=True, exist_ok=True)
+    target = safe_note_path(root, relative)
+
+    line = f"- [{ts}] [{kind}] (source={source.strip()}) {cleaned}\n"
+    if target.exists():
+        existing = target.read_bytes().decode("utf-8")
+        if "\r" in existing:
+            existing = existing.replace("\r\n", "\n")
+        if not existing.endswith("\n"):
+            existing += "\n"
+        updated = existing + line
+    else:
+        header = f"# Personal Clues ({day}, domain={domain_id})\n\n"
+        updated = header + line
+
+    raw = updated.encode("utf-8")
+    if len(raw) > NOTE_LIMIT:
+        raise KCEError("BUDGET_EXCEEDED", "当日 L1 线索文件超过大小上限")
+    target.write_bytes(raw)
+    line_count = sum(1 for row in updated.splitlines() if row.startswith("- ["))
+    return dict(
+        relative=relative,
+        sha256=hashlib.sha256(raw).hexdigest(),
+        line_count=line_count,
+        layer="L1_clue",
+        formal_indexed=False,
+    )
+
+
+def scan_pending_drafts(root: Path, authority, *, include_diff: bool = True) -> list[dict]:
+    """扫描 inbox/*.md 待审核 L2 草稿（自动排除 inbox/notes L1 线索与 inbox/rejected）。"""
+    root = Path(root).resolve()
+    inbox = _reject_symlink_chain(root, ("inbox",))
+    if not inbox.is_dir():
+        return []
+
+    records_by_id = {
+        rec["id"]: rec
+        for rec in authority._state().get("records", {}).values()
+    }
+    items: list[dict] = []
+    for entry in sorted(inbox.iterdir(), key=lambda p: p.name):
+        if entry.is_dir() or entry.suffix.lower() != ".md":
+            continue
+        relative = f"inbox/{entry.name}"
+        try:
+            path = safe_note_path(root, relative)
+            raw = read_note_bytes(path, NOTE_LIMIT)
+            text = raw.decode("utf-8")
+            sha = hashlib.sha256(raw).hexdigest()
+            secret_hit = contains_secret_shape(text)
+            metadata, body = parse_note(text)
+            validate_agent_draft(metadata)
+            asset_id = metadata.get("id")
+            existing = records_by_id.get(asset_id) if asset_id else None
+            if existing is not None and existing.get("state") == "active":
+                target_rel = existing["relative"]
+                expected_revision = int(existing["revision"])
+                expected_checksum = existing["checksum"]
+            else:
+                target_rel = f"wiki/{entry.name}"
+                expected_revision = 0
+                expected_checksum = None
+
+            diff_text = ""
+            if include_diff:
+                old_lines: list[str] = []
+                if expected_revision > 0:
+                    old_path = safe_note_path(root, target_rel)
+                    if old_path.is_file():
+                        old_lines = old_path.read_text(encoding="utf-8").splitlines(keepends=True)
+                new_lines = text.splitlines(keepends=True)
+                diff_text = "".join(
+                    difflib.unified_diff(old_lines, new_lines, fromfile=target_rel, tofile=relative, n=2)
+                )
+
+            items.append(dict(
+                draft=relative,
+                target=target_rel,
+                asset_id=asset_id,
+                title=metadata.get("title", ""),
+                sources=list(metadata.get("sources") or []),
+                expected_revision=expected_revision,
+                expected_checksum=expected_checksum,
+                draft_sha256=sha,
+                secret_blocked=secret_hit is not None,
+                secret_reason=secret_hit,
+                valid=secret_hit is None,
+                error=f"检测到疑似秘密形状（{secret_hit}）" if secret_hit else None,
+                diff=diff_text,
+            ))
+        except KCEError as err:
+            items.append(dict(
+                draft=relative,
+                target=f"wiki/{entry.name}",
+                asset_id=None,
+                title="",
+                sources=[],
+                expected_revision=0,
+                expected_checksum=None,
+                draft_sha256="",
+                secret_blocked=False,
+                secret_reason=None,
+                valid=False,
+                error=f"{err.code}: {err}",
+                diff="",
+            ))
+    return items
+
+
+async def review_draft_batch(
+    authority,
+    *,
+    decisions: dict[str, str],
+    backend,
+    indexer=None,
+    derived_fts=None,
+    normalizer=None,
+) -> dict:
+    """按个人审核决定批量处理 L2 草稿（approve / reject / skip），严格走 PublicationAuthority CAS。"""
+    if not isinstance(decisions, dict):
+        raise KCEError("INVALID_ARGUMENT", "批量审核决定必须为字典")
+    for rel, action in decisions.items():
+        if not isinstance(rel, str) or not rel.startswith("inbox/") or rel.startswith("inbox/notes/"):
+            raise KCEError("FORBIDDEN", "批量审核仅允许操作 inbox 根目录 L2 草稿，禁止越权路径或 L1 线索")
+        if action not in {"approve", "reject", "skip"}:
+            raise KCEError("INVALID_ARGUMENT", f"不支持的审核动作: {action}")
+
+    root = authority.root
+    pending = {item["draft"]: item for item in scan_pending_drafts(root, authority, include_diff=False)}
+    approved, rejected, skipped, errors = [], [], [], []
+    norm = normalizer or (lambda _root: None)
+    idx = indexer or (lambda: _noop_async())
+
+    for rel, action in decisions.items():
+        if action == "skip":
+            skipped.append(dict(draft=rel, status="skipped"))
+            continue
+
+        draft_path = safe_note_path(root, rel)
+        if not draft_path.is_file():
+            errors.append(dict(draft=rel, code="NOT_FOUND", message="草稿不存在"))
+            continue
+
+        if action == "reject":
+            rejected_dir = _reject_symlink_chain(root, ("inbox", "rejected"))
+            rejected_dir.mkdir(parents=True, exist_ok=True)
+            dest = safe_note_path(root, f"inbox/rejected/{draft_path.name}")
+            if dest.exists():
+                stem, suffix = draft_path.stem, draft_path.suffix
+                stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+                dest = safe_note_path(root, f"inbox/rejected/{stem}-{stamp}{suffix}")
+            draft_path.replace(dest)
+            rejected.append(dict(draft=rel, moved_to=dest.relative_to(root).as_posix(), status="rejected"))
+            continue
+
+        # action == "approve"
+        info = pending.get(rel)
+        if info is None or info.get("secret_blocked"):
+            raise KCEError("FORBIDDEN", f"草稿包含疑似秘密形状，禁止批准发布: {rel}")
+        if not info.get("valid"):
+            raise KCEError("INVALID_ARGUMENT", f"草稿校验失败，禁止批准: {info.get('error')}")
+
+        candidate = authority.prepare(
+            rel,
+            info["target"],
+            normalizer=norm,
+            asset_id=info["asset_id"] if info["expected_revision"] > 0 else None,
+            expected_revision=info["expected_revision"],
+            expected_checksum=info["expected_checksum"],
+        )
+        result = await authority.approve(
+            candidate["candidate_id"],
+            candidate["sha256"],
+            indexer=idx,
+            backend=backend,
+        )
+        approved.append(dict(
+            draft=rel,
+            target=info["target"],
+            id=result["id"],
+            revision=result["revision"],
+            checksum=result["checksum"],
+            status="approved",
+        ))
+
+    fts_synced = False
+    if derived_fts is not None and approved:
+        derived_fts.sync(authority)
+        fts_synced = True
+
+    return dict(
+        approved=approved,
+        rejected=rejected,
+        skipped=skipped,
+        errors=errors,
+        fts_synced=fts_synced,
+    )
+
+
+async def _noop_async():
+    return None

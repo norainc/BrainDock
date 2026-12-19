@@ -40,7 +40,7 @@ def main(argv=None) -> int:
     job_run.add_argument("--require-git", action="store_true")
     job_run.add_argument("--backfill-weeks", type=int, default=1)
     review = commands.add_parser("review").add_subparsers(dest="review_action", required=True)
-    for action in ("principal", "list", "prepare", "approve", "revoke", "evo-list", "evo-approve", "evo-reject", "evo-publish", "evo-rollback"):
+    for action in ("principal", "list", "prepare", "approve", "revoke", "batch-review", "evo-list", "evo-approve", "evo-reject", "evo-publish", "evo-rollback"):
         operation = review.add_parser(action)
         operation.add_argument("--config", required=True)
         if action == "prepare":
@@ -56,6 +56,10 @@ def main(argv=None) -> int:
             operation.add_argument("--id", required=True)
             operation.add_argument("--expected-revision", required=True, type=int)
             operation.add_argument("--delete", action="store_true")
+        elif action == "batch-review":
+            operation.add_argument("--approve", action="append", default=[])
+            operation.add_argument("--reject", action="append", default=[])
+            operation.add_argument("--dry-run", action="store_true")
         elif action == "evo-list":
             operation.add_argument("--week")
             operation.add_argument("--status")
@@ -210,6 +214,21 @@ def main(argv=None) -> int:
                     data = {"records": authority.status()}
                 elif args.review_action == "revoke":
                     data = authority.revoke(args.id, expected_revision=args.expected_revision, delete=args.delete)
+                elif args.review_action == "batch-review":
+                    from .personal_governance import review_draft_batch, scan_pending_drafts
+                    if args.dry_run or (not args.approve and not args.reject):
+                        data = {"pending": scan_pending_drafts(deployment.knowledge_root, authority, include_diff=True)}
+                    else:
+                        from .adapters.basic_memory_cli import BasicMemoryCLI
+                        from .derived_fts import DerivedFTSIndex
+                        backend = BasicMemoryCLI(deployment.knowledge_root, deployment.runtime_root / "publication-bm")
+                        decisions = {rel: "approve" for rel in args.approve} | {rel: "reject" for rel in args.reject}
+                        fts_path = deployment.runtime_root / "derived_fts.sqlite3"
+                        fts = DerivedFTSIndex(fts_path, deployment.domain_id) if fts_path.is_file() else None
+                        data = asyncio.run(review_draft_batch(
+                            authority, decisions=decisions, backend=backend,
+                            indexer=backend.index, normalizer=backend.normalize, derived_fts=fts,
+                        ))
                 else:
                     from .adapters.basic_memory_cli import BasicMemoryCLI
                     backend = BasicMemoryCLI(deployment.knowledge_root, deployment.runtime_root / "publication-bm")

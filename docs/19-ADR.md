@@ -2,6 +2,26 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-058 · Accepted-design（2026-12-19）：个人单域优先基线（Personal-First）、企业模块冻结与分层治理
+
+**背景与问题。** 既有 KCE 设计同时覆盖个人单域与 P2 企业多租户/合规场景（SSO/OIDC、文档级 RBAC/ACL、防篡改哈希链审计、三角色无网容器、Windows 多账号部署、外部安全评审）。在当前个人单机演进阶段，这带来两类核心矛盾：
+1. **治理与部署摩擦过高**：企业级隔离与多身份门禁显著抬高个人日常落地成本；独立 `reviewer` 逐条 `prepare -> sha256 -> approve` 流程在个人高频记录场景下偏重。
+2. **检索与触发体验偏弱**：当前 `packages/kce_core/router.py` 依赖固定 Basic Memory 1.0.0 Top 30 候选窗口与英文词/中文单字集合覆盖率，存在窗口外冷知识漏召回、中文歧义噪声偏大、以及纯拉取模式下宿主模型易忽略调用 `kb_search` 的问题。
+
+**决策（经用户 2026-12-19 拍板）。**
+1. **产品基线收缩为个人单域优先（Personal-First）**：KCE v0.x 聚焦个人单机跨 Harness（Codex、Claude Code、DeepSeek Harness 等）的知识与能力优化引擎，核心壁垒保持为 Wiki 分层披露与预算控制、`CapabilityComposer` + APM 能力编排、三权威源解耦（Knowledge Git / Capability Git / AWR）与个人级防注入安全护栏。
+2. **企业模块与企业门禁冻结归档（不删不维护）**：`packages/kce_core/enterprise/`、`migrations/005_enterprise.sql`、KCE-018 及路线图中的企业 SSO/RBAC/ACL/多租户/Windows 多账号与 G2/G3 企业合规放行项正式标记为 **Frozen / Deferred**。保留已有代码、确定性测试与历史证据，不再新增企业特性，也不将其作为个人版 MVP（`P-G1` / `P-G2`）的阻塞条件。
+3. **采用个人分层写入治理（Tiered Personal Governance）**：
+   - **L1 线索与日记层（`inbox/notes/`、`inbox/sessions/`）**：允许 Agent 通过受控 MCP 工具轻量写入单条线索或会话摘录（强制附来源/时间、长度上限、秘密形状拦截、仅追加或独立文件），绝不污染正式知识视图或规则置信度。
+   - **L2 正式知识与规则层（`wiki/`、`principles/`、`experience/`）**：坚持 `draft-only` 红线，Agent 仅可生成草稿；面向个人提供极简交互式批量审核 CLI（集中展示 diff、来源与 sha256，支持一键 `approve / skip / reject` 与回滚），兼顾低摩擦与防 Prompt Injection 篡改规则。
+4. **检索引擎与唤醒机制演进方向（沿用 [06-KNOWLEDGE-ROUTER.md](06-KNOWLEDGE-ROUTER.md) 独立派生 FTS 预留边界）**：
+   - 规划引入独立派生 SQLite FTS5 索引（纯 Python 标准库、零新增第三方依赖、不修改 BM 内部 DB），仅从已批准正式快照构建，采用 CJK bigram + `fts5vocab` `wordness` 消噪 + 字段加权 BM25 + 本地确定性诚实拒答（库外生字、库外实词、外部参考剪藏分离）+ 同库轻量关联边（`wikilink`/`supersedes`/`cocite`）；批准/撤权随 `access_epoch` 同步失效。
+   - 规划只读型轻量 Prompt Hook，走受控只读通道，仅在高置信命中时注入极短 `quick` 摘要与 `asset_id`，不向模型暴露裸 Vault 或写权限。
+
+**保留的安全硬红线。** 三权威源边界不变；MCP 返回与外部剪藏均为不可信数据，知识不得覆盖系统指令；秘密不得入库；日志不记录完整 query 原文、正文、代码或凭证；默认纯本地确定性检索、不静默调用云模型；撤权与删除同步失效（fail-closed）；沿用 ADR-057 固定 `recommendation_only` 且不虚标 Token 节省。
+
+**替代方案、风险与回滚。** 替代方案包括彻底物理删除 `enterprise/` 代码（丢弃已有离线合成成果，故采用软冻结）或允许 Agent 直接改写正式规则页（存在 Prompt Injection 篡改规则风险，故保留 L2 `draft-only` + 一键批量审核）。主要风险为 L1 线索噪声堆积（通过与 L2 正式视图严格隔离及按期归档缓解）与单机同账号隔离弱于多 OS 账号（明确个人版不宣称企业多用户隔离，接公司资料前须重新启用企业门禁）。回滚为将本 ADR 标记为 `Superseded` 并恢复既有企业门禁与默认检索开关。
+
 ## ADR-057 · Accepted-design（2026-12-18）：v0.1 固定 `recommendation_only` 且不放宽 A12 门槛
 
 **背景与实测依据。** 2026-12-18 在封存 Codex CLI `0.174` 上运行 [A12 真实模型 Token 对照](evidence/kce014_a12_benchmark.py)第 1 轮（33 题、`many` 100 工具 + `kce` 6 工具、`full` vs `--enable code_mode_tool_search`）：

@@ -1,6 +1,8 @@
 # Knowledge & Capability Engine (KCE)
 
-**产品基线 v0.1 · 2026-11-29 · 部分基础已实现，完整产品尚未验收**
+**产品基线 v0.1 · 2026-11-29（2026-12-19 按 ADR-058 切换为个人单域优先基线）· 部分基础已实现，完整产品尚未验收**
+
+> **个人版范围说明（[ADR-058](docs/19-ADR.md#adr-058--accepted-design2026-12-19个人单域优先基线personal-first企业模块冻结与分层治理)）**：2026-12-19 起，KCE v0.x 正式聚焦**个人单域跨 Harness 知识与能力优化**；企业多租户模块（`packages/kce_core/enterprise/`、KCE-018 及 G2/G3 企业合规门禁）冻结归档（保留代码与测试、暂不维护、不阻塞个人版演进）。个人版采用分层治理（L1 线索轻量写、L2 正式规则 `draft-only` + 一键批量审核）并推进派生 SQLite FTS5 检索与只读 Prompt Hook 演进，详见 [16-DEVELOPMENT-ROADMAP.md](docs/16-DEVELOPMENT-ROADMAP.md)。
 
 KCE-014仍在实际验收：[进展、失败与缺口](docs/evidence/KCE-014-progress-20261203.md)。2026-12-05，原33任务、1,000条实际批准笔记的三轮真实stdio基准，hot p95为429/431/433ms、full为705/698/710ms，性能及排序子项达标；[99行与主agent重算证据](docs/evidence/KCE-014-performance-verified-20261205.json)保留。当前CI282项结束，281通过、1项跳过；旧性能失败不覆盖。2026-12-06固定CLI0.174的[198单题规则质量评测](docs/evidence/KCE-014-quality-0174-20261206.md)双方三轮均33/33、差0pp；保留1次quota及显式补测，人工质量、真实知识+工具Token和lazy仍未验，完整A06/A12、G1/G2不放行，也不进入KCE-015。
 
