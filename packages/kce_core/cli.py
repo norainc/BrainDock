@@ -29,6 +29,7 @@ def main(argv=None) -> int:
             "  status    Read-only health check (rules, pending drafts, FTS5, skills, SOPs)\n"
             "  restore   Offline 10s device revive (rebuild FTS5 + verify/restore skills)\n"
             "  overview  Generate read-only static HTML workspace hub (zero daemon)\n"
+            "  harness   Check or safely merge Harness MCP config (dry-run by default)\n"
             "  skill     Manage personal SOP incubator (candidates/propose) & external skills\n"
             "  doctor    Validate deployment configuration\n\n"
             "Governance & maintenance:\n"
@@ -84,6 +85,18 @@ def main(argv=None) -> int:
     restore_cmd.add_argument("--config", required=True)
     restore_cmd.add_argument("--harness", choices=["codex", "claude", "deepseek", "cursor"], default="codex")
     restore_cmd.add_argument("--governance-mode", choices=["strict", "draft_visible"], default="draft_visible")
+    harness_cmd = commands.add_parser("harness").add_subparsers(dest="harness_action", required=True)
+    harness_check = harness_cmd.add_parser("check")
+    harness_check.add_argument("--config", required=True)
+    harness_check.add_argument("--target", required=True)
+    harness_check.add_argument("--harness", choices=["codex", "claude", "deepseek", "cursor"], default="codex")
+    harness_install = harness_cmd.add_parser("install")
+    harness_install.add_argument("--config", required=True)
+    harness_install.add_argument("--target", required=True)
+    harness_install.add_argument("--harness", choices=["codex", "claude", "deepseek", "cursor"], default="codex")
+    harness_install.add_argument("--governance-mode", choices=["strict", "draft_visible"], default="draft_visible")
+    harness_install.add_argument("--apply", action="store_true")
+    harness_install.add_argument("--no-backup", action="store_true")
     kb = commands.add_parser("kb").add_subparsers(dest="action", required=True)
     kb.add_parser("validate").add_argument("--file", action="append", required=True)
     report = commands.add_parser("report")
@@ -168,6 +181,23 @@ def main(argv=None) -> int:
                 harness=args.harness,
                 governance_mode=args.governance_mode,
             )
+        elif args.command == "harness":
+            from .harness_config import check_harness_config, install_harness_config
+            if args.harness_action == "check":
+                data = check_harness_config(
+                    Path(args.config),
+                    Path(args.target),
+                    harness=args.harness,
+                )
+            else:
+                data = install_harness_config(
+                    Path(args.config),
+                    Path(args.target),
+                    harness=args.harness,
+                    governance_mode=args.governance_mode,
+                    apply=bool(args.apply),
+                    backup=not bool(args.no_backup),
+                )
         elif args.command == "skill":
             from .external_skills import list_external_skills, register_external_skill
             from .skill_incubator import propose_personal_skill, suggest_skill_candidates
