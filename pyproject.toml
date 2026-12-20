@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "braindock"
-version = "0.1.0"
+version = "0.2.0"
 description = "BrainDock — Portable, guarded local-first knowledge & capability workbench for AI coding agents"
 readme = "README.md"
 license = {text = "MIT"}

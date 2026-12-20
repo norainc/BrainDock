@@ -119,8 +119,8 @@ flowchart LR
 | **Honest Refusal & Strict Budgets** | Blocks alien CJK chars, out-of-vault Latin terms, and `reference_only` clippings; slices Wiki pages (`quick/detail/evidence/full`) under hard byte budgets; instant revocation via `access_epoch`. | **Verified (`v0.1.0`)** |
 | **Two-Tier Governance (`strict` \| `draft_visible`)** | Frictionless L1 clues (`kb_clue`, secret-shape blocked) + `draft-only` L2 formal rules with diff-based `batch-review`. | **Verified (`v0.1.0`)** |
 | **Dual-Source Portable Skills** | Homegrown SOP incubator (4-Question Filter `>=3/4`) + external GitHub skills (`reference` or `archived` SHA-256 vendor lock) + 3 thin seed skills. | **Verified (`v0.1.0`)** |
-| **Zero-Clone Module Entrypoints & Local Hub** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`, `braindock status` one-line health check, `braindock overview` static read-only HTML hub, and `braindock harness check/install` safe config merger. | **Verified (`main`)** |
-| **Interactive TUI `batch-review` & Optional Embeddings Slot** | Terminal `y/n/s/q` colored diff review (`--interactive`, TOCTOU-guarded) and opt-in `SemanticVectorIndex` plugin slot (core stays zero-dependency, hard refusal preserved, degrades cleanly to FTS5). | **Verified (`main`)** |
+| **Zero-Clone Module Entrypoints & Local Hub** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`, `braindock status` one-line health check, `braindock overview` static read-only HTML hub, and `braindock harness check/install` safe config merger. | **Verified (`v0.2.0`)** |
+| **Interactive TUI `batch-review` & Optional Embeddings Slot** | Terminal `y/n/s/q` colored diff review (`--interactive`, TOCTOU-guarded) and opt-in `SemanticVectorIndex` plugin slot (core stays zero-dependency, hard refusal preserved, degrades cleanly to FTS5). | **Verified (`v0.2.0`)** |
 
 ---
 

@@ -2,7 +2,7 @@
 
 All notable changes to **BrainDock** are documented in this file.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-20
 
 ### Added
 - **Interactive `batch-review --interactive` TUI (`KCE-P07`)**: Terminal ANSI-colored unified diff review (`y/n/s/q`, `--no-color`, line truncation), fail-closed non-TTY guard, secret-blocked approval refusal, and pre-approval SHA-256 TOCTOU check.
