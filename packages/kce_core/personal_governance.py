@@ -11,6 +11,7 @@ import difflib
 import hashlib
 from pathlib import Path
 import re
+import sys
 
 from .errors import KCEError
 from .knowledge import parse_note, read_note_bytes, safe_note_path
@@ -391,3 +392,210 @@ def search_unreviewed_drafts(
 
     candidates.sort(key=lambda row: (-row[0], row[1]))
     return [item for _, _, item in candidates[:max_hints]]
+
+
+_ANSI_RESET = "\x1b[0m"
+_ANSI_BOLD = "\x1b[1m"
+_ANSI_RED = "\x1b[31m"
+_ANSI_GREEN = "\x1b[32m"
+_ANSI_YELLOW = "\x1b[33m"
+_ANSI_CYAN = "\x1b[36m"
+
+
+def format_colored_diff(diff_text: str, *, color: bool = True, max_lines: int = 120) -> str:
+    """将 unified diff 渲染为终端友好输出（可选 ANSI 颜色与行数上限）。"""
+    if not diff_text:
+        return "(no diff)"
+    lines = diff_text.splitlines()
+    truncated = 0
+    if max_lines > 0 and len(lines) > max_lines:
+        truncated = len(lines) - max_lines
+        lines = lines[:max_lines]
+    rendered: list[str] = []
+    for line in lines:
+        if not color:
+            rendered.append(line)
+            continue
+        if line.startswith("+++") or line.startswith("---"):
+            rendered.append(f"{_ANSI_BOLD}{line}{_ANSI_RESET}")
+        elif line.startswith("@@"):
+            rendered.append(f"{_ANSI_CYAN}{line}{_ANSI_RESET}")
+        elif line.startswith("+"):
+            rendered.append(f"{_ANSI_GREEN}{line}{_ANSI_RESET}")
+        elif line.startswith("-"):
+            rendered.append(f"{_ANSI_RED}{line}{_ANSI_RESET}")
+        else:
+            rendered.append(line)
+    if truncated:
+        tail = f"... ({truncated} more diff lines truncated)"
+        rendered.append(f"{_ANSI_YELLOW}{tail}{_ANSI_RESET}" if color else tail)
+    return "\n".join(rendered)
+
+
+async def interactive_review_drafts(
+    authority,
+    *,
+    backend,
+    indexer=None,
+    derived_fts=None,
+    normalizer=None,
+    color: bool = True,
+    input_fn=None,
+    output_fn=None,
+    require_tty: bool = True,
+    max_diff_lines: int = 120,
+) -> dict:
+    """交互式终端批量审核（KCE-P07）：彩色 diff + y/n/s/q + 审批前实时 SHA-256 CAS 复核。"""
+    if input_fn is None:
+        if require_tty and not sys.stdin.isatty():
+            raise KCEError("INVALID_ARGUMENT", "交互式审核需要 TTY 终端（非交互管道请使用 --approve/--reject 或 --dry-run）")
+
+        def _stdin_input(prompt: str) -> str:
+            sys.stderr.write(prompt)
+            sys.stderr.flush()
+            line = sys.stdin.readline()
+            if line == "":
+                raise EOFError
+            return line.rstrip("\r\n")
+
+        read_input = _stdin_input
+    else:
+        read_input = input_fn
+
+    def write_out(text: str) -> None:
+        if output_fn is not None:
+            output_fn(text)
+        else:
+            sys.stderr.write(text + "\n")
+            sys.stderr.flush()
+
+    root = authority.root
+    pending = scan_pending_drafts(root, authority, include_diff=True)
+    if not pending:
+        write_out("No pending L2 drafts in inbox/.")
+        return dict(
+            approved=[],
+            rejected=[],
+            skipped=[],
+            errors=[],
+            quit_early=False,
+            fts_synced=False,
+            reviewed_count=0,
+        )
+
+    approved: list[dict] = []
+    rejected: list[dict] = []
+    skipped: list[dict] = []
+    errors: list[dict] = []
+    quit_early = False
+    reviewed_count = 0
+    total = len(pending)
+
+    for idx, item in enumerate(pending, start=1):
+        rel = item["draft"]
+        target = item["target"]
+        rev_label = "NEW" if item["expected_revision"] == 0 else f"rev {item['expected_revision']} -> {item['expected_revision'] + 1}"
+        status_label = (
+            f"SECRET BLOCKED ({item['secret_reason']})"
+            if item.get("secret_blocked")
+            else ("VALID" if item.get("valid") else f"INVALID ({item.get('error')})")
+        )
+        header = f"\n[{idx}/{total}] {rel} -> {target} ({rev_label}) | title: {item.get('title') or '(untitled)'} | status: {status_label}"
+        write_out(f"{_ANSI_BOLD}{header}{_ANSI_RESET}" if color else header)
+        write_out(format_colored_diff(item.get("diff", ""), color=color, max_lines=max_diff_lines))
+
+        can_approve = bool(item.get("valid")) and not bool(item.get("secret_blocked"))
+        prompt_text = (
+            "Action [y]approve / [n]reject / [s]kip / [q]uit > "
+            if can_approve
+            else "Action [n]reject / [s]kip / [q]uit (approve blocked) > "
+        )
+
+        chosen: str | None = None
+        while chosen is None:
+            try:
+                raw_choice = read_input(prompt_text)
+            except (EOFError, KeyboardInterrupt):
+                quit_early = True
+                break
+            ans = (raw_choice or "").strip().casefold()
+            if ans in ("q", "quit"):
+                quit_early = True
+                break
+            if ans in ("", "s", "skip"):
+                chosen = "skip"
+            elif ans in ("n", "no", "r", "reject"):
+                chosen = "reject"
+            elif ans in ("y", "yes", "a", "approve"):
+                if not can_approve:
+                    warn = f"FORBIDDEN: {rel} 含秘密形状或校验失败，禁止批准（请选择 n 拒绝、s 跳过或 q 退出）。"
+                    write_out(f"{_ANSI_RED}{warn}{_ANSI_RESET}" if color else warn)
+                    continue
+                chosen = "approve"
+            else:
+                write_out("Invalid choice. Enter y (approve), n (reject), s (skip), or q (quit).")
+
+        if quit_early:
+            write_out("Review session ended early by user; remaining drafts untouched.")
+            break
+
+        reviewed_count += 1
+        if chosen == "approve":
+            # 审批前 TOCTOU / CAS 复核：确保用户审阅 diff 期间草稿字节未被外部篡改
+            try:
+                draft_path = safe_note_path(root, rel)
+                current_raw = read_note_bytes(draft_path, NOTE_LIMIT)
+                current_sha = hashlib.sha256(current_raw).hexdigest()
+            except KCEError as err:
+                errors.append(dict(draft=rel, code=err.code, message=str(err)))
+                write_out(f"ERROR ({err.code}): {rel} 无法读取，已跳过。")
+                continue
+            if current_sha != item["draft_sha256"]:
+                errors.append(dict(
+                    draft=rel,
+                    code="CONFLICT",
+                    message="草稿在审阅期间被外部修改，拒绝静默批准，请重新运行审核查看最新 diff",
+                ))
+                msg = f"CONFLICT: {rel} changed on disk during review; skipped without approving."
+                write_out(f"{_ANSI_RED}{msg}{_ANSI_RESET}" if color else msg)
+                continue
+
+        try:
+            batch_res = await review_draft_batch(
+                authority,
+                decisions={rel: chosen},
+                backend=backend,
+                indexer=indexer,
+                derived_fts=None,
+                normalizer=normalizer,
+            )
+        except KCEError as err:
+            errors.append(dict(draft=rel, code=err.code, message=str(err)))
+            write_out(f"ERROR ({err.code}): {err}")
+            continue
+
+        approved.extend(batch_res["approved"])
+        rejected.extend(batch_res["rejected"])
+        skipped.extend(batch_res["skipped"])
+        errors.extend(batch_res["errors"])
+
+    fts_synced = False
+    if derived_fts is not None and approved:
+        derived_fts.sync(authority)
+        fts_synced = True
+
+    summary_line = (
+        f"\nReview complete: {len(approved)} approved, {len(rejected)} rejected, "
+        f"{len(skipped)} skipped, {len(errors)} error(s), fts_synced={fts_synced}."
+    )
+    write_out(f"{_ANSI_BOLD}{summary_line}{_ANSI_RESET}" if color else summary_line)
+
+    return dict(
+        approved=approved,
+        rejected=rejected,
+        skipped=skipped,
+        errors=errors,
+        quit_early=quit_early,
+        fts_synced=fts_synced,
+        reviewed_count=reviewed_count,
+    )

@@ -121,6 +121,8 @@ def main(argv=None) -> int:
             operation.add_argument("--approve", action="append", default=[])
             operation.add_argument("--reject", action="append", default=[])
             operation.add_argument("--dry-run", action="store_true")
+            operation.add_argument("--interactive", "-i", action="store_true")
+            operation.add_argument("--no-color", action="store_true")
         elif action == "evo-list":
             operation.add_argument("--week")
             operation.add_argument("--status")
@@ -342,8 +344,24 @@ def main(argv=None) -> int:
                 elif args.review_action == "revoke":
                     data = authority.revoke(args.id, expected_revision=args.expected_revision, delete=args.delete)
                 elif args.review_action == "batch-review":
-                    from .personal_governance import review_draft_batch, scan_pending_drafts
-                    if args.dry_run or (not args.approve and not args.reject):
+                    from .personal_governance import interactive_review_drafts, review_draft_batch, scan_pending_drafts
+                    if args.interactive:
+                        if args.dry_run or args.approve or args.reject:
+                            raise KCEError("INVALID_ARGUMENT", "--interactive 不能与 --dry-run/--approve/--reject 同时使用")
+                        from .adapters.basic_memory_cli import BasicMemoryCLI
+                        from .derived_fts import DerivedFTSIndex
+                        backend = BasicMemoryCLI(deployment.knowledge_root, deployment.runtime_root / "publication-bm")
+                        fts_path = deployment.runtime_root / "derived_fts.sqlite3"
+                        fts = DerivedFTSIndex(fts_path, deployment.domain_id) if fts_path.is_file() else None
+                        data = asyncio.run(interactive_review_drafts(
+                            authority,
+                            backend=backend,
+                            indexer=backend.index,
+                            normalizer=backend.normalize,
+                            derived_fts=fts,
+                            color=not args.no_color,
+                        ))
+                    elif args.dry_run or (not args.approve and not args.reject):
                         data = {"pending": scan_pending_drafts(deployment.knowledge_root, authority, include_diff=True)}
                     else:
                         from .adapters.basic_memory_cli import BasicMemoryCLI
