@@ -10,7 +10,7 @@
 
 [中文文档](README.zh.md) · [Product Philosophy](docs/PRODUCT-PHILOSOPHY-BRAINDOCK.md) · [Roadmap](docs/16-DEVELOPMENT-ROADMAP.md) · [Status & Evidence](docs/STATUS.md)
 
-`Local-First` · `Plain Markdown + Git` · `Zero Model Tokens to Write` · `SQLite FTS5` · `MCP + Read-Only Hook` · `370+ Deterministic Tests`
+`Local-First` · `Plain Markdown + Git` · `Zero Model Tokens to Write` · `SQLite FTS5` · `MCP + Read-Only Hook` · `380+ Deterministic Tests`
 
 </div>
 
@@ -119,8 +119,8 @@ flowchart LR
 | **Honest Refusal & Strict Budgets** | Blocks alien CJK chars, out-of-vault Latin terms, and `reference_only` clippings; slices Wiki pages (`quick/detail/evidence/full`) under hard byte budgets; instant revocation via `access_epoch`. | **Verified (`v0.1.0`)** |
 | **Two-Tier Governance (`strict` \| `draft_visible`)** | Frictionless L1 clues (`kb_clue`, secret-shape blocked) + `draft-only` L2 formal rules with diff-based `batch-review`. | **Verified (`v0.1.0`)** |
 | **Dual-Source Portable Skills** | Homegrown SOP incubator (4-Question Filter `>=3/4`) + external GitHub skills (`reference` or `archived` SHA-256 vendor lock) + 3 thin seed skills. | **Verified (`v0.1.0`)** |
-| **Zero-Clone Module Entrypoints & Local Hub** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`, `braindock status` one-line health check, and `braindock overview` static read-only HTML hub (zero daemon). | **Verified (`main`)** |
-| **Interactive TUI `batch-review` & Optional Embeddings** | Terminal `y/n/skip` colored diff review and opt-in semantic plugin slot (core stays zero-dependency). | **Planned (`v0.2+`)** |
+| **Zero-Clone Module Entrypoints & Local Hub** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`, `braindock status` one-line health check, `braindock overview` static read-only HTML hub, and `braindock harness check/install` safe config merger. | **Verified (`main`)** |
+| **Interactive TUI `batch-review` & Optional Embeddings Slot** | Terminal `y/n/s/q` colored diff review (`--interactive`, TOCTOU-guarded) and opt-in `SemanticVectorIndex` plugin slot (core stays zero-dependency, hard refusal preserved, degrades cleanly to FTS5). | **Verified (`main`)** |
 
 ---
 
@@ -162,7 +162,7 @@ They are complements, not competitors — both share the exact same plain-Markdo
 python ci/check.py
 ```
 
-Runs syntax checks, **367 deterministic tests** (security negative tests, derived FTS5, tiered governance, read-only hook subprocess, workspace init, 4-question skill incubator, offline device restore, and wheel bundle integrity), `doctor`, and `kb validate`.
+Runs syntax checks, **383 deterministic tests** (security negative tests, derived FTS5, tiered governance, interactive TUI review, optional semantic slot, safe harness config check/install, read-only hook subprocess, workspace init, 4-question skill incubator, offline device restore, and wheel bundle integrity), `doctor`, and `kb validate`.
 
 ## Documentation
 

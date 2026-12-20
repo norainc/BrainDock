@@ -355,3 +355,16 @@ A19 离线合成实现与确定性验证见 [KCE-019 证据](evidence/KCE-019.md
 - 新增 `packages/kce_core/external_skills.py`（`register_external_skill` / `list_external_skills` / `verify_and_restore_external_skills` / `restore_personal_workspace`）并在 `packages/kce_core/cli.py` 开放 `braindock skill register|list` 与 `braindock restore`。
 - 支持 `reference` 链接映射与 `archived` 本地防删库存档（`capabilities/vendor/<id>/` 逐文件 SHA-256 锁定、秘密拦截、脚本默认禁用、篡改 fail-closed）。
 - 新增 `tests/test_external_skills_and_restore.py` 3 项安全负向与上游删库/换机离线恢复测试全部通过；本机 `runtime/g0/venv`（Python 3.13.14）执行全量 `ci/check.py` 退出码 `0`：共 **366 项测试（365 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 100.44s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。
+
+## DX 增强：零源码仓模块入口、`status` 体检与 `overview` 静态总览（2026-12-20）
+
+见提交 `04b76bf` 与 `1e85d08`：
+- 新增 `packages/kce_core/entrypoints/{mcp,hook,reviewer}.py`、`packages/kce_core/workspace_status.py`（`workspace_status` 与 `render_workspace_overview`），开放 `braindock status` 与 `braindock overview`（零常驻服务、无外链、HTML 严格转义、符号链接前置校验）。
+
+## KCE-P07 / KCE-P08 / KCE-P09：交互式审核 TUI、可选语义向量插件槽位与 Harness 配置安全安装（2026-12-20）
+
+见 [ADR-059](19-ADR.md#adr-059--accepted-design2026-12-20交互式审核-tui可选语义向量插件槽位与-harness-配置安全安装) 与独立证据 [KCE-P07](evidence/KCE-P07.md)、[KCE-P08](evidence/KCE-P08.md)、[KCE-P09](evidence/KCE-P09.md)：
+- **KCE-P07**：`packages/kce_core/personal_governance.py` 新增 `format_colored_diff` 与 `interactive_review_drafts`，`cli.py` 开放 `review batch-review --interactive [--no-color]`；`tests/test_interactive_review.py` 5 项测试通过（覆盖非 TTY fail-closed、秘密强制拦截、审阅期间文件篡改 TOCTOU `CONFLICT`、EOF/非法输入与彩色 diff + `y/n/s/q` + FTS5 同步闭环）。
+- **KCE-P08**：新增 `packages/kce_core/semantic_slot.py`（`EmbeddingProvider` 协议、`LocalCharNgramEmbeddingProvider`、`SemanticVectorIndex`、`inspect_semantic_readonly`）并接入 `KnowledgeRouter(..., semantic_index=None)` 与 `workspace_status`；`tests/test_semantic_slot.py` 4 项测试通过（覆盖云端默认 `FORBIDDEN`、跨域 `FORBIDDEN`、崩溃/NaN/错维/零向量/坏库降级 FTS5、硬拒答不绕过、同义救援与撤权即时失效）。
+- **KCE-P09**：新增 `packages/kce_core/harness_config.py`（`build_harness_snippets`、`check_harness_config`、`install_harness_config`）并在 `cli.py` 开放 `braindock harness check/install`；`tests/test_harness_config.py` 3 项测试通过（覆盖缺 `-I`/坏路径/秘密检出、坏 JSON 拒写、默认 dry-run 零落盘及 `--apply` 保留既有服务 + `.bak` 备份 + 原子写入）。
+- **全量回归**：本机 `runtime/g0/venv`（Python 3.13.14）执行 `ci/check.py` 退出码 `0`：共 **383 项测试（382 通过、1 项因本机卷无 8.3 短文件名按原设计跳过，耗时 110.37s）**，`doctor` 与 `kb validate` 均返回 `ok: true`。

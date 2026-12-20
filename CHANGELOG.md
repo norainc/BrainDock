@@ -2,6 +2,14 @@
 
 All notable changes to **BrainDock** are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **Interactive `batch-review --interactive` TUI (`KCE-P07`)**: Terminal ANSI-colored unified diff review (`y/n/s/q`, `--no-color`, line truncation), fail-closed non-TTY guard, secret-blocked approval refusal, and pre-approval SHA-256 TOCTOU check.
+- **Optional Semantic Embedding Plugin Slot (`KCE-P08`)**: Pluggable `EmbeddingProvider` protocol, zero-dependency `LocalCharNgramEmbeddingProvider`, and derived SQLite `SemanticVectorIndex` (`semantic_vectors.sqlite3`, default OFF, `is_cloud=True` forbidden without explicit opt-in, hard refusal never bypassed, automatic fallback to FTS5 on provider/DB errors).
+- **Safe Harness Config Check & Installer (`KCE-P09`)**: `braindock harness check` and `braindock harness install` (dry-run by default, requires `--apply` to write, preserves existing `mcpServers`, creates `.bak` backup, and writes atomically).
+- **Zero-Clone Entrypoints & Local Hub**: `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`, `braindock status`, and `braindock overview` static HTML hub.
+
 ## [0.1.0] - 2026-12-20
 
 ### Highlights

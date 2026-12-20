@@ -120,8 +120,8 @@ flowchart LR
 | **诚实拒答与严格字节预算** | 识别库外生字/拉丁实词与外部剪藏；Wiki 按 `quick/detail/evidence/full` 严格切片；撤权经 `access_epoch` 即时截断。 | **已验证（`v0.1.0`）** |
 | **两档个人治理（`strict` \| `draft_visible`）** | L1 线索无摩擦落盘（自动拦截秘密）；L2 正式规则页坚持 `draft-only` + diff 批量审核。 | **已验证（`v0.1.0`）** |
 | **双来源便携 Skill 体系** | 个人 SOP 孵化器（四问过滤器 `≥3/4`）+ GitHub 外部 Skill（`reference` 或 `archived` 逐文件 SHA-256 防删库存档）+ 3 个薄种子 Skill。 | **已验证（`v0.1.0`）** |
-| **零源码仓入口与本地只读总览** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`、`braindock status` 一眼体检与 `braindock overview` 单文件静态 HTML 总览页（零常驻服务）。 | **已验证（`main`）** |
-| **交互式 TUI 审核与可选语义插件位** | 终端 `y/n/skip` 彩色 diff 审核与可选语义增强插槽（核心保持零依赖）。 | **规划中（`v0.2+`）** |
+| **零源码仓入口、本地总览与宿主配置校验** | `python -I -m kce_core.entrypoints.{mcp,hook,reviewer}`、`braindock status` 体检、`braindock overview` 静态 HTML 总览页与 `braindock harness check/install` 安全合并安装。 | **已验证（`main`）** |
+| **交互式 TUI 审核与可选语义插件位** | 终端 `y/n/s/q` 彩色 diff 审核（`--interactive`、审阅前 TOCTOU 复核）与默认关闭的可选 `SemanticVectorIndex` 语义插槽（核心零依赖、硬拒答不绕过、故障自动降级 FTS5）。 | **已验证（`main`）** |
 
 ---
 
@@ -163,7 +163,7 @@ flowchart LR
 python ci/check.py
 ```
 
-运行语法检查、**367 项确定性测试**（安全负向、派生 FTS5、分层治理、只读 Hook 子进程、工作台初始化、四问过滤器孵化、离线换机恢复与发包一致性）、`doctor` 与 `kb validate`。
+运行语法检查、**383 项确定性测试**（安全负向、派生 FTS5、分层治理、交互式 TUI 审核、可选语义插件槽位、Harness 配置校验/安全安装、只读 Hook 子进程、工作台初始化、四问过滤器孵化、离线换机恢复与发包一致性）、`doctor` 与 `kb validate`。
 
 ## 文档导航
 

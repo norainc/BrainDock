@@ -37,6 +37,9 @@
 | KCE-P04 | Phase 4 | P03 | BrainDock 产品理念宣言、3 个声明式种子 Skill、`kb_clue`/`--derived-fts` 网关接线与独立只读 Hook 启动器（已完成） | P-G2 |
 | KCE-P05 | Phase 5 | P04 | 个人工作台一键初始化（`braindock init`）与四问过滤器个人 Skill 孵化器（`braindock skill candidates/propose`）（已完成） | P-G2 |
 | KCE-P06 | Phase 6 | P05 | 外部 Skill 双模映射/防删库存档（`reference`/`archived`）与换机一键离线恢复（`braindock restore`）（已完成） | P-G2 |
+| KCE-P07 | Phase 7 (v0.2) | P06 | 交互式终端批量审核 `batch-review --interactive`（彩色 diff、`y/n/s/q`、非 TTY fail-closed、审批前 TOCTOU CAS 复核）（已完成） | P-G2+ |
+| KCE-P08 | Phase 8 (v0.2) | P07 | 可选语义向量检索插件槽位 `SemanticVectorIndex`（`EmbeddingProvider` 协议、默认关闭、禁静默云调用、硬拒答不绕过、故障降级 FTS5）（已完成） | P-G2+ |
+| KCE-P09 | Phase 9 (v0.2) | P08 | Harness MCP 配置只读校验与安全合并安装 `braindock harness check/install`（默认 dry-run、原子写入、`.bak` 备份、保留既有服务）（已完成） | P-G2+ |
 
 ### 个人版阶段门禁（Personal-First）
 - **P-G1（个人核心闭环）**：`KCE-P00`–`KCE-P02` 通过；派生 FTS5 在 1k 合成库上 Recall@5 与中文拒答率不低于旧基线且热 p95 ≤ 500ms；撤权即时失效、索引损坏 fail-closed、L1 不污染 L2、秘密拦截与全量 CI 通过。

@@ -2,6 +2,27 @@
 
 状态 Accepted-design 表示产品设计取舍，不代表技术实施通过；Proposed 待 G0。后续每项修改新增 ADR，不覆盖历史理由。
 
+## ADR-059 · Accepted-design（2026-12-20）：交互式审核 TUI、可选语义向量插件槽位与 Harness 配置安全安装
+
+**背景与问题。** 在个人版 `v0.1.0`（`KCE-P00`–`KCE-P06`）完成后，日常落地仍存在三处高频体验痛点：
+1. **L2 批量审核摩擦**：`batch-review` 仅支持 `--dry-run` 与显式 `--approve/--reject` 参数，缺少终端内逐条彩色 diff 预览与交互确认。
+2. **纯词面同义词召回边界**：派生 SQLite FTS5 在词面匹配与诚实拒答上表现优秀，但对完全换词的同义表达（且不含库外生字/库外拉丁词）无法仅靠 BM25 召回；而直接强依赖向量库或云端 Embedding API 又会破坏“零依赖、本地优先、不静默联网”基线。
+3. **Harness 配置手工拼接易错**：`braindock init`/`restore` 打印 JSON 片段供手工粘贴，用户容易漏写 `-I` 隔离参数或误覆盖既有其他 MCP 服务。
+
+**决策。**
+1. **交互式 `batch-review --interactive`（`KCE-P07`，`packages/kce_core/personal_governance.py`）**：
+   - 纯标准库 ANSI 彩色 diff 渲染（支持 `--no-color` 与行数截断）与 `y/n/s/q` 交互流；UI 交互输出到 `stderr`，保持 `stdout` JSON 契约纯净。
+   - 非 TTY 管道默认 fail-closed 拒绝（防自动化脚本误触发）；含秘密或校验失败草稿即使输入 `y` 也强制拦截；审批前增加实时 SHA-256 TOCTOU 复核，草稿在审阅期间被外部修改则报 `CONFLICT` 并跳过。
+2. **可选语义向量插件槽位（`KCE-P08`，`packages/kce_core/semantic_slot.py`）**：
+   - 默认关闭（`KnowledgeRouter(..., semantic_index=None)`），核心零新增第三方依赖；定义 `EmbeddingProvider` 协议与纯标准库确定性本地 `LocalCharNgramEmbeddingProvider`，方便用户按需接入本地 ONNX/Ollama 或经显式授权的外部适配器。
+   - `is_cloud=True` 在未显式传入 `allow_cloud=True` 时一律 `FORBIDDEN`，杜绝静默云调用。
+   - 派生向量库（`runtime/semantic_vectors.sqlite3`，WAL、`application_id=0x4B434556`）仅索引已批准且非外部剪藏的正式知识快照，绑定 `domain_id / provider_id / model_id / dimension / access_epoch / commit_stamp`。
+   - **诚实拒答与降级不妥协**：硬拒答（`alien_chars`、`absent_latin > 0`、`reference_only`、`empty_index`）绝不被语义向量绕过；提供商崩溃、维度不匹配、NaN/Inf 或坏库时记录 `degraded: ["semantic_unavailable"]` 并无感降级回纯 FTS5；所有语义召回候选仍逐条过 `_grant()`、`review_after` 与末尾 `revalidate()`。
+3. **Harness 配置安全校验与合并安装（`KCE-P09`，`packages/kce_core/harness_config.py`）**：
+   - 开放 `braindock harness check` 与 `braindock harness install`：默认 `dry-run`（必须显式传 `--apply` 才写入），拒绝符号链接/坏 JSON，保留目标文件中所有其他 `mcpServers` 与字段，写入前生成 `.bak` 备份并走原子替换。
+
+**替代方案、风险与回滚。** 替代方案包括引入 `rich`/`textual` 做重型 TUI 或捆绑 `chromadb`/`sentence-transformers`（均显著增加安装体积与跨平台脆弱性，故拒绝）。主要风险为本地字符 n-gram 向量对跨语种深层语义有限（设计为可插拔协议，后续用户可自行挂载本地模型适配器而不改核心）。回滚为不传 `--interactive`、保持 `semantic_index=None` 与不调用 `harness install --apply`，完全向后兼容。
+
 ## ADR-058 · Accepted-design（2026-12-19）：个人单域优先基线（Personal-First）、企业模块冻结与分层治理
 
 **背景与问题。** 既有 KCE 设计同时覆盖个人单域与 P2 企业多租户/合规场景（SSO/OIDC、文档级 RBAC/ACL、防篡改哈希链审计、三角色无网容器、Windows 多账号部署、外部安全评审）。在当前个人单机演进阶段，这带来两类核心矛盾：
