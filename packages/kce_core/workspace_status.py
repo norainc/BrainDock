@@ -13,6 +13,7 @@ from .errors import KCEError
 from .external_skills import verify_and_restore_external_skills
 from .personal_governance import scan_pending_drafts
 from .publication.authority import PublicationAuthority
+from .semantic_slot import inspect_semantic_readonly
 from .skill_incubator import suggest_skill_candidates
 
 
@@ -55,6 +56,11 @@ def workspace_status(config_path: Path) -> dict:
     stamp_sha = _stamp_digest(authority.commit_stamp())
     fts_info = _inspect_fts_readonly(
         deployment.runtime_root / "derived_fts.sqlite3",
+        deployment.domain_id,
+        stamp_sha,
+    )
+    semantic_info = inspect_semantic_readonly(
+        deployment.runtime_root / "semantic_vectors.sqlite3",
         deployment.domain_id,
         stamp_sha,
     )
@@ -115,6 +121,7 @@ def workspace_status(config_path: Path) -> dict:
             rules_preview=approved_rules[:20],
         ),
         fts=fts_info,
+        semantic=semantic_info,
         external_skills=dict(
             ok=ext_skills["ok"],
             archived_count=len(ext_skills["restored"]),

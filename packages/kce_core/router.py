@@ -12,11 +12,12 @@ def terms(value):
 
 
 class KnowledgeRouter:
-    def __init__(self, wiki, *, heat=None, collector=None, clock=None, derived_fts=None, authority=None, governance_mode="strict"):
+    def __init__(self, wiki, *, heat=None, collector=None, clock=None, derived_fts=None, semantic_index=None, authority=None, governance_mode="strict"):
         self.wiki, self.adapter = wiki, wiki.adapter
         self.heat, self.collector = heat, collector
         self.clock = clock or (lambda: datetime.now(timezone.utc))
         self.derived_fts = derived_fts
+        self.semantic_index = semantic_index
         if governance_mode not in ("strict", "draft_visible"):
             raise KCEError("INVALID_ARGUMENT", "个人治理模式必须为 strict 或 draft_visible")
         self.governance_mode = governance_mode
@@ -29,6 +30,8 @@ class KnowledgeRouter:
             raise KCEError("FORBIDDEN", "热度配置不属于当前域")
         if derived_fts is not None and derived_fts.domain_id != self.adapter.domain_id:
             raise KCEError("FORBIDDEN", "派生索引不属于当前域")
+        if semantic_index is not None and semantic_index.domain_id != self.adapter.domain_id:
+            raise KCEError("FORBIDDEN", "派生语义索引不属于当前域")
 
     def _event(self, kind, request, degraded, *, hit=None, code="ok"):
         if self.collector is None:
@@ -64,24 +67,81 @@ class KnowledgeRouter:
         fts_kinds = {}
         fts_associated = []
         fts_reference_only = False
+        semantic_used = False
         if self.derived_fts is not None:
             fts_result = self.derived_fts.search(query, authority=self._authority, limit=30)
             if fts_result["refused"]:
-                self._event("missed", request, degraded, code="unknown")
-                refused_resp = dict(hits=[], partial=False, reason="no_match",
-                    refusal_reason=fts_result["refusal_reason"],
-                    reference_only=bool(fts_result.get("reference_only")),
-                    request_id=request, degraded=degraded,
-                    budget_method="utf8_bytes_upper_bound", budget_scope="content", tokens_estimate=0)
-                if self.governance_mode == "draft_visible":
-                    from .personal_governance import search_unreviewed_drafts
-                    refused_resp["draft_hints"] = search_unreviewed_drafts(self.adapter.root, query)
-                return refused_resp
-            candidates = dict(paths=fts_result["paths"], has_more=fts_result["has_more"])
-            fts_scores = fts_result["scores"]
-            fts_kinds = fts_result.get("kinds") or {}
-            fts_associated = list(fts_result.get("associated") or [])
-            fts_reference_only = bool(fts_result.get("reference_only"))
+                sem_rescue = None
+                signals = fts_result.get("signals") or {}
+                # 硬拒答（库外生字 / 库外拉丁词 / 仅参考剪藏 / 空库）绝不被语义向量绕过
+                hard_refusal = (
+                    fts_result["refusal_reason"] in ("alien_chars", "reference_only", "empty_index", "no_terms")
+                    or int(signals.get("alien_chars", 0)) > 0
+                    or int(signals.get("absent_latin", 0)) > 0
+                )
+                if self.semantic_index is not None and not hard_refusal:
+                    try:
+                        sem_res = self.semantic_index.search(
+                            query, authority=self._authority, limit=15, min_score=0.35
+                        )
+                        if sem_res["paths"]:
+                            sem_rescue = sem_res
+                    except KCEError as error:
+                        if error.code == "FORBIDDEN":
+                            raise
+                        degraded.append("semantic_unavailable")
+                    except Exception:
+                        degraded.append("semantic_unavailable")
+                if sem_rescue is None:
+                    self._event("missed", request, degraded, code="unknown")
+                    refused_resp = dict(hits=[], partial=False, reason="no_match",
+                        refusal_reason=fts_result["refusal_reason"],
+                        reference_only=bool(fts_result.get("reference_only")),
+                        request_id=request, degraded=degraded,
+                        budget_method="utf8_bytes_upper_bound", budget_scope="content", tokens_estimate=0)
+                    if self.governance_mode == "draft_visible":
+                        from .personal_governance import search_unreviewed_drafts
+                        refused_resp["draft_hints"] = search_unreviewed_drafts(self.adapter.root, query)
+                    return refused_resp
+                semantic_used = True
+                candidates = dict(paths=list(sem_rescue["paths"][:30]), has_more=bool(sem_rescue["has_more"]))
+                fts_scores = {rel: round(0.85 * sc, 6) for rel, sc in sem_rescue["scores"].items()}
+                fts_kinds = {rel: "knowledge" for rel in sem_rescue["paths"]}
+                fts_associated = []
+                fts_reference_only = False
+            else:
+                merged_paths = list(fts_result["paths"])
+                merged_scores = dict(fts_result["scores"])
+                has_more = bool(fts_result["has_more"])
+                if self.semantic_index is not None:
+                    try:
+                        sem_res = self.semantic_index.search(
+                            query, authority=self._authority, limit=15, min_score=0.25
+                        )
+                        if sem_res["paths"]:
+                            semantic_used = True
+                            sem_scores = sem_res["scores"]
+                            for rel in list(merged_scores):
+                                if rel in sem_scores:
+                                    merged_scores[rel] = round(
+                                        min(1.0, 0.70 * merged_scores[rel] + 0.30 * sem_scores[rel]), 6
+                                    )
+                            for rel in sem_res["paths"]:
+                                if rel not in merged_scores and len(merged_paths) < 30:
+                                    merged_paths.append(rel)
+                                    merged_scores[rel] = round(0.85 * sem_scores[rel], 6)
+                            has_more = has_more or bool(sem_res["has_more"])
+                    except KCEError as error:
+                        if error.code == "FORBIDDEN":
+                            raise
+                        degraded.append("semantic_unavailable")
+                    except Exception:
+                        degraded.append("semantic_unavailable")
+                candidates = dict(paths=merged_paths[:30], has_more=has_more)
+                fts_scores = merged_scores
+                fts_kinds = fts_result.get("kinds") or {}
+                fts_associated = list(fts_result.get("associated") or [])
+                fts_reference_only = bool(fts_result.get("reference_only"))
         else:
             # search 始终在固定 BM project 全量索引运行；热度不能缩小候选集合。
             candidates = await self.adapter.backend.search(query)
@@ -171,9 +231,13 @@ class KnowledgeRouter:
                 if (hit["checksum"], hit["access_epoch"]) != (snapshot["checksum"], snapshot["access_epoch"]):
                     raise KCEError("STALE_INDEX", "排序期间版本变化")
                 score_method = (
-                    "derived_fts5_bm25_with_quality_heat_not_confidence"
-                    if fts_scores is not None
-                    else "lexical_coverage_then_quality_heat_not_confidence"
+                    "hybrid_fts5_semantic_with_quality_heat_not_confidence"
+                    if semantic_used
+                    else (
+                        "derived_fts5_bm25_with_quality_heat_not_confidence"
+                        if fts_scores is not None
+                        else "lexical_coverage_then_quality_heat_not_confidence"
+                    )
                 )
                 extra = dict(score=score, relevance=relevance, heat=heat, score_method=score_method)
                 if fts_scores is not None:
